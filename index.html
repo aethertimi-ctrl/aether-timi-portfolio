@@ -578,6 +578,14 @@
     .js .reveal{transform:translateY(16px);transition-duration:.6s}
     @media (max-width:1020px){.nav-links,:root[data-theme="light"] .nav-links{background:var(--bg)}}
 
+    /* calm pass: fewer things competing for attention */
+    section{padding:128px 0}
+    .about-panel{display:block;max-width:780px}
+    .about-panel p{max-width:640px}
+    .service p{margin-bottom:0}
+    .work-info p{margin-bottom:6px}
+    .hero{padding:112px 0 96px}
+    @media (max-width:900px){section{padding:96px 0}.hero{padding:72px 0 80px}}
     /* responsive */
     @media (max-width:1060px){
       .services-grid{grid-template-columns:repeat(2,1fr)}
@@ -709,7 +717,6 @@
     <section class="hero" id="home" style="padding-bottom:96px">
       <div class="container hero-grid is-solo">
         <div>
-          <div class="eyebrow rise" style="--d:0s" data-i18n="eyebrow"><span class="pulse"></span> Creative thinking. Intelligent execution.</div>
           <h1 id="h1" aria-label="We build digital experiences that move brands forward.">
             <span class="w" style="--i:0" aria-hidden="true">We</span> <span class="w" style="--i:1" aria-hidden="true">build</span> <span class="w" style="--i:2" aria-hidden="true">digital</span> <span class="w" style="--i:3" aria-hidden="true">experiences</span>
             <span class="gradient"><span class="w" style="--i:4" aria-hidden="true">that</span> <span class="w" style="--i:5" aria-hidden="true">move</span> <span class="w" style="--i:6" aria-hidden="true">brands</span> <span class="w" style="--i:7" aria-hidden="true">forward.</span></span>
@@ -719,18 +726,9 @@
             <a class="btn btn-primary" href="#contact" data-i18n="hero_start">Start a project <span class="arr" aria-hidden="true">↗</span></a>
             <a class="btn btn-outline btn-down" href="#work" data-i18n="hero_explore">Explore our work <span class="arr" aria-hidden="true">↓</span></a>
           </div>
-          <div class="micro-trust rise" style="--d:1.05s" data-i18n="micro"><span class="micro-line"></span> Strategy · Design · Development · Based in Nigeria, working worldwide</div>
         </div>
       </div>
     </section>
-
-    <div class="stats">
-      <div class="container stats-grid">
-        <div class="stat reveal"><strong data-i18n="stat1">Design-led</strong><span data-i18n="stat1d">Every detail has a purpose</span></div>
-        <div class="stat reveal" style="--d:.1s"><strong data-i18n="ai">AI-assisted</strong><span data-i18n="stat2d">Smarter, more efficient workflows</span></div>
-        <div class="stat reveal" style="--d:.2s"><strong data-i18n="human">Human-guided</strong><span data-i18n="stat3d">Thoughtful creative direction</span></div>
-      </div>
-    </div>
 
     <section id="services">
       <div class="container">
@@ -739,22 +737,18 @@
           <article class="card service reveal">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
             <h3 data-i18n="s1h">Website Design &amp; Development</h3><p data-i18n="s1p">Responsive, engaging websites that communicate your value and make it easy for customers to take action.</p>
-            <ul><li data-i18n="s1a">Business and corporate websites</li><li data-i18n="s1b">Landing pages and portfolios</li><li data-i18n="s1c">E-commerce and website redesigns</li></ul>
           </article>
           <article class="card service reveal" style="--d:.08s">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg></div>
             <h3 data-i18n="s2h">Interactive Digital Experiences</h3><p data-i18n="s2p">Memorable, personalized websites that turn special moments, campaigns and events into experiences.</p>
-            <ul><li data-i18n="s2a">Birthday, wedding and proposal websites</li><li data-i18n="s2b">Event and celebration landing pages</li><li data-i18n="s2c">Custom animations and interactions</li></ul>
           </article>
           <article class="card service reveal" style="--d:.16s">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" opacity=".6"/></svg></div>
             <h3 data-i18n="s3h">Branding &amp; Creative Design</h3><p data-i18n="s3p">Consistent visual systems and creative assets that help your business look confident and recognizable.</p>
-            <ul><li data-i18n="s3a">Visual identity concepts</li><li data-i18n="s3b">Promotional graphics</li><li data-i18n="s3c">Social media design assets</li></ul>
           </article>
           <article class="card service reveal" style="--d:.24s">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
             <h3 data-i18n="s4h">Digital Products</h3><p data-i18n="s4p">Practical, ready-to-customize digital resources designed to help creators and businesses move faster.</p>
-            <ul><li data-i18n="s4a">Website templates</li><li data-i18n="s4b">Digital business resources</li><li data-i18n="s4c">Customizable creative assets</li></ul>
           </article>
         </div>
       </div>
@@ -766,17 +760,17 @@
         <div class="work-grid" data-slider>
           <article class="card work-card reveal">
             <div class="work-art art-birthday"><span class="badge" data-i18n="badge_bd">Birthday website</span><div class="bgfx"></div><div class="poster"><i>happy</i><b>birthday</b></div></div>
-            <div class="work-info"><h3 data-i18n="w1h">Burgundy &amp; Rose-Gold Birthday</h3><p data-i18n="w1p">A responsive birthday website in burgundy and rose-gold, built to feel personal.</p><span class="tag">HTML · CSS · JavaScript</span>
+            <div class="work-info"><h3 data-i18n="w1h">Burgundy &amp; Rose-Gold Birthday</h3><p data-i18n="w1p">A responsive birthday website in burgundy and rose-gold, built to feel personal.</p>
               <div class="work-links"><button type="button" class="link pv-btn" data-pv="https://birthday-website-nine-coral.vercel.app/" data-i18n="pv_btn">Preview</button><a class="link" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of the birthday website (opens in a new tab)" data-i18n="live">Live demo <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="card work-card reveal" style="--d:.1s">
             <div class="work-art art-tiana"><span class="badge" data-i18n="badge_bd">Birthday website</span><div class="bgfx"></div><div class="poster"><b>A day<br>to celebrate</b></div></div>
-            <div class="work-info"><h3 data-i18n="w2h">Personalised Birthday Website</h3><p data-i18n="w2p">A personalised birthday website with a warm, soft look and thoughtful details.</p><span class="tag">TypeScript · Vite · Tailwind</span>
+            <div class="work-info"><h3 data-i18n="w2h">Personalised Birthday Website</h3><p data-i18n="w2p">A personalised birthday website with a warm, soft look and thoughtful details.</p>
               <div class="work-links"><button type="button" class="link pv-btn" data-pv="https://tiana-template.vercel.app/" data-i18n="pv_btn">Preview</button><a class="link" href="https://tiana-template.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of the personalised birthday website (opens in a new tab)" data-i18n="live">Live demo <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="card work-card reveal" style="--d:.2s">
             <div class="work-art art-rave"><span class="badge" data-i18n="badge_ev">Event website</span><div class="bgfx"></div><div class="poster"><b>iRAVE<em>2.0</em></b><small>THE OBLEE EDITION</small></div></div>
-            <div class="work-info"><h3 data-i18n="w3h">iRave, the Oblee Edition</h3><p data-i18n="w3p">An event landing page that sets the mood before the first track drops.</p><span class="tag">TypeScript · Vite · Tailwind</span>
+            <div class="work-info"><h3 data-i18n="w3h">iRave, the Oblee Edition</h3><p data-i18n="w3p">An event landing page that sets the mood before the first track drops.</p>
               <div class="work-links"><button type="button" class="link pv-btn" data-pv="https://rave-template.vercel.app/" data-i18n="pv_btn">Preview</button><a class="link" href="https://rave-template.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of the rave event site (opens in a new tab)" data-i18n="live">Live demo <span aria-hidden="true">↗</span></a></div></div>
           </article>
         </div>
@@ -810,12 +804,6 @@
         <div class="card about-panel reveal">
           <div><div class="kicker" data-i18n="ab_k">The Aether Timi approach</div><h2 data-i18n="ab_h">Technology with a <span class="gradient">human perspective.</span></h2>
             <p data-i18n="ab_p">Aether Timi is an independent digital agency built around a simple belief: technology should make good ideas more powerful. We combine creative direction, modern development tools and AI-assisted workflows while keeping human judgement at the centre of every decision.</p></div>
-          <div class="principles">
-            <div class="principle"><span class="check" aria-hidden="true">✦</span><div><strong data-i18n="pc1">Purpose before decoration</strong><span class="d" data-i18n="pc1d">Design choices support a clear goal.</span></div></div>
-            <div class="principle"><span class="check" aria-hidden="true">✦</span><div><strong data-i18n="pc2">Built for real devices</strong><span class="d" data-i18n="pc2d">Responsive experiences across screen sizes.</span></div></div>
-            <div class="principle"><span class="check" aria-hidden="true">✦</span><div><strong data-i18n="pc3">AI-assisted, human-reviewed</strong><span class="d" data-i18n="pc3d">Efficiency without losing thoughtful oversight.</span></div></div>
-            <div class="principle"><span class="check" aria-hidden="true">✦</span><div><strong data-i18n="pc4">Clear collaboration</strong><span class="d" data-i18n="pc4d">Defined scope, feedback and delivery steps.</span></div></div>
-          </div>
         </div>
       </div>
     </section>
@@ -829,24 +817,13 @@
         <div class="founder-content reveal" style="--d:.12s">
           <div class="kicker" data-i18n="fd_k">The mind behind the vision</div>
           <h2 id="founder-title" data-i18n="fd_h">Turning ideas into <span class="gradient">digital experiences.</span></h2>
-          <h3 data-i18n="fd_h3">The person behind Aether Timi.</h3>
           <p class="founder-meta" data-i18n="fd_meta">Timi · Based in Nigeria · Working with clients anywhere</p>
           <p class="founder-copy" data-i18n="fd_copy">I believe every great digital experience starts with an idea worth bringing to life. Through thoughtful website design, modern development and creative innovation, I build digital experiences that help businesses establish their presence and stand out online.</p>
-          <div class="founder-skills"><span class="tag" data-i18n="fd_t1">Website Design</span><span class="tag" data-i18n="fd_t2">Web Development</span><span class="tag" data-i18n="fd_t3">Digital Innovation</span></div>
-          <blockquote data-i18n="fd_q">"We Transform Ideas Into Digital Experiences."</blockquote>
           <a class="btn btn-primary" href="#contact" data-i18n="fd_btn">Let's build something meaningful <span class="arr" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-
-    <section style="padding-top:0">
-      <div class="container">
-        <div class="card cta reveal"><div class="kicker" data-i18n="cta_k">Have an idea?</div><h2 data-i18n="cta_h">Let's create something <span class="gradient">worth remembering.</span></h2>
-          <p data-i18n="cta_p">Tell us what you have in mind. We'll discuss your goals and the right digital solution for your next step.</p>
-          <a class="btn btn-primary" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" data-i18n="cta_btn">Chat on WhatsApp <span class="arr" aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
 
     <section id="contact" style="padding-top:0">
       <div class="container">
