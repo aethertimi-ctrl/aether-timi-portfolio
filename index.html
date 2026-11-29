@@ -30,8 +30,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet"></noscript>
   <script>
     document.documentElement.classList.add('js');
     (function(){
@@ -522,6 +522,62 @@
     @keyframes pulse{50%{opacity:.45;transform:scale(.8)}}
     @keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 
+    /* human pass: warmer, calmer, less machine-made */
+    :root{--bg:#17130F;--panel:#221D18;--panel2:#1C1814;--text:#F6EFE4;--muted:#BDB1A2;--line:rgba(246,239,228,.14);--cyan:#EDA67F;--mint:#9CCB8F;--blue:#5B8CF0;--btn:#3A66D9;--accent2:#EDA67F;--head:"Fraunces",Georgia,"Times New Roman",serif}
+    :root[data-theme="light"]{--bg:#FBF7F0;--panel:#FFFFFF;--panel2:#F5EEE2;--text:#1F1A15;--muted:#5F5448;--line:rgba(60,40,20,.14);--accent:#A8482A;--accent2:#A8482A;--blue:#2F5FD0;--btn:#2F5FD0;--mint:#2F7A4B}
+    html[lang="ar"],html[lang="hi"],html[lang="zh"]{--head:var(--body)}
+    body{background:var(--bg)}
+    .ambient,:root[data-theme="light"] .ambient{background:var(--bg)}
+    .glow,.shard,.orb,.orbit,.chip{display:none}
+    .hero::before,:root[data-theme="light"] .hero::before{display:none}
+    .hero{padding:96px 0 88px}
+    .hero-grid.is-solo{grid-template-columns:1fr}
+    .hero-grid.is-solo>div{max-width:860px}
+    h1,h2,h3{font-weight:500;letter-spacing:-.015em;line-height:1.14}
+    h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em;max-width:820px}
+    .gradient,h1 .gradient .w,:root[data-theme="light"] .gradient,:root[data-theme="light"] h1 .gradient .w,h1 .gradient .w:nth-child(n),:root[data-theme="light"] h1 .gradient .w:nth-child(n){background:none !important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent2) !important;-webkit-text-fill-color:currentColor;font-style:italic;font-weight:500}
+    html[lang="ar"] .gradient,html[lang="hi"] .gradient,html[lang="zh"] .gradient,html[lang="ar"] .gradient *,html[lang="hi"] .gradient *,html[lang="zh"] .gradient *{font-style:normal}
+    .kicker,:root[data-theme="light"] .kicker{color:var(--accent2);font:italic 500 17px var(--head);letter-spacing:0;text-transform:none}
+    html[lang="ar"] .kicker,html[lang="hi"] .kicker,html[lang="zh"] .kicker{font-style:normal;font-family:var(--body)}
+    .kicker::before,:root[data-theme="light"] .kicker::before{display:none}
+    .eyebrow,:root[data-theme="light"] .eyebrow{padding:0;border:0;background:none;color:var(--muted);font-size:15px;letter-spacing:0;text-transform:none}
+    .pulse{box-shadow:none;animation:none;width:9px;height:9px}
+    .hero-copy{font-size:19px;max-width:620px}
+    .btn-primary,:root[data-theme="light"] .btn-primary{background:var(--btn);color:#fff;box-shadow:none}
+    .btn-primary::after{display:none}
+    .btn-primary:hover{background:color-mix(in srgb,var(--btn) 88%,#000);box-shadow:none;transform:translateY(-2px)}
+    .btn-outline,:root[data-theme="light"] .btn-outline{background:transparent;border-color:var(--line);color:var(--text);border-color:rgba(127,110,90,.45)}
+    .btn-outline:hover,:root[data-theme="light"] .btn-outline:hover{border-color:var(--accent2);background:transparent;transform:translateY(-2px)}
+    .progress,.nav-ind{background:var(--accent2);box-shadow:none}
+    .nav-wrap{background:rgba(23,19,15,.88)}
+    :root[data-theme="light"] .nav-wrap{background:rgba(251,247,240,.9)}
+    .nav-links a{color:var(--muted)}
+    .nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--text)}
+    :root[data-theme="light"] .nav-links a{color:var(--muted)}
+    .card,:root[data-theme="light"] .card{border-radius:18px;background:var(--panel);box-shadow:none;border:1px solid var(--line)}
+    :root[data-theme="light"] .card{box-shadow:0 1px 0 rgba(60,40,20,.04),0 10px 28px rgba(60,40,20,.06)}
+    .card::before,:root[data-theme="light"] .card::before{display:none}
+    .card:hover,:root[data-theme="light"] .card:hover{box-shadow:0 14px 34px rgba(0,0,0,.28)}
+    :root[data-theme="light"] .card:hover{box-shadow:0 16px 36px rgba(60,40,20,.12)}
+    .stats,:root[data-theme="light"] .stats{background:transparent}
+    .service-icon,:root[data-theme="light"] .service-icon,:root[data-theme="light"] .contact-icon,:root[data-theme="light"] .check,.contact-icon,.check{background:rgba(237,166,127,.12);border-color:rgba(237,166,127,.3);color:var(--accent2);border-radius:14px}
+    :root[data-theme="light"] .service-icon,:root[data-theme="light"] .contact-icon,:root[data-theme="light"] .check{background:rgba(168,72,42,.08);border-color:rgba(168,72,42,.22)}
+    .link,:root[data-theme="light"] .link{color:var(--accent2)}
+    .link:hover,:root[data-theme="light"] .link:hover{color:var(--text)}
+    .tag,:root[data-theme="light"] .tag{background:transparent;color:var(--text);border-color:rgba(127,110,90,.4)}
+    .service li::before{background:var(--accent2)}
+    .field input,.field select,.field textarea{background:rgba(0,0,0,.18)}
+    :root[data-theme="light"] .field input,:root[data-theme="light"] .field select,:root[data-theme="light"] .field textarea{background:#fff}
+    .field input:focus,.field select:focus,.field textarea:focus,:root[data-theme="light"] .field input:focus,:root[data-theme="light"] .field select:focus,:root[data-theme="light"] .field textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(237,166,127,.2)}
+    .founder-image{transform:rotate(-1.6deg);transition:transform .5s var(--ease)}
+    .founder-image:hover{transform:rotate(0)}
+    .founder-image img{border-radius:6px;border:10px solid #FFFDF8;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    :root[data-theme="light"] .founder-image img{box-shadow:0 18px 40px rgba(60,40,20,.2)}
+    .founder-content blockquote{font-family:var(--head);font-style:italic;font-weight:500;border-color:var(--accent2)}
+    .cta::after,:root[data-theme="light"] .cta::after{display:none}
+    .js .reveal{transform:translateY(16px);transition-duration:.6s}
+    @media (max-width:1020px){.nav-links,:root[data-theme="light"] .nav-links{background:var(--bg)}}
+
     /* responsive */
     @media (max-width:1060px){
       .services-grid{grid-template-columns:repeat(2,1fr)}
@@ -608,9 +664,7 @@
 
   <main id="main">
     <section class="hero" id="home" style="padding-bottom:96px">
-      <div class="glow g1" data-speed="0.12" aria-hidden="true"></div>
-      <div class="glow g2" data-speed="-0.08" aria-hidden="true"></div>
-      <div class="container hero-grid">
+      <div class="container hero-grid is-solo">
         <div>
           <div class="eyebrow rise" style="--d:0s" data-i18n="eyebrow"><span class="pulse"></span> Creative thinking. Intelligent execution.</div>
           <h1 id="h1" aria-label="We build digital experiences that move brands forward.">
@@ -623,21 +677,6 @@
             <a class="btn btn-outline btn-down" href="#work" data-i18n="hero_explore">Explore our work <span class="arr" aria-hidden="true">↓</span></a>
           </div>
           <div class="micro-trust rise" style="--d:1.05s" data-i18n="micro"><span class="micro-line"></span> Strategy · Design · Development · Based in Nigeria, working worldwide</div>
-        </div>
-        <div class="visual rise" style="--d:.5s" role="img" aria-label="Abstract illustration of a digital interface orbiting a glowing sphere">
-          <div class="orb"></div>
-          <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"><i></i></div>
-          <div class="core-card" id="coreCard">
-            <div class="tilt-inner">
-              <div class="card-top"><span data-i18n="card_top">Digital experience / 001</span><span class="dots"><i></i><i></i><i></i></span></div>
-              <div class="mini-screen">
-                <div class="screen-line big"></div><div class="screen-line"></div><div class="screen-line short"></div>
-                <div class="screen-grid"><span></span><span></span><span></span></div>
-              </div>
-              <div class="card-bottom"><span data-i18n="card_bottom">Designed for impact</span><span class="status" data-i18n="card_status">● LIVE CONCEPT</span></div>
-            </div>
-          </div>
-          <span class="chip c1" data-i18n="ai">AI-assisted</span><span class="chip c2" data-i18n="human">Human-guided</span><span class="shard"></span>
         </div>
       </div>
     </section>
@@ -654,22 +693,22 @@
       <div class="container">
         <div class="section-head reveal"><div class="kicker" data-i18n="svc_k">What we do</div><h2 data-i18n="svc_h">Digital solutions built around <span class="gradient">your next move.</span></h2><p data-i18n="svc_p">Whether you're starting from zero or ready to elevate an existing brand, we bring the strategy, design and development together.</p></div>
         <div class="services-grid">
-          <article class="card service tilt reveal">
+          <article class="card service reveal">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
             <h3 data-i18n="s1h">Website Design &amp; Development</h3><p data-i18n="s1p">Responsive, engaging websites that communicate your value and make it easy for customers to take action.</p>
             <ul><li data-i18n="s1a">Business and corporate websites</li><li data-i18n="s1b">Landing pages and portfolios</li><li data-i18n="s1c">E-commerce and website redesigns</li></ul>
           </article>
-          <article class="card service tilt reveal" style="--d:.08s">
+          <article class="card service reveal" style="--d:.08s">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg></div>
             <h3 data-i18n="s2h">Interactive Digital Experiences</h3><p data-i18n="s2p">Memorable, personalized websites that turn special moments, campaigns and events into experiences.</p>
             <ul><li data-i18n="s2a">Birthday, wedding and proposal websites</li><li data-i18n="s2b">Event and celebration landing pages</li><li data-i18n="s2c">Custom animations and interactions</li></ul>
           </article>
-          <article class="card service tilt reveal" style="--d:.16s">
+          <article class="card service reveal" style="--d:.16s">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" opacity=".6"/></svg></div>
             <h3 data-i18n="s3h">Branding &amp; Creative Design</h3><p data-i18n="s3p">Consistent visual systems and creative assets that help your business look confident and recognizable.</p>
             <ul><li data-i18n="s3a">Visual identity concepts</li><li data-i18n="s3b">Promotional graphics</li><li data-i18n="s3c">Social media design assets</li></ul>
           </article>
-          <article class="card service tilt reveal" style="--d:.24s">
+          <article class="card service reveal" style="--d:.24s">
             <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
             <h3 data-i18n="s4h">Digital Products</h3><p data-i18n="s4p">Practical, ready-to-customize digital resources designed to help creators and businesses move faster.</p>
             <ul><li data-i18n="s4a">Website templates</li><li data-i18n="s4b">Digital business resources</li><li data-i18n="s4c">Customizable creative assets</li></ul>
