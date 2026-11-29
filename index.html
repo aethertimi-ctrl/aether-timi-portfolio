@@ -547,7 +547,17 @@
       .nav-ind{display:none}
     }
     @media (max-width:620px){
-      .services-grid,.process-grid,.contact-grid{grid-template-columns:1fr}
+      .process-grid,.contact-grid{grid-template-columns:1fr}
+      .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .service{padding:18px 14px}
+      .service-icon{width:40px;height:40px;border-radius:12px;margin-bottom:14px}
+      .service-icon svg{width:20px;height:20px}
+      .service h3{font-size:16px;line-height:1.2;margin-bottom:8px;overflow-wrap:anywhere}
+      .service p{font-size:13px;line-height:1.5;margin-bottom:14px;overflow-wrap:anywhere}
+      .service ul{padding-top:12px;gap:7px;font-size:12px}
+      .service li{gap:8px;overflow-wrap:anywhere}
+      .service li::before{width:5px;height:5px;margin-top:7px}
+      html[lang="de"] .service h3,html[lang="de"] .service p,html[lang="de"] .service li{hyphens:auto}
       .orbit.o3{width:340px;height:340px}.orbit.o1{width:320px}.orbit.o2{width:340px;height:220px}
       .orb{width:270px;height:270px}
       .visual{min-height:400px}
