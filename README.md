@@ -5,7 +5,7 @@ Live at https://aether-timi-portfolio.vercel.app
 
 ## What's inside
 - `index.html` — the whole site (HTML, CSS and JavaScript in one file, no build step)
-- `assets/` — SVG logo set (horizontal dark/light, monochrome, symbol) and favicon
+- `assets/` — logo set (monogram light/dark, full wordmark light/dark), favicon and touch icon
 - `og-image.png` — social sharing image (1200×630)
 - `404.html`, `robots.txt`, `sitemap.xml`, `vercel.json`
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="144 100 912 912" fill="#1C1915" stroke="#1C1915" role="img" aria-label="Aether Timi">
+  <g>
+    <circle cx="600" cy="556" r="452" fill="none" stroke-width="1.35" vector-effect="non-scaling-stroke"/>
+    <path d="M552 332 L600 330 L408 820 L348 820 Z"/>
+    <path d="M600 330 L668 332 L888 820 L792 820 Z"/>
+    <rect x="316" y="814" width="98" height="10"/>
+    <rect x="784" y="812" width="132" height="12"/>
+    <rect x="292" y="298" width="616" height="32"/>
+    <rect x="292" y="284" width="16" height="60"/>
+    <rect x="892" y="284" width="16" height="60"/>
+    <rect x="582" y="298" width="36" height="248"/>
+    <rect x="582" y="574" width="36" height="246"/>
+    <rect x="544" y="814" width="112" height="10"/>
+    <rect x="468" y="552" width="272" height="16"/>
+  </g>
+</svg>
