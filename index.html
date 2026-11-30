@@ -569,8 +569,10 @@
     .field input,.field select,.field textarea{background:rgba(0,0,0,.18)}
     :root[data-theme="light"] .field input,:root[data-theme="light"] .field select,:root[data-theme="light"] .field textarea{background:#fff}
     .field input:focus,.field select:focus,.field textarea:focus,:root[data-theme="light"] .field input:focus,:root[data-theme="light"] .field select:focus,:root[data-theme="light"] .field textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(237,166,127,.2)}
-    .founder-image{transform:rotate(-1.6deg);transition:transform .5s var(--ease)}
-    .founder-image:hover{transform:rotate(0)}
+    .founder-image::before{display:none}
+    .founder-image .image-label{background:rgba(23,19,15,.88);border-color:rgba(246,239,228,.2);color:#F6EFE4}
+    .founder-image img{transform:rotate(-1.6deg);transition:transform .5s var(--ease)}
+    .founder-image:hover img{transform:rotate(0)}
     .founder-image img{border-radius:6px;border:10px solid #FFFDF8;box-shadow:0 18px 40px rgba(0,0,0,.35)}
     :root[data-theme="light"] .founder-image img{box-shadow:0 18px 40px rgba(60,40,20,.2)}
     .founder-content blockquote{font-family:var(--head);font-style:italic;font-weight:500;border-color:var(--accent2)}
