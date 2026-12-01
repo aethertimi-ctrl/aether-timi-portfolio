@@ -31,14 +31,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet"></noscript>
   <script>
     document.documentElement.classList.add('js');
     (function(){
       var t = null;
       try { t = localStorage.getItem('aether-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (t !== 'light' && t !== 'dark') t = 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -746,6 +746,43 @@
     .fq-box{width:min(680px,100%)}
     .fq-body{overflow:auto;padding:18px 20px 24px;background:var(--panel2);min-height:0}
     .fq-body .faq{max-width:none}
+  
+    /* v2 EDITORIAL: paper, hairlines, big quiet serif */
+    :root{--head:"Fraunces",Georgia,"Times New Roman",serif;--bg:#14110E;--panel:#14110E;--panel2:#1B1712;--text:#F3ECE0;--muted:#B5A999;--line:rgba(243,236,224,.24);--accent2:#E9A27C;--cyan:#E9A27C;--btn:#F3ECE0;--btn-ink:#14110E}
+    :root[data-theme="light"]{--bg:#F6F1E7;--panel:#F6F1E7;--panel2:#EFE7D8;--text:#1A1612;--muted:#5C5247;--line:rgba(26,22,18,.24);--accent:#8F3B20;--accent2:#8F3B20;--cyan:#8F3B20;--btn:#1A1612;--btn-ink:#F6F1E7}
+    section{padding:144px 0}
+    @media (max-width:900px){section{padding:96px 0}}
+    h1,h2,h3{font-weight:400;font-optical-sizing:auto}
+    h1{font-size:clamp(46px,8.2vw,118px);letter-spacing:-.035em;line-height:1;max-width:none;text-wrap:balance}
+    h2{font-size:clamp(34px,5.2vw,68px);letter-spacing:-.025em;line-height:1.05}
+    h3{font-weight:500;letter-spacing:-.01em}
+    .gradient,.gradient .w,:root[data-theme="light"] .gradient,:root[data-theme="light"] .gradient .w{font-style:italic;color:var(--accent2) !important;-webkit-text-fill-color:currentColor !important}
+    html[lang="ar"] .gradient,html[lang="hi"] .gradient,html[lang="zh"] .gradient{font-style:normal}
+    .section-head{max-width:880px;border-top:1px solid var(--text);padding-top:22px}
+    .kicker,:root[data-theme="light"] .kicker{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+    html[lang="ar"] .kicker,html[lang="hi"] .kicker,html[lang="zh"] .kicker{letter-spacing:0;font-style:normal}
+    .hero-copy{font-size:20px;line-height:1.6;max-width:560px}
+    .nav-wrap,:root[data-theme="light"] .nav-wrap{background:var(--bg);border-bottom:1px solid var(--line)}
+    .brand-text{font-weight:500;letter-spacing:.3em}
+    .btn{border-radius:999px;font-weight:500;letter-spacing:.01em;padding:15px 28px}
+    .btn-primary,:root[data-theme="light"] .btn-primary{background:var(--btn);color:var(--btn-ink)}
+    .btn-primary:hover{background:var(--accent2);color:var(--bg)}
+    .btn-outline,:root[data-theme="light"] .btn-outline{border:0;border-bottom:1px solid var(--text);border-radius:0;padding:15px 2px;background:transparent}
+    .btn-outline:hover,:root[data-theme="light"] .btn-outline:hover{border-bottom-color:var(--accent2);color:var(--accent2);transform:none}
+    .card,:root[data-theme="light"] .card{background:transparent;border:0;border-top:1px solid var(--text);border-radius:0;box-shadow:none}
+    .card:hover,:root[data-theme="light"] .card:hover{box-shadow:none;transform:none}
+    .service{padding-inline:0}
+    .service-icon,.contact-icon,.check,:root[data-theme="light"] .service-icon,:root[data-theme="light"] .contact-icon,:root[data-theme="light"] .check{background:transparent;border:0;color:var(--accent2);border-radius:0}
+    .tag,:root[data-theme="light"] .tag{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:0;color:var(--muted)}
+    .work-card,:root[data-theme="light"] .work-card{border:1px solid var(--line);border-top:1px solid var(--text);border-radius:2px}
+    .step-num,:root[data-theme="light"] .step-num{font:italic 400 28px/1 var(--head);letter-spacing:0;color:var(--accent2)}
+    .founder-image img,:root[data-theme="light"] .founder-image img{border:0;border-radius:2px;box-shadow:none;transform:none}
+    .founder-content blockquote{font-size:22px;font-weight:400;border-left:1px solid var(--accent2);padding-left:22px}
+    .hs-blob,:root:not([data-theme="light"]) .hs-blob{width:min(360px,86%);aspect-ratio:.78;border-radius:999px 999px 4px 4px;background:var(--panel2);border:1px solid var(--line)}
+    .hs-phone{box-shadow:0 30px 60px rgba(40,25,10,.22);outline:0;transform:rotate(2deg)}
+    .hs-chip{border-radius:4px;font-weight:500}
+    .field input,.field select,.field textarea,:root[data-theme="light"] .field input,:root[data-theme="light"] .field select,:root[data-theme="light"] .field textarea{background:transparent;border:0;border-bottom:1px solid var(--text);border-radius:0}
+    footer{border-top:1px solid var(--text)}
   </style>
 </head>
 <body>
