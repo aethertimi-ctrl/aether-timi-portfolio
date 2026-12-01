@@ -646,6 +646,12 @@
     .footer-inner .brand-text{font-size:14px}
     @media (max-width:420px){.brand{gap:9px}.brand img{height:38px;width:38px}.brand-text{font-size:12.5px;letter-spacing:.16em}}
     @media (max-width:350px){.nav .brand-text{display:none}}
+    /* real demo screenshots */
+    .hs-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+    .work-art{position:relative;overflow:hidden}
+    .work-art .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+    .work-card:hover .shot{transform:scale(1.04)}
+    .work-art .badge{position:absolute;z-index:2}
     /* responsive */
     @media (max-width:1060px){
       .services-grid{grid-template-columns:repeat(2,1fr)}
@@ -792,9 +798,9 @@
           <button type="button" class="hs-chip hs-c1" id="hs-open"><i aria-hidden="true">&#9654;&#xFE0E;</i> <span data-i18n="hv_c1">Live demo, tap to preview</span></button>
           <div class="hs-phone" aria-hidden="true"><span class="hs-notch"></span>
             <div class="hs-screen">
-              <div class="hs-slide s1 on"><span class="ring"></span><div><small>happy</small><b>birthday</b></div><em>BIRTHDAY WEBSITE</em></div>
-              <div class="hs-slide s2"><span class="orb"></span><div><b>A day<br>to celebrate</b></div><em>BIRTHDAY WEBSITE</em></div>
-              <div class="hs-slide s3"><div><b>iRAVE <sup>2.0</sup></b><small>THE OBLEE EDITION</small></div><em>EVENT WEBSITE</em></div>
+              <div class="hs-slide s1 on"><img src="assets/demos/birthday.webp" width="480" height="1039" alt=""></div>
+              <div class="hs-slide s2"><img src="assets/demos/tiana.webp" width="480" height="935" alt="" loading="lazy"></div>
+              <div class="hs-slide s3"><img src="assets/demos/rave.webp" width="480" height="1039" alt="" loading="lazy"></div>
             </div>
           </div>
           <div class="hs-chip hs-c2" data-i18n="hv_c2">Made for phones first</div>
@@ -831,17 +837,17 @@
         <div class="section-head reveal"><div class="kicker" data-i18n="wk_k">Selected work</div><h2 data-i18n="wk_h">Good ideas deserve <span class="gradient">great execution.</span></h2><p data-i18n="wk_p">A selection of celebration and event websites built by Aether Timi. Open any live demo to see it in action.</p></div>
         <div class="work-grid" data-slider>
           <article class="card work-card reveal">
-            <div class="work-art art-birthday"><span class="badge" data-i18n="badge_bd">Birthday website</span><div class="bgfx"></div><div class="poster"><i>happy</i><b>birthday</b></div></div>
+            <div class="work-art art-birthday"><span class="badge" data-i18n="badge_bd">Birthday website</span><img class="shot" src="assets/demos/birthday.webp" style="object-position:center 24%" width="480" height="1039" alt="" loading="lazy"></div>
             <div class="work-info"><h3 data-i18n="w1h">Burgundy &amp; Rose-Gold Birthday</h3><p data-i18n="w1p">A responsive birthday website in burgundy and rose-gold, built to feel personal.</p>
               <div class="work-links"><button type="button" class="link pv-btn" data-pv="https://birthday-website-nine-coral.vercel.app/" data-i18n="pv_btn">Preview</button><a class="link" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of the birthday website (opens in a new tab)" data-i18n="live">Live demo <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="card work-card reveal" style="--d:.1s">
-            <div class="work-art art-tiana"><span class="badge" data-i18n="badge_bd">Birthday website</span><div class="bgfx"></div><div class="poster"><b>A day<br>to celebrate</b></div></div>
+            <div class="work-art art-tiana"><span class="badge" data-i18n="badge_bd">Birthday website</span><img class="shot" src="assets/demos/tiana.webp" style="object-position:center 58%" width="480" height="935" alt="" loading="lazy"></div>
             <div class="work-info"><h3 data-i18n="w2h">Personalised Birthday Website</h3><p data-i18n="w2p">A personalised birthday website with a warm, soft look and thoughtful details.</p>
               <div class="work-links"><button type="button" class="link pv-btn" data-pv="https://tiana-template.vercel.app/" data-i18n="pv_btn">Preview</button><a class="link" href="https://tiana-template.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of the personalised birthday website (opens in a new tab)" data-i18n="live">Live demo <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="card work-card reveal" style="--d:.2s">
-            <div class="work-art art-rave"><span class="badge" data-i18n="badge_ev">Event website</span><div class="bgfx"></div><div class="poster"><b>iRAVE<em>2.0</em></b><small>THE OBLEE EDITION</small></div></div>
+            <div class="work-art art-rave"><span class="badge" data-i18n="badge_ev">Event website</span><img class="shot" src="assets/demos/rave.webp" style="object-position:center 25%" width="480" height="1039" alt="" loading="lazy"></div>
             <div class="work-info"><h3 data-i18n="w3h">iRave, the Oblee Edition</h3><p data-i18n="w3p">An event landing page that sets the mood before the first track drops.</p>
               <div class="work-links"><button type="button" class="link pv-btn" data-pv="https://rave-template.vercel.app/" data-i18n="pv_btn">Preview</button><a class="link" href="https://rave-template.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of the rave event site (opens in a new tab)" data-i18n="live">Live demo <span aria-hidden="true">↗</span></a></div></div>
           </article>
