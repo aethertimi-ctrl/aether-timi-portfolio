@@ -30,7 +30,7 @@ Each card in the Work section has a "Live demo coming soon" label. Once a projec
 ## Contact
 - WhatsApp: +234 813 934 2375 (https://wa.me/2348139342375)
 - Email: Aethertimi@gmail.com
-- GitHub: https://github.com/aethertimi-ctrl · X: https://x.com/AetherTimi · LinkedIn: https://www.linkedin.com/in/aether-timi
+- GitHub: https://github.com/aethertimi-ctrl · X: https://x.com/AetherTimi
 
 ## Languages
 The site switches between English, Hausa, Yorùbá, Igbo, French, Spanish, Portuguese, Arabic (right-to-left), German, Chinese and Hindi (globe menu in the header). All text lives in the
