@@ -1,39 +1,106 @@
-# Aether Timi — Digital Agency Website
+<div align="center">
 
-The website for Aether Timi, an AI-assisted digital agency based in Nigeria and working worldwide.
-Live at https://aether-timi-portfolio.vercel.app
+# Aether Timi
 
-## What's inside
-- `index.html` — the whole site (HTML, CSS and JavaScript in one file, no build step)
-- `assets/` — logo set (monogram light/dark, full wordmark light/dark), favicon and touch icon
-- `og-image.png` — social sharing image (1200×630)
-- `404.html`, `robots.txt`, `sitemap.xml`, `vercel.json`
+### AI Creative Developer · Web Design · Interactive Digital Experiences
 
-## Features
-- Original A+T monogram logo, drawn as vectors
-- Futuristic dark design with motion that respects `prefers-reduced-motion`
-- Light and dark themes: follows the visitor's system setting, with a toggle in the header that remembers their choice
-- Responsive on mobile, tablet and desktop, with keyboard-friendly navigation
-- Selected work section featuring projects from GitHub
-- Contact form that opens a ready-to-send WhatsApp or email message
+**A considered digital presence for creative work, ideas and client projects.**
+
+[Visit the live website](https://aether-timi-portfolio.vercel.app) · [GitHub profile](https://github.com/aethertimi-ctrl) · [Contact](mailto:aethertimi@gmail.com)
+
+</div>
+
+---
+
+## About the project
+
+The Aether Timi website is the personal portfolio and digital home of **Aether Timi**, an AI Creative Developer based in Nigeria and working with clients and ideas beyond borders.
+
+It presents the creative direction, services, selected projects and contact options in one responsive experience. The visual identity pairs a futuristic interface with a restrained dark palette, warm bronze accents and a custom A+T monogram.
+
+## Highlights
+
+- **Distinctive brand identity** — custom A+T monogram, wordmark and supporting brand assets.
+- **Theme selection** — light and dark appearances, with system preference detection and a remembered visitor choice.
+- **Responsive experience** — layouts and navigation designed for mobile, tablet and desktop.
+- **Accessible motion** — interface transitions respect the visitor's `prefers-reduced-motion` setting.
+- **Selected work** — a curated introduction to projects and digital concepts.
+- **Contact journey** — enquiry actions prepare a message for WhatsApp or email.
+- **Multilingual interface** — language options include English, Hausa, Yorùbá, Igbo, French, Spanish, Portuguese, Arabic, German, Chinese and Hindi.
+- **Search and sharing essentials** — social sharing artwork, favicon, sitemap and robots file.
+
+> Design with intention. Build with creativity. Make it memorable.
+
+## Technology
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- SVG brand assets
+- Vercel deployment
+
+This is a lightweight static website. The main experience is contained in `index.html`; there is no package installation or framework build step.
 
 ## Run locally
-Open `index.html` in a browser, or run `python -m http.server 8000` and visit http://localhost:8000.
 
-## Deploy
-Pushed to `main`, Vercel deploys it automatically (framework preset: Other, no build command, output directory `.`).
+1. Clone the repository:
 
-## Adding a live demo to a work card
-Each card in the Work section has a "Live demo coming soon" label. Once a project is deployed, replace that
-`<span class="soon">` with `<a class="link" href="LIVE_URL" target="_blank" rel="noopener">Live demo ↗</a>`.
+   ```bash
+   git clone https://github.com/aethertimi-ctrl/aether-timi-portfolio.git
+   cd aether-timi-portfolio
+   ```
+
+2. Open `index.html` in your browser, or start a local server:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+3. Visit [http://localhost:8000](http://localhost:8000).
+
+## Project structure
+
+```text
+.
+├── index.html          # Main website, styles and scripts
+├── assets/             # Logos, monogram, icons and supporting assets
+├── og-image.png        # Social sharing image
+├── 404.html            # Custom not-found page
+├── privacy.html        # Privacy information
+├── robots.txt          # Search crawler instructions
+├── sitemap.xml         # Sitemap
+└── vercel.json         # Vercel configuration
+```
+
+## Deployment
+
+The site is deployed on Vercel:
+
+**Live:** https://aether-timi-portfolio.vercel.app
+
+The repository is configured for a static deployment. For a new Vercel project, import this repository, choose **Other** as the framework preset, leave the build command empty, and use the repository root as the output directory.
+
+## Customisation notes
+
+- Update page content and interface copy in `index.html`.
+- The language dictionary is maintained in the `I18N` object. Elements use `data-i18n` keys.
+- Language can be selected through the site interface or a supported query parameter such as `?lang=fr`.
+- Review translations with native speakers before using them for formal or commercial communication.
+- Replace project-card links as new work is published.
 
 ## Contact
-- WhatsApp: +234 813 934 2375 (https://wa.me/2348139342375)
-- Email: Aethertimi@gmail.com
-- GitHub: https://github.com/aethertimi-ctrl · X: https://x.com/AetherTimi
 
-## Languages
-The site switches between English, Hausa, Yorùbá, Igbo, French, Spanish, Portuguese, Arabic (right-to-left), German, Chinese and Hindi (globe menu in the header). All text lives in the
-`I18N` object in the script at the bottom of `index.html`; elements carry `data-i18n="key"`. A visitor's choice is
-remembered, and `?lang=ha`, `?lang=fr`, `?lang=ar` and so on opens the site in that language. Translations were drafted by AI
-and should be checked by a native speaker.
+- **Website:** [aether-timi-portfolio.vercel.app](https://aether-timi-portfolio.vercel.app)
+- **Email:** [aethertimi@gmail.com](mailto:aethertimi@gmail.com)
+- **GitHub:** [@aethertimi-ctrl](https://github.com/aethertimi-ctrl)
+- **TikTok:** [@aethertimi](https://www.tiktok.com/@aethertimi)
+
+---
+
+<div align="center">
+
+**Aether Timi — AI Creative Developer**
+
+*Your vision. My creativity. One unforgettable digital experience.*
+
+</div>
