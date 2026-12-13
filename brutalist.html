@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4F4F0">
+  <title>Aether Timi — Brutalist Edition | AI Creative Developer</title>
+  <meta name="description" content="An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
+  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/brutalist">
+  <meta property="og:title" content="Aether Timi — AI Creative Developer for Websites and Brands">
+  <meta property="og:description" content="An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/brutalist">
+  <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AetherTimi">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F4F4F0;
+      --white: #FFFFFF;
+      --ink: #000000;
+      --yellow: #FFDE00;
+      --orange: #FF5C00;
+      --lime: #A3E635;
+      --border: 3px solid #000000;
+      --shadow: 6px 6px 0px #000000;
+      --head: "Archivo Black", "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --body: "Space Grotesk", Arial, sans-serif;
+      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--head);
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      margin: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 999;
+      background: var(--yellow);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+      font-family: var(--mono);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .skip:focus { left: 12px; }
+
+    /* Progress bar */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--orange);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 120;
+    }
+
+    /* Buttons — snap down-right into shadow on hover */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--yellow);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transform: translate(0, 0);
+      transition: transform 0.08s linear, box-shadow 0.08s linear, background-color 0.08s linear;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translate(6px, 6px);
+      box-shadow: 0px 0px 0px #000000;
+    }
+
+    .btn-orange { background: var(--orange); }
+    .btn-lime   { background: var(--lime); }
+    .btn-white  { background: var(--white); }
+    .btn-dark   { background: var(--ink); color: var(--yellow); }
+    .btn-sm     { padding: 9px 14px; font-size: 12px; }
+
+    /* Tags & Kickers */
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: var(--border);
+      background: var(--lime);
+      margin-bottom: 16px;
+    }
+
+    .kicker--yellow { background: var(--yellow); }
+    .kicker--orange { background: var(--orange); }
+    .kicker--white  { background: var(--white); }
+
+    .hl {
+      display: inline-block;
+      background: var(--yellow);
+      border: var(--border);
+      padding: 0 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .hl--lime   { background: var(--lime); }
+    .hl--orange { background: var(--orange); }
+
+    /* Card base */
+    .card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Edition Top Strip */
+    .edition-bar {
+      background: var(--ink);
+      color: var(--white);
+      border-bottom: var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .edition-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+    .edition-bar__links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .edition-bar a {
+      padding: 3px 10px;
+      border: 2px solid var(--white);
+      color: var(--white);
+      font-weight: 700;
+    }
+    .edition-bar a[aria-current="page"],
+    .edition-bar a:hover {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+
+    /* Navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--white);
+      border-bottom: var(--border);
+    }
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border: var(--border);
+      background: var(--yellow);
+      padding: 4px;
+    }
+    .brand-text {
+      font-family: var(--head);
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
