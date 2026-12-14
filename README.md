@@ -20,7 +20,7 @@ It presents the creative direction, services, selected projects and contact opti
 
 ## Highlights
 
-- **Ten visual editions** — Classic (`/`), Comic (`/comic`), Clay (`/clay`), Terminal (`/terminal`), Brutalist (`/brutalist`), Desktop OS (`/desktop`), Bento (`/bento`), Atelier (`/atelier`), Swiss (`/swiss`), and Sketchbook (`/sketchbook`), with a remembered visitor choice.
+- **Ten visual editions** — Classic (`/`), Comic (`/comic`), Clay (`/clay`), Terminal (`/terminal`), Brutalist (`/brutalist`), Blueprint (`/blueprint`), Bento (`/bento`), Atelier (`/atelier`), Swiss (`/swiss`), and Sketchbook (`/sketchbook`), with a remembered visitor choice.
 - **Distinctive brand identity** — custom A+T monogram, wordmark and supporting brand assets.
 - **Theme selection** — light and dark appearances, with system preference detection and a remembered visitor choice.
 - **Responsive experience** — layouts and navigation designed for mobile, tablet and desktop.
@@ -68,7 +68,7 @@ This is a lightweight static website. The main experience is contained in `index
 ├── clay.html           # Soft claymorphism edition (/clay)
 ├── terminal.html       # CLI/HUD terminal edition (/terminal)
 ├── brutalist.html      # Neo-brutalist edition (/brutalist)
-├── desktop.html        # Nostalgic 90s Desktop OS edition (/desktop)
+├── blueprint.html      # Architectural blueprint drafting edition (/blueprint)
 ├── bento.html          # Industrial Bento grid edition (/bento)
 ├── atelier.html        # Quiet-luxury editorial edition (/atelier)
 ├── swiss.html          # International Typographic Style / Swiss grid edition (/swiss)
