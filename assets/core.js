@@ -8,9 +8,7 @@
     { id: 'swiss',      name: 'Swiss',      href: '/swiss',            vibe: '12-col typographic grid',       colors: ['#F8F8F6', '#E63946', '#111111'] },
     { id: 'sketchbook', name: 'Sketchbook', href: '/sketchbook',       vibe: 'Hand-drawn · taped photos',     colors: ['#FAF6EE', '#FFE066', '#23201C'] },
     { id: 'blueprint',  name: 'Blueprint',  href: '/blueprint',        vibe: 'Architectural drafting grid',   colors: ['#0D367B', '#FFD166', '#F4F8FF'] },
-    { id: 'terminal',   name: 'Terminal',   href: '/terminal',         vibe: 'Developer CLI · HUD',           colors: ['#0A0A0C', '#4ADE80', '#F59E0B'] },
     { id: 'brutalist',  name: 'Brutalist',  href: '/brutalist',        vibe: 'Raw neo-brutalist blocks',      colors: ['#F4F4F0', '#FFDE00', '#FF5C00'] },
-    { id: 'clay',       name: 'Clay',       href: '/clay',             vibe: 'Soft 3D claymorphism',          colors: ['#FFF5FA', '#FF8FB8', '#7C5CFF'] },
     { id: 'comic',      name: 'Comic',      href: '/comic',            vibe: 'Pop-art comic book',            colors: ['#F4ECD8', '#E63946', '#FFDE00'] }
   ];
 
@@ -68,7 +66,7 @@
     fab.setAttribute('aria-expanded', 'false');
     fab.innerHTML = '<span class="ae-dots" aria-hidden="true">' +
       curMeta.colors.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') +
-      '</span><span>Editions (10)</span>';
+      '</span><span>Editions (8)</span>';
     document.body.appendChild(fab);
 
     var modal = document.createElement('div');
@@ -88,7 +86,7 @@
     }).join('');
 
     modal.innerHTML = '<div class="ae-ed-panel">' +
-      '<div class="ae-ed-head"><h2>Choose an Edition (10 Styles)</h2>' +
+      '<div class="ae-ed-head"><h2>Choose an Edition (8 Styles)</h2>' +
       '<button class="ae-ed-close" type="button" aria-label="Close editions menu">&times;</button></div>' +
       '<div class="ae-ed-grid">' + cardsHtml + '</div></div>';
     document.body.appendChild(modal);
