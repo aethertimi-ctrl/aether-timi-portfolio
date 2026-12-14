@@ -7,7 +7,7 @@
     { id: 'atelier',    name: 'Atelier',    href: '/atelier',          vibe: 'Quiet luxury · high fashion',   colors: ['#0E0D0C', '#C5A572', '#EAE4D8'] },
     { id: 'swiss',      name: 'Swiss',      href: '/swiss',            vibe: '12-col typographic grid',       colors: ['#F8F8F6', '#E63946', '#111111'] },
     { id: 'sketchbook', name: 'Sketchbook', href: '/sketchbook',       vibe: 'Hand-drawn · taped photos',     colors: ['#FAF6EE', '#FFE066', '#23201C'] },
-    { id: 'desktop',    name: 'Desktop OS', href: '/desktop',          vibe: '90s windows · taskbar',         colors: ['#008080', '#000080', '#C0C0C0'] },
+    { id: 'blueprint',  name: 'Blueprint',  href: '/blueprint',        vibe: 'Architectural drafting grid',   colors: ['#0D367B', '#FFD166', '#F4F8FF'] },
     { id: 'terminal',   name: 'Terminal',   href: '/terminal',         vibe: 'Developer CLI · HUD',           colors: ['#0A0A0C', '#4ADE80', '#F59E0B'] },
     { id: 'brutalist',  name: 'Brutalist',  href: '/brutalist',        vibe: 'Raw neo-brutalist blocks',      colors: ['#F4F4F0', '#FFDE00', '#FF5C00'] },
     { id: 'clay',       name: 'Clay',       href: '/clay',             vibe: 'Soft 3D claymorphism',          colors: ['#FFF5FA', '#FF8FB8', '#7C5CFF'] },
@@ -27,10 +27,9 @@
   function mountEditionsDrawer() {
     if (document.getElementById('ae-ed-fab')) return;
     var cur = currentEdition();
-    var isDesktop = cur === 'desktop';
 
     var css = [
-      '#ae-ed-fab{position:fixed;left:16px;bottom:' + (isDesktop ? '56px' : '16px') + ';z-index:900;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px!important;border:1px solid rgba(255,255,255,.18);background:rgba(17,17,19,.9);color:#F8F8F6;font:600 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s ease,background .2s ease}',
+      '#ae-ed-fab{position:fixed;left:16px;bottom:16px;z-index:900;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px!important;border:1px solid rgba(255,255,255,.18);background:rgba(17,17,19,.9);color:#F8F8F6;font:600 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s ease,background .2s ease}',
       '#ae-ed-fab:hover{transform:translateY(-2px);background:#111113}',
       '#ae-ed-fab:focus-visible{outline:2px solid #EDA67F;outline-offset:3px}',
       '#ae-ed-fab .ae-dots{display:inline-flex;gap:3px}',
