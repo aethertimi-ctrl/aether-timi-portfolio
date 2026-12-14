@@ -2,9 +2,9 @@
 
 # Aether Timi
 
-### AI Creative Developer · Web Design · Interactive Digital Experiences
+### Independent Digital Design & Development Studio
 
-**A considered digital presence for creative work, ideas and client projects.**
+**Thoughtfully designed. Professionally developed. Built to make an impression.**
 
 [Visit the live website](https://aether-timi-portfolio.vercel.app) · [GitHub profile](https://github.com/aethertimi-ctrl) · [Contact](mailto:aethertimi@gmail.com)
 
@@ -14,7 +14,7 @@
 
 ## About the project
 
-The Aether Timi website is the personal portfolio and digital home of **Aether Timi**, an AI Creative Developer based in Nigeria and working with clients and ideas beyond borders.
+The Aether Timi website is the official digital studio of **Aether Timi**, an independent digital design and development studio based in Nigeria and serving clients locally and internationally (Nigerian projects starting from ₦150,000; custom USD quotations available worldwide).
 
 It presents the creative direction, services, selected projects and contact options in one responsive experience. The visual identity pairs a futuristic interface with a restrained dark palette, warm bronze accents and a custom A+T monogram.
 
