@@ -20,7 +20,7 @@ It presents the creative direction, services, selected projects and contact opti
 
 ## Highlights
 
-- **Five visual editions** — Classic (`/`), Comic (`/comic`), Clay (`/clay`), Terminal (`/terminal`), and Brutalist (`/brutalist`), with a remembered visitor choice.
+- **Six visual editions** — Classic (`/`), Comic (`/comic`), Clay (`/clay`), Terminal (`/terminal`), Brutalist (`/brutalist`), and Desktop OS (`/desktop`), with a remembered visitor choice.
 - **Distinctive brand identity** — custom A+T monogram, wordmark and supporting brand assets.
 - **Theme selection** — light and dark appearances, with system preference detection and a remembered visitor choice.
 - **Responsive experience** — layouts and navigation designed for mobile, tablet and desktop.
@@ -68,6 +68,7 @@ This is a lightweight static website. The main experience is contained in `index
 ├── clay.html           # Soft claymorphism edition (/clay)
 ├── terminal.html       # CLI/HUD terminal edition (/terminal)
 ├── brutalist.html      # Neo-brutalist edition (/brutalist)
+├── desktop.html        # Nostalgic 90s Desktop OS edition (/desktop)
 ├── assets/             # Logos, monogram, icons and demo previews
 ├── og-image.png        # Social sharing image
 ├── 404.html            # Custom not-found page
