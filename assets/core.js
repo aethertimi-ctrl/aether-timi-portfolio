@@ -2,7 +2,7 @@
   'use strict';
 
   var EDITIONS = [
-    { id: 'classic',    name: 'Classic',    href: '/?edition=classic', vibe: 'Warm editorial · 11 languages', colors: ['#17130F', '#EDA67F', '#F6EFE4'] },
+    { id: 'classic',    name: 'Classic',    href: '/?edition=classic', vibe: 'Flagship editorial studio',     colors: ['#12100E', '#D99B6C', '#F4EFE6'] },
     { id: 'bento',      name: 'Bento',      href: '/bento',            vibe: 'Industrial modular grid',       colors: ['#F5F5F7', '#111113', '#FFFFFF'] },
     { id: 'atelier',    name: 'Atelier',    href: '/atelier',          vibe: 'Quiet luxury · high fashion',   colors: ['#0E0D0C', '#C5A572', '#EAE4D8'] },
     { id: 'swiss',      name: 'Swiss',      href: '/swiss',            vibe: '12-col typographic grid',       colors: ['#F8F8F6', '#E63946', '#111111'] },
