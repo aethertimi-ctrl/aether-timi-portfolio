@@ -6,7 +6,18 @@
 <title>Aether Timi · Issue #001: The Comic Edition</title>
 <meta name="description" content="The Aether Timi website, redrawn as a comic book. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
 <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/">
+<meta property="og:title" content="Aether Timi · Issue #001: The Comic Edition">
+<meta property="og:description" content="The Aether Timi website, redrawn as a comic book. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aether-timi-portfolio.vercel.app/comic">
+<meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aether Timi · Issue #001: The Comic Edition">
+<meta name="twitter:description" content="The Aether Timi website, redrawn as a comic book. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
+<meta name="twitter:site" content="@AetherTimi">
+<meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#F4ECD8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -458,7 +469,7 @@ footer .fin{font-size:2.6rem}
         <div class="socials"><span class="cap" style="align-self:center">Find us on</span>
           <a class="btn sm wh" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener">GitHub</a>
           <a class="btn sm wh" href="https://x.com/AetherTimi" target="_blank" rel="noopener">X</a>
-          <a class="btn sm wh" href="https://www.tiktok.com/@aethertimi?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">TikTok</a></div>
+          <a class="btn sm wh" href="https://www.tiktok.com/@aethertimi" target="_blank" rel="noopener">TikTok</a></div>
       </div>
       <div class="panel rv" style="--r:.6deg;--d:.1s;--bg:var(--white)">
         <h3 style="font-size:1.9rem;margin-bottom:14px">Start with a few details</h3>
@@ -480,7 +491,7 @@ footer .fin{font-size:2.6rem}
   <div class="wrap">
     <div class="disp fin hl">The end?</div>
     <div class="row"><a href="#work">Work</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="/privacy">Privacy</a></div>
-    <div class="row editions"><span class="cap dk">Edition</span><a class="btn sm wh" href="/?edition=classic" data-edition="classic">Classic</a><a class="btn sm" href="/comic" data-edition="comic" aria-current="page">Comic</a><a class="btn sm wh" href="/clay" data-edition="clay">Clay</a><a class="btn sm wh" href="/terminal" data-edition="terminal">Terminal</a></div>
+    <div class="row editions" role="group" aria-label="Choose an edition"><span class="cap dk">Edition</span><a class="btn sm wh" href="/?edition=classic" data-edition="classic">Classic</a><a class="btn sm" href="/comic" data-edition="comic" aria-current="page">Comic</a><a class="btn sm wh" href="/clay" data-edition="clay">Clay</a><a class="btn sm wh" href="/terminal" data-edition="terminal">Terminal</a><a class="btn sm wh" href="/brutalist" data-edition="brutalist">Brutalist</a></div>
     <p>© <span id="year">2026</span> Aether Timi. All rights reserved.</p>
   </div>
 </footer>
@@ -502,11 +513,14 @@ footer .fin{font-size:2.6rem}
     if(!b.n||!b.m){er.textContent='Please add your name and a short note before sending.';return}
     er.textContent='';window.open('https://wa.me/2348139342375?text='+encodeURIComponent(b.t),'_blank','noopener');
   });
-  document.getElementById('f-mail').addEventListener('click',function(){
-    var b=body();this.href='mailto:Aethertimi@gmail.com?subject='+encodeURIComponent('Project Enquiry - Aether Timi')+'&body='+encodeURIComponent(b.t);
+  document.getElementById('f-mail').addEventListener('click',function(e){
+    var b=body(),er=document.getElementById('f-err');
+    if(!b.n||!b.m){e.preventDefault();er.textContent='Please add your name and a short note before sending.';return}
+    er.textContent='';this.href='mailto:aethertimi@gmail.com?subject='+encodeURIComponent('Project Enquiry - Aether Timi')+'&body='+encodeURIComponent(b.t);
   });
 })();
 </script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
+<script>try{localStorage.setItem('aether-edition','comic')}catch(x){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
 </body>
 </html>

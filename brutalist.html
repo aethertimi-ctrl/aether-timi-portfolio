@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#F4F4F0">
   <title>Aether Timi — Brutalist Edition | AI Creative Developer</title>
-  <meta name="description" content="An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
-  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/brutalist">
-  <meta property="og:title" content="Aether Timi — AI Creative Developer for Websites and Brands">
-  <meta property="og:description" content="An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
+  <meta name="description" content="The Aether Timi website in raw neo-brutalist style. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
+  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/">
+  <meta property="og:title" content="Aether Timi — Brutalist Edition | AI Creative Developer">
+  <meta property="og:description" content="The Aether Timi website in raw neo-brutalist style. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/brutalist">
   <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aether Timi — Brutalist Edition | AI Creative Developer">
+  <meta name="twitter:description" content="The Aether Timi website in raw neo-brutalist style. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
   <meta name="twitter:site" content="@AetherTimi">
+  <meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -27,6 +31,7 @@
       --bg: #F4F4F0;
       --white: #FFFFFF;
       --ink: #000000;
+      --muted: #262626;
       --yellow: #FFDE00;
       --orange: #FF5C00;
       --lime: #A3E635;
@@ -45,7 +50,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 96px;
       overflow-x: clip;
     }
 
@@ -69,7 +74,7 @@
       font-family: var(--head);
       text-transform: uppercase;
       letter-spacing: -0.03em;
-      line-height: 0.96;
+      line-height: 0.98;
       margin: 0;
     }
 
@@ -145,6 +150,13 @@
     .btn-dark   { background: var(--ink); color: var(--yellow); }
     .btn-sm     { padding: 9px 14px; font-size: 12px; }
 
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
     /* Tags & Kickers */
     .kicker {
       display: inline-block;
@@ -167,7 +179,7 @@
       display: inline-block;
       background: var(--yellow);
       border: var(--border);
-      padding: 0 10px;
+      padding: 2px 10px;
       box-shadow: var(--shadow);
     }
 
@@ -179,7 +191,13 @@
       background: var(--white);
       border: var(--border);
       box-shadow: var(--shadow);
+      padding: 28px;
     }
+
+    .card--yellow { background: var(--yellow); }
+    .card--lime   { background: var(--lime); }
+    .card--orange { background: var(--orange); }
+    .card--dark   { background: var(--ink); color: var(--white); }
 
     /* Edition Top Strip */
     .edition-bar {
@@ -237,6 +255,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
+      flex: none;
     }
     .brand img {
       width: 40px;
@@ -256,3 +275,1100 @@
       align-items: center;
       gap: 6px;
       font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .nav-links a {
+      padding: 8px 10px;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--yellow);
+      border-color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      padding: clamp(56px, 7vw, 96px) 0;
+      border-bottom: var(--border);
+    }
+    .band {
+      background: var(--white);
+    }
+    .sec-head {
+      max-width: 780px;
+      margin-bottom: 40px;
+    }
+    .sec-head h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      margin-bottom: 16px;
+    }
+    .sec-head p {
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: clamp(40px, 5vw, 72px);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+    .hero-copy h1 {
+      font-size: clamp(36px, 5.6vw, 66px);
+      line-height: 0.96;
+    }
+    .hero-lede {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+    .trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin-top: 4px;
+    }
+    .trust-list li {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: var(--border);
+      background: var(--white);
+    }
+
+    /* Hero Demo Frame */
+    .demo-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--ink);
+      color: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--white);
+      padding-bottom: 10px;
+    }
+    .demo-stage {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      max-height: 460px;
+      overflow: hidden;
+      border: 3px solid var(--white);
+      background: #141414;
+    }
+    .demo-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s linear;
+    }
+    .demo-slide.on { opacity: 1; }
+    .demo-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .demo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .demo-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lime);
+      text-transform: uppercase;
+    }
+
+    /* Ticker */
+    .ticker {
+      margin-top: 36px;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      padding: 12px 0;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* Stats */
+    .stats {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .stat h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* Services */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .svc h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .svc p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .svc ul, .tier ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .svc li::before, .tier li::before {
+      content: "■ ";
+      color: var(--ink);
+    }
+
+    /* Work */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .work-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-shot {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: var(--border);
+      background: #111;
+    }
+    .work-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+    .work-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .work-body h3 { font-size: 22px; }
+    .work-body p { color: var(--muted); }
+    .work-body .btn { margin-top: auto; align-self: flex-start; }
+
+    /* Testimonials */
+    .quotes {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .quotes figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .quotes blockquote {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .quotes figcaption {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: var(--head);
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .step h3 { font-size: 22px; margin-bottom: 8px; }
+    .step p { color: var(--muted); }
+
+    /* Pricing */
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .tier {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tier-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+    .tier h3 { font-size: 24px; }
+    .tier .amt {
+      font-family: var(--head);
+      font-size: clamp(40px, 5vw, 56px);
+      line-height: 1;
+    }
+    .tier .btn { margin-top: auto; width: 100%; }
+    .pnotes {
+      margin-top: 28px;
+      display: grid;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      border-left: 6px solid var(--ink);
+      padding-left: 16px;
+    }
+
+    /* About & Founder */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .about-grid h2 {
+      font-size: clamp(30px, 4.5vw, 48px);
+      margin-bottom: 16px;
+    }
+    .pillars {
+      display: grid;
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--white);
+      border: var(--border);
+      padding: 16px 18px;
+    }
+    .pillar b {
+      display: block;
+      font-family: var(--head);
+      text-transform: uppercase;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .founder {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .portrait {
+      padding: 14px;
+      background: var(--yellow);
+    }
+    .portrait img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 35%;
+      border: var(--border);
+    }
+    .portrait-cap {
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .founder h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin-bottom: 14px;
+    }
+    .founder-quote {
+      margin: 20px 0;
+      padding: 16px 20px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: var(--head);
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+    details.faq-item {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+    }
+    details.faq-item summary {
+      padding: 18px 20px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: var(--head);
+      font-size: 17px;
+      text-transform: uppercase;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      flex: none;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+    }
+    details.faq-item[open] summary::after { content: "−"; background: var(--orange); }
+    details.faq-item p {
+      padding: 0 20px 20px;
+      color: var(--muted);
+      border-top: 2px solid var(--ink);
+      padding-top: 14px;
+    }
+    .faq-aside {
+      position: sticky;
+      top: 108px;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Contact */
+    .cta-banner {
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      padding: clamp(32px, 5vw, 56px);
+      margin-bottom: 48px;
+    }
+    .cta-banner h2 {
+      font-size: clamp(30px, 5vw, 52px);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .contact-grid h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin-bottom: 14px;
+    }
+    form {
+      display: grid;
+      gap: 16px;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--body);
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--white);
+      border: var(--border);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .err {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #B91C1C;
+      min-height: 1.3em;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 48px 0;
+    }
+    .foot-inner {
+      display: grid;
+      gap: 22px;
+      justify-items: center;
+      text-align: center;
+    }
+    .foot-title {
+      font-family: var(--head);
+      font-size: clamp(24px, 4vw, 40px);
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .foot-links a:hover { color: var(--yellow); text-decoration: underline; }
+    .foot-editions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .foot-editions a {
+      padding: 6px 12px;
+      border: 2px solid var(--white);
+      font-weight: 700;
+    }
+    .foot-editions a[aria-current="page"],
+    .foot-editions a:hover {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+    .foot-copy {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #D4D4D4;
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .work-grid, .pricing { grid-template-columns: 1fr; max-width: 580px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 880px) {
+      nav { flex-wrap: wrap; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .hero-grid, .stats, .svc-grid, .quotes, .about-grid, .founder, .faq-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .faq-aside { position: static; }
+      .portrait { max-width: 380px; }
+    }
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: 1fr; }
+      .hero-copy .btn, .cta-banner .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <div class="edition-bar">
+    <div class="container edition-bar__inner">
+      <span>Edition // Neo-Brutalist</span>
+      <div class="edition-bar__links" role="group" aria-label="Choose an edition">
+        <a href="/?edition=classic" data-edition="classic">Classic</a>
+        <a href="/comic" data-edition="comic">Comic</a>
+        <a href="/clay" data-edition="clay">Clay</a>
+        <a href="/terminal" data-edition="terminal">Terminal</a>
+        <a href="/brutalist" data-edition="brutalist" aria-current="page">Brutalist</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav-wrap">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="#home" aria-label="Aether Timi — home">
+          <img src="assets/logo-mark.svg" alt="" width="40" height="40">
+          <span class="brand-text">Aether Timi</span>
+        </a>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="btn btn-sm btn-orange" href="#contact">Let's Talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="card hero-copy">
+            <div><span class="kicker">Creative Thinking · Intelligent Execution</span></div>
+            <h1>We build digital experiences <span class="hl">that move brands forward.</span></h1>
+            <p class="hero-lede">An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.</p>
+            <div class="row">
+              <a class="btn btn-orange" href="#contact">Start a project ↗</a>
+              <a class="btn btn-white" href="#work">Explore our work</a>
+            </div>
+            <ul class="trust-list">
+              <li>48-hour delivery</li>
+              <li>50% deposit to start</li>
+              <li>You own your files</li>
+            </ul>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-bar">
+              <span>Live Preview Feed</span>
+              <span class="demo-label" id="demo-label">01 / Birthday</span>
+            </div>
+            <a class="demo-stage" id="demo-phone" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener" aria-label="Open the live demo currently shown">
+              <div class="demo-slide on"><img src="assets/demos/birthday.webp" width="480" height="1039" alt="Birthday website demo in burgundy and rose-gold"></div>
+              <div class="demo-slide"><img src="assets/demos/salon.webp" width="480" height="1039" alt="Et Et Mobile Salon website demo" loading="lazy"></div>
+              <div class="demo-slide"><img src="assets/demos/rave.webp" width="480" height="1039" alt="iRave event landing page demo" loading="lazy"></div>
+            </a>
+            <div class="demo-foot">
+              <span class="demo-label">Built for phones first</span>
+              <a class="btn btn-sm btn-lime" id="demo-chip" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>■ Strategy</span><span>■ Design</span><span>■ Development</span><span>■ Based in Nigeria, working worldwide</span>
+            <span>■ Strategy</span><span>■ Design</span><span>■ Development</span><span>■ Based in Nigeria, working worldwide</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="card card--yellow stat">
+            <h3>Design-led</h3>
+            <p>Every detail has a purpose.</p>
+          </div>
+          <div class="card card--lime stat">
+            <h3>AI-assisted</h3>
+            <p>Smarter, more efficient workflows.</p>
+          </div>
+          <div class="card stat">
+            <h3>Human-guided</h3>
+            <p>Thoughtful creative direction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker kicker--yellow">What we do</span>
+          <h2>Digital solutions built around <span class="hl hl--lime">your next move.</span></h2>
+          <p>Whether you're starting from zero or ready to elevate an existing brand, we bring strategy, design and development together.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="card svc">
+            <span class="kicker kicker--yellow">01 / Web</span>
+            <h3>Website Design &amp; Development</h3>
+            <p>Responsive, engaging websites that communicate your value and make it easy for customers to take action.</p>
+            <ul>
+              <li>Business and corporate websites</li>
+              <li>Landing pages and portfolios</li>
+              <li>E-commerce and website redesigns</li>
+            </ul>
+          </article>
+          <article class="card svc">
+            <span class="kicker kicker--orange">02 / Experiences</span>
+            <h3>Interactive Digital Experiences</h3>
+            <p>Memorable, personalized websites that turn special moments, campaigns and events into experiences.</p>
+            <ul>
+              <li>Birthday, wedding and proposal websites</li>
+              <li>Event and celebration landing pages</li>
+              <li>Custom animations and interactions</li>
+            </ul>
+          </article>
+          <article class="card svc">
+            <span class="kicker">03 / Brand</span>
+            <h3>Branding &amp; Creative Design</h3>
+            <p>Consistent visual systems and creative assets that help your business look confident and recognizable.</p>
+            <ul>
+              <li>Visual identity concepts</li>
+              <li>Promotional graphics</li>
+              <li>Social media design assets</li>
+            </ul>
+          </article>
+          <article class="card svc">
+            <span class="kicker kicker--white">04 / Products</span>
+            <h3>Digital Products</h3>
+            <p>Practical, ready-to-customize digital resources designed to help creators and businesses move faster.</p>
+            <ul>
+              <li>Website templates</li>
+              <li>Digital business resources</li>
+              <li>Customizable creative assets</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker kicker--orange">Selected work</span>
+          <h2>Good ideas deserve <span class="hl">great execution.</span></h2>
+          <p>A selection of celebration, event and business websites built by Aether Timi. Open any live demo to see it in action.</p>
+        </div>
+        <div class="work-grid">
+          <article class="card work-card">
+            <div class="work-shot"><img src="assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and rose-gold birthday website"></div>
+            <div class="work-body">
+              <span class="kicker kicker--yellow">Birthday website</span>
+              <h3>Burgundy &amp; Rose-Gold Birthday</h3>
+              <p>A responsive birthday website in burgundy and rose-gold, built to feel personal.</p>
+              <a class="btn btn-sm btn-orange" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+            </div>
+          </article>
+          <article class="card work-card">
+            <div class="work-shot"><img src="assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="Et Et Mobile Salon website"></div>
+            <div class="work-body">
+              <span class="kicker">Business website</span>
+              <h3>Et Et Mobile Salon</h3>
+              <p>A mobile salon site that brings grooming to your door, with services, products and WhatsApp booking.</p>
+              <a class="btn btn-sm btn-lime" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener">Live demo ↗</a>
+            </div>
+          </article>
+          <article class="card work-card">
+            <div class="work-shot"><img src="assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave event landing page"></div>
+            <div class="work-body">
+              <span class="kicker kicker--orange">Event website</span>
+              <h3>iRave, the Oblee Edition</h3>
+              <p>An event landing page that sets the mood before the first track drops.</p>
+              <a class="btn btn-sm" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="quotes">
+          <figure class="card card--yellow">
+            <blockquote>“She was happy, actually, because I was with her when I sent it. She was blushing and she really loved and appreciated it. Thank you.”</blockquote>
+            <figcaption>— Client · Personalised website</figcaption>
+          </figure>
+          <figure class="card card--lime">
+            <blockquote>“Nahhhh man, you are good. Thanks so so much.”</blockquote>
+            <figcaption>— Client · Birthday website</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="band">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">How we work</span>
+          <h2>A thoughtful process. <span class="hl hl--orange">A better outcome.</span></h2>
+          <p>Clear communication and structured delivery keep every project moving in the right direction.</p>
+        </div>
+        <div class="steps">
+          <div class="card step">
+            <div class="step-num">01</div>
+            <h3>Understand</h3>
+            <p>We learn about your goals, audience, requirements and what success should look like.</p>
+          </div>
+          <div class="card step">
+            <div class="step-num">02</div>
+            <h3>Design</h3>
+            <p>We shape the visual direction and experience around your brand and objectives.</p>
+          </div>
+          <div class="card step">
+            <div class="step-num">03</div>
+            <h3>Develop</h3>
+            <p>We build, refine and test the experience across mobile, tablet and desktop.</p>
+          </div>
+          <div class="card step">
+            <div class="step-num">04</div>
+            <h3>Launch</h3>
+            <p>After your review and approval, we prepare your project for launch and handover.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker kicker--yellow">Pricing</span>
+          <h2>Simple packages, <span class="hl">no hidden fees.</span></h2>
+          <p>Stores that take orders on WhatsApp. Pick a package and WhatsApp opens with it already written.</p>
+        </div>
+        <div class="pricing">
+          <article class="card tier">
+            <h3>Starter</h3>
+            <div class="amt">$45</div>
+            <p>Best for individuals and celebrations.</p>
+            <ul>
+              <li>1-page website or WhatsApp store</li>
+              <li>Up to 10 products or sections</li>
+              <li>Order buttons and order form, delivered in 48 hours</li>
+            </ul>
+            <a class="btn btn-lime" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20Starter%20package%20%28%2445%29." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
+          </article>
+          <article class="card card--yellow tier">
+            <span class="tier-badge">Most Popular</span>
+            <h3>Professional</h3>
+            <div class="amt">$175</div>
+            <p>Best for small businesses.</p>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Up to 30 products</li>
+              <li>Size, length and colour options, 2 revision rounds</li>
+            </ul>
+            <a class="btn btn-dark" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20Professional%20package%20%28%24175%29." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
+          </article>
+          <article class="card tier">
+            <h3>Premium</h3>
+            <div class="amt">$400+</div>
+            <p>Best for growing businesses and online stores.</p>
+            <ul>
+              <li>Everything in Professional</li>
+              <li>Full brand kit: logo, colours and fonts</li>
+              <li>10 Instagram templates and priority support</li>
+            </ul>
+            <a class="btn btn-orange" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20Premium%20package%20%28%24400%2B%29." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
+          </article>
+        </div>
+        <div class="pnotes">
+          <p>Premium starts from $400. We confirm the final price once you tell us what you need.</p>
+          <p>Monthly Care, $25 a month: product updates, price changes and promo banners done for you. Optional.</p>
+          <p>Prices do not include domain registration or renewal. A custom domain is paid separately, and we can help you pick and set it up.</p>
+          <p>50% deposit to start, 50% on launch. Payment by bank transfer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & FOUNDER -->
+    <section id="about" class="band">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="kicker kicker--orange">The Aether Timi approach</span>
+            <h2>Technology with a <span class="hl hl--lime">human perspective.</span></h2>
+            <p>Aether Timi is an independent digital agency built around a simple belief: technology should make good ideas more powerful. We combine creative direction, modern development tools and AI-assisted workflows while keeping human judgement at the centre of every decision.</p>
+          </div>
+          <div class="pillars">
+            <div class="pillar"><b>Purpose before decoration</b>Design choices support a clear goal.</div>
+            <div class="pillar"><b>Built for real devices</b>Responsive experiences across screen sizes.</div>
+            <div class="pillar"><b>AI-assisted, human-reviewed</b>Efficiency without losing thoughtful oversight.</div>
+            <div class="pillar"><b>Clear collaboration</b>Defined scope, feedback and delivery steps.</div>
+          </div>
+        </div>
+
+        <div class="founder" id="founder">
+          <div class="card portrait">
+            <img src="assets/founder-portrait.webp" width="640" height="800" loading="lazy" alt="Portrait of Timi, founder of Aether Timi">
+            <div class="portrait-cap">Timi // Founder &amp; AI Creative Developer</div>
+          </div>
+          <div>
+            <span class="kicker kicker--yellow">The mind behind the vision</span>
+            <h2>Turning ideas into <span class="hl">digital experiences.</span></h2>
+            <p style="font-weight:700;margin-bottom:10px">Timi · Based in Nigeria · Working with clients anywhere</p>
+            <p>I believe every great digital experience starts with an idea worth bringing to life. Through thoughtful website design, modern development and creative innovation, I build digital experiences that help businesses establish their presence and stand out online.</p>
+            <div class="founder-quote">“We Transform Ideas Into Digital Experiences.”</div>
+            <div class="row" style="margin-bottom:20px">
+              <span class="kicker kicker--white" style="margin:0">Website Design</span>
+              <span class="kicker kicker--white" style="margin:0">Web Development</span>
+              <span class="kicker kicker--white" style="margin:0">Digital Innovation</span>
+            </div>
+            <a class="btn btn-orange" href="#contact">Let's build something meaningful ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">Q &amp; A</span>
+          <h2>Questions, <span class="hl">answered.</span></h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-list">
+            <details class="faq-item" open><summary>How do I get started?</summary><p>Pick a package or message us on WhatsApp. Tell us what you need (a celebration site, an event page, a brand site or a WhatsApp store), your date and the look you like, and we'll reply with the next steps.</p></details>
+            <details class="faq-item"><summary>How long does a project take?</summary><p>Most projects are delivered in about 48 hours once we have your details and content. Bigger ones take longer. Tell us your date and we'll say honestly whether it's realistic.</p></details>
+            <details class="faq-item"><summary>How much does it cost?</summary><p>Packages start at $45 (see Pricing above, domain not included). For anything bigger, we confirm the price after hearing what you need.</p></details>
+            <details class="faq-item"><summary>What do you need from me?</summary><p>Your details and date, photos, any text or music you want, and a sense of the style you like. For a business, add your logo and products. We'll guide you through the rest.</p></details>
+            <details class="faq-item"><summary>Can I see an example first?</summary><p>Yes. Open any live demo in Our Work and see it in action.</p></details>
+            <details class="faq-item"><summary>Do you work with people outside Nigeria?</summary><p>Yes. Use the email form or WhatsApp, wherever you are.</p></details>
+            <details class="faq-item"><summary>How do I pay?</summary><p>50% deposit to start and 50% on launch, by bank transfer.</p></details>
+            <details class="faq-item"><summary>Who owns the website?</summary><p>You own your files and content, and we hand everything over when the project is complete.</p></details>
+            <details class="faq-item"><summary>What can you build?</summary><p>Websites for birthdays, weddings and events, sites for brands and small businesses, and WhatsApp stores that take orders. See Our Work for examples.</p></details>
+            <details class="faq-item"><summary>Do you use AI?</summary><p>Yes. AI helps us build faster, and every site is checked by a person before we deliver it.</p></details>
+          </div>
+          <aside class="card card--lime faq-aside">
+            <span class="kicker kicker--white" style="margin:0">Direct Line</span>
+            <h3>Still curious?</h3>
+            <p>Message us on WhatsApp and a real person replies.</p>
+            <a class="btn btn-dark" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Ask on WhatsApp ↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="band">
+      <div class="container">
+        <div class="card card--orange cta-banner">
+          <span class="kicker kicker--white" style="margin:0">Have an idea?</span>
+          <h2>Let's create something <span class="hl">worth remembering.</span></h2>
+          <p style="max-width:52ch">Tell us what you have in mind. We'll discuss your goals and the right digital solution for your next step.</p>
+          <a class="btn btn-dark" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <span class="kicker kicker--yellow">Get in touch</span>
+            <h2>Your next project starts <span class="hl hl--lime">with a conversation.</span></h2>
+            <p style="margin-bottom:12px">The quickest way to reach us is WhatsApp. Prefer to write it down first? Use the form and it will open a message with your details ready to send.</p>
+            <p style="margin-bottom:22px">We reply personally. WhatsApp is usually the quickest way.</p>
+            <div class="row">
+              <a class="btn btn-sm btn-white" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-sm btn-white" href="https://x.com/AetherTimi" target="_blank" rel="noopener">X</a>
+              <a class="btn btn-sm btn-white" href="https://www.tiktok.com/@aethertimi" target="_blank" rel="noopener">TikTok</a>
+            </div>
+          </div>
+
+          <div class="card card--yellow">
+            <h3 style="font-size:24px;margin-bottom:18px">Start with a few details</h3>
+            <form id="f" novalidate>
+              <label>Your name<input id="f-name" autocomplete="name" required></label>
+              <label>What do you need?
+                <select id="f-need">
+                  <option>Birthday website</option>
+                  <option>Wedding website</option>
+                  <option>Proposal page</option>
+                  <option>Event or landing page</option>
+                  <option>Business website</option>
+                  <option>Branding &amp; design</option>
+                  <option>Something else</option>
+                </select>
+              </label>
+              <label>Package (optional)
+                <select id="f-pkg">
+                  <option value="">Not sure yet</option>
+                  <option>Starter ($45)</option>
+                  <option>Professional ($175)</option>
+                  <option>Premium ($400+)</option>
+                </select>
+              </label>
+              <label>About your project<textarea id="f-msg" placeholder="What is the occasion or goal, when do you need it, and what look do you have in mind?" required></textarea></label>
+              <div class="err" id="f-err" role="alert"></div>
+              <div class="row">
+                <button class="btn btn-dark" type="submit">Send on WhatsApp ↗</button>
+                <a class="btn btn-sm btn-white" id="f-mail" href="mailto:aethertimi@gmail.com?subject=Project%20Enquiry%20-%20Aether%20Timi">Send by email</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div class="foot-title">Aether Timi // Built Raw.</div>
+      <div class="foot-links">
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div class="foot-editions" role="group" aria-label="Choose an edition">
+        <span>Edition:</span>
+        <a href="/?edition=classic" data-edition="classic">Classic</a>
+        <a href="/comic" data-edition="comic">Comic</a>
+        <a href="/clay" data-edition="clay">Clay</a>
+        <a href="/terminal" data-edition="terminal">Terminal</a>
+        <a href="/brutalist" data-edition="brutalist" aria-current="page">Brutalist</a>
+      </div>
+      <p class="foot-copy">&copy; <span id="year">2026</span> Aether Timi. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+
+    /* scroll progress bar */
+    var prog = document.getElementById('progress'), ticking = false;
+    function updProg(){
+      ticking = false;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (prog) prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
+    }
+    window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(updProg); } }, {passive: true});
+    updProg();
+
+    /* hero demo rotator */
+    var demos = [
+      { url: 'https://birthday-website-nine-coral.vercel.app/', label: '01 / Birthday' },
+      { url: 'https://aethertimi-ctrl.github.io/ET-ET-SALON/', label: '02 / Salon' },
+      { url: 'https://rave-template.vercel.app/', label: '03 / iRave' }
+    ];
+    var slides = document.querySelectorAll('.demo-slide');
+    var chip = document.getElementById('demo-chip');
+    var phone = document.getElementById('demo-phone');
+    var lbl = document.getElementById('demo-label');
+    var idx = 0;
+    function show(n){
+      idx = n;
+      slides.forEach(function(s, k){ s.classList.toggle('on', k === n); });
+      if (chip) chip.href = demos[n].url;
+      if (phone) phone.href = demos[n].url;
+      if (lbl) lbl.textContent = demos[n].label;
+    }
+    if (slides.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(function(){ show((idx + 1) % slides.length); }, 4200);
+    }
+
+    /* contact form handover (validated for both WhatsApp and Email) */
+    var f = document.getElementById('f');
+    function body(){
+      var n = document.getElementById('f-name').value.trim();
+      var need = document.getElementById('f-need').value;
+      var pk = document.getElementById('f-pkg').value;
+      var m = document.getElementById('f-msg').value.trim();
+      return { n: n, m: m, t: 'Hi Aether Timi, my name is ' + n + '.\nI need: ' + need + (pk ? '\nPackage: ' + pk : '') + '\n\n' + m };
+    }
+    if (f) {
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        var b = body(), er = document.getElementById('f-err');
+        if (!b.n || !b.m) { er.textContent = 'Please add your name and a short note before sending.'; return; }
+        er.textContent = '';
+        window.open('https://wa.me/2348139342375?text=' + encodeURIComponent(b.t), '_blank', 'noopener');
+      });
+    }
+    var mail = document.getElementById('f-mail');
+    if (mail) {
+      mail.addEventListener('click', function(e){
+        var b = body(), er = document.getElementById('f-err');
+        if (!b.n || !b.m) { e.preventDefault(); er.textContent = 'Please add your name and a short note before sending.'; return; }
+        er.textContent = '';
+        this.href = 'mailto:aethertimi@gmail.com?subject=' + encodeURIComponent('Project Enquiry - Aether Timi') + '&body=' + encodeURIComponent(b.t);
+      });
+    }
+  })();
+  </script>
+  <script>try{localStorage.setItem('aether-edition','brutalist')}catch(x){}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
+</body>
+</html>
