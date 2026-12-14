@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F5F5F7">
+  <title>Aether Timi — Bento Edition | AI Creative Developer</title>
+  <meta name="description" content="The Aether Timi website in a clean, tactile Bento grid inspired by modern industrial design. An AI creative developer crafting websites for celebrations, events and brands. Packages from $45.">
+  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/">
+  <meta property="og:title" content="Aether Timi — Bento Edition | AI Creative Developer">
+  <meta property="og:description" content="The Aether Timi website in a clean, tactile Bento grid inspired by modern industrial design. Packages from $45.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/bento">
+  <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aether Timi — Bento Edition | AI Creative Developer">
+  <meta name="twitter:description" content="The Aether Timi website in a clean, tactile Bento grid inspired by modern industrial design. Packages from $45.">
+  <meta name="twitter:site" content="@AetherTimi">
+  <meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-alt: #F5F5F7;
+      --dark: #111113;
+      --dark-muted: #A1A1AA;
+      --ink: #111113;
+      --muted: #52525B;
+      --subtle: #71717A;
+      --hairline: 1px solid rgba(0, 0, 0, 0.06);
+      --hairline-dark: 1px solid rgba(255, 255, 255, 0.1);
+      --radius: 24px;
+      --radius-sm: 14px;
+      --gap: 16px;
+      --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    p, h1, h2, h3, h4, figure, blockquote { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 999;
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .skip:focus { left: 12px; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Sticky Floating Top Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      padding: 12px 0 4px;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 12px 10px 16px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: var(--hairline);
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .brand span {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .nav-links a:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: var(--dark);
+      color: #FFFFFF;
+      border: 1px solid var(--dark);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.2s var(--ease);
+    }
+    .btn:hover {
+      transform: translateY(-1px) scale(1.015);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--hairline);
+    }
+    .btn-ghost:hover {
+      background: var(--bg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--dark);
+      border-color: #FFFFFF;
+    }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; }
+
+    /* Bento Grid System */
+    main {
+      padding: 16px 0 48px;
+      display: grid;
+      gap: 44px;
+    }
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+    .sec-label h2 {
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .spec {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gap);
+    }
+    .c-2  { grid-column: span 2; }
+    .c-3  { grid-column: span 3; }
+    .c-4  { grid-column: span 4; }
+    .c-5  { grid-column: span 5; }
+    .c-6  { grid-column: span 6; }
+    .c-7  { grid-column: span 7; }
+    .c-8  { grid-column: span 8; }
+    .c-12 { grid-column: span 12; }
+    .r-2  { grid-row: span 2; }
+
+    /* Tactile Modular Card */
+    .tile {
+      background: var(--surface);
+      border: var(--hairline);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-rest);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+    .tile.lift:hover {
+      transform: translateY(-2px) scale(1.008);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(0, 0, 0, 0.11);
+    }
+    .tile.dark {
+      background: var(--dark);
+      color: #FFFFFF;
+      border: var(--hairline-dark);
+    }
+    .tile.dark p,
+    .tile.dark .muted { color: var(--dark-muted); }
+    .tile.dark .spec { color: #71717A; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Monochrome Icon Chip */
+    .ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: var(--hairline);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      flex: none;
+    }
+    .tile.dark .ico {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+    .ico svg { width: 19px; height: 19px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: var(--hairline);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+    }
+
+    /* Hero */
+    .hero-tile {
+      padding: clamp(28px, 4vw, 40px);
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-tile h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      max-width: 15ch;
+    }
+    .hero-tile .lede {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 46ch;
+    }
+
+    /* Big Bold Metric Tiles */
+    .metric-val {
+      font-size: clamp(38px, 4.4vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+    .metric-lbl {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Demo Phone Tile */
+    .demo-tile {
+      padding: 18px;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .demo-screen {
+      position: relative;
+      display: block;
+      width: 100%;
+      flex: 1;
+      min-height: 310px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #111113;
+      border: var(--hairline);
+    }
+    .demo-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+    }
+    .demo-slide.on { opacity: 1; }
+    .demo-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .demo-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .demo-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.16);
+      transition: width 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .demo-dots span.on {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    /* Services */
+    .tile h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+    .muted { color: var(--muted); font-size: 14px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .tags span {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: var(--hairline);
+    }
+
+    /* Work Cards */
+    .work-tile {
+      padding: 16px;
+      gap: 14px;
+    }
+    .work-media {
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      border: var(--hairline);
+    }
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.4s var(--ease);
+    }
+    .work-tile:hover .work-media img { transform: scale(1.03); }
+    .work-meta {
+      padding: 2px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .work-meta .btn { margin-top: auto; align-self: flex-start; }
+
+    /* Quotes */
+    .quote-txt {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.5;
+    }
+
+    /* Pricing */
+    .tier-amt {
+      font-size: clamp(36px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .check-list {
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .tile.dark .check-list { color: #D4D4D8; }
+    .check-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .check-list li::before {
+      content: "✓";
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tile.dark .check-list li::before { color: #FFFFFF; }
+    .tier-tile .btn { margin-top: auto; width: 100%; }
+
+    /* Founder Portrait */
+    .portrait-tile {
+      padding: 14px;
+      gap: 12px;
+    }
+    .portrait-tile img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 35%;
+      border-radius: 16px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+    details.faq-item {
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: var(--hairline);
+      overflow: hidden;
+    }
+    details.faq-item summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--subtle);
+      flex: none;
+    }
+    details.faq-item[open] summary::after { content: "−"; color: var(--ink); }
+    details.faq-item p {
+      padding: 0 16px 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Contact Form */
+    form { display: grid; gap: 12px; }
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      border: var(--hairline);
+      border-radius: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      background: #FFFFFF;
+      border-color: rgba(0, 0, 0, 0.28);
+      outline: none;
+    }
+    textarea { min-height: 108px; resize: vertical; }
+    .err {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #DC2626;
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer { padding-bottom: 40px; }
+    .editions a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--bg);
+      border: var(--hairline);
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .editions a:hover { color: var(--ink); border-color: rgba(0, 0, 0, 0.16); }
+    .editions a[aria-current="page"] {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-color: var(--dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .c-2 { grid-column: span 12; }
+      .c-3 { grid-column: span 6; }
+      .c-4 { grid-column: span 6; }
+      .c-5, .c-7, .c-8 { grid-column: span 12; }
+      .r-2 { grid-row: span 1; }
+    }
+    @media (max-width: 760px) {
+      .nav-bar { flex-wrap: wrap; border-radius: 20px; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-top: 2px;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .c-2, .c-3, .c-4, .c-5, .c-6, .c-7, .c-8 { grid-column: span 12; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav-wrap">
+    <div class="wrap">
+      <nav class="nav-bar" aria-label="Primary">
+        <a class="brand" href="#home" aria-label="Aether Timi — home">
+          <img src="assets/logo-mark.svg" alt="" width="30" height="30">
+          <span>Aether Timi</span>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="btn btn-sm" href="#contact">Start a project ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- ================= HERO BENTO ================= -->
+    <section id="home" aria-label="Introduction">
+      <div class="bento">
+        <div class="tile hero-tile c-8">
+          <div class="row" style="justify-content:space-between">
+            <span class="pill"><span class="dot" aria-hidden="true"></span> Available for projects · Worldwide</span>
+            <span class="spec">BENTO // 01</span>
+          </div>
+          <div style="display:grid;gap:14px">
+            <h1>Digital experiences built with precision.</h1>
+            <p class="lede">AI creative developer crafting celebration, event, and brand websites from Nigeria to anywhere. Clean execution, fast turnaround, packages from $45.</p>
+          </div>
+          <div class="row">
+            <a class="btn" href="#contact">Start a project ↗</a>
+            <a class="btn btn-ghost" href="#work">Explore work</a>
+          </div>
+        </div>
+
+        <div class="tile lift demo-tile c-4 r-2">
+          <div class="row" style="justify-content:space-between">
+            <span class="spec" id="demo-label">LIVE · BIRTHDAY</span>
+            <div class="demo-dots" aria-hidden="true">
+              <span class="on"></span><span></span><span></span>
+            </div>
+          </div>
+          <a class="demo-screen" id="demo-phone" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener" aria-label="Open live demo shown">
+            <div class="demo-slide on"><img src="assets/demos/birthday.webp" width="480" height="1039" alt="Birthday website demo in burgundy and rose-gold"></div>
+            <div class="demo-slide"><img src="assets/demos/salon.webp" width="480" height="1039" alt="Et Et Mobile Salon website demo" loading="lazy"></div>
+            <div class="demo-slide"><img src="assets/demos/rave.webp" width="480" height="1039" alt="iRave event landing page demo" loading="lazy"></div>
+          </a>
+          <div class="row" style="justify-content:space-between">
+            <span class="muted" style="font-size:12.5px">Mobile-first builds</span>
+            <a class="btn btn-sm btn-ghost" id="demo-chip" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Open demo ↗</a>
+          </div>
+        </div>
+
+        <div class="tile lift c-3">
+          <span class="spec">TURNAROUND</span>
+          <div class="metric-val">48h</div>
+          <p class="metric-lbl">Typical delivery once details arrive.</p>
+        </div>
+
+        <div class="tile lift c-3">
+          <span class="spec">STARTING AT</span>
+          <div class="metric-val">$45</div>
+          <p class="metric-lbl">50% deposit to start. No hidden fees.</p>
+        </div>
+
+        <div class="tile lift dark c-2" style="justify-content:space-between">
+          <span class="spec">OWNERSHIP</span>
+          <div class="metric-val" style="font-size:34px">100%</div>
+          <p class="metric-lbl">You own all files.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES BENTO ================= -->
+    <section id="services">
+      <div class="sec-label">
+        <h2>What we build</h2>
+        <span class="spec">02 // CAPABILITIES</span>
+      </div>
+      <div class="bento">
+        <article class="tile lift c-6">
+          <div class="row" style="justify-content:space-between">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+            </div>
+            <span class="spec">WEB</span>
+          </div>
+          <h3>Website Design &amp; Development</h3>
+          <p class="muted">Responsive websites that clarify your offer and turn visitors into customers.</p>
+          <div class="tags"><span>Business sites</span><span>Landing pages</span><span>WhatsApp stores</span></div>
+        </article>
+
+        <article class="tile lift c-6">
+          <div class="row" style="justify-content:space-between">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+            </div>
+            <span class="spec">EXPERIENCES</span>
+          </div>
+          <h3>Interactive Digital Experiences</h3>
+          <p class="muted">Personalised pages that turn milestones, campaigns, and events into keepsakes.</p>
+          <div class="tags"><span>Birthdays</span><span>Weddings &amp; proposals</span><span>Events</span></div>
+        </article>
+
+        <article class="tile lift c-6">
+          <div class="row" style="justify-content:space-between">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <span class="spec">BRAND</span>
+          </div>
+          <h3>Branding &amp; Creative Design</h3>
+          <p class="muted">Cohesive visual systems and campaign assets that keep your brand recognisable.</p>
+          <div class="tags"><span>Identity kits</span><span>Promo graphics</span><span>Social templates</span></div>
+        </article>
+
+        <article class="tile lift c-6">
+          <div class="row" style="justify-content:space-between">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+            </div>
+            <span class="spec">PRODUCTS</span>
+          </div>
+          <h3>Digital Products</h3>
+          <p class="muted">Ready-to-customise templates and resources built to help creators ship faster.</p>
+          <div class="tags"><span>Templates</span><span>Business kits</span><span>Creative assets</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= WORK BENTO ================= -->
+    <section id="work">
+      <div class="sec-label">
+        <h2>Selected work</h2>
+        <span class="spec">03 // LIVE DEMOS</span>
+      </div>
+      <div class="bento">
+        <article class="tile lift work-tile c-4">
+          <div class="work-media"><img src="assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and rose-gold birthday website"></div>
+          <div class="work-meta">
+            <span class="spec">CELEBRATION</span>
+            <h3>Burgundy &amp; Rose-Gold Birthday</h3>
+            <p class="muted">Warm, personal birthday experience built for phones first.</p>
+            <a class="btn btn-sm btn-ghost" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+          </div>
+        </article>
+
+        <article class="tile lift work-tile c-4">
+          <div class="work-media"><img src="assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="Et Et Mobile Salon website"></div>
+          <div class="work-meta">
+            <span class="spec">BUSINESS</span>
+            <h3>Et Et Mobile Salon</h3>
+            <p class="muted">Doorstep grooming storefront with services and WhatsApp booking.</p>
+            <a class="btn btn-sm btn-ghost" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener">Live demo ↗</a>
+          </div>
+        </article>
+
+        <article class="tile lift work-tile c-4">
+          <div class="work-media"><img src="assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave event landing page"></div>
+          <div class="work-meta">
+            <span class="spec">EVENT</span>
+            <h3>iRave, the Oblee Edition</h3>
+            <p class="muted">High-energy event landing page built to set the mood fast.</p>
+            <a class="btn btn-sm btn-ghost" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+          </div>
+        </article>
+
+        <figure class="tile lift c-7">
+          <span class="spec">CLIENT NOTE · 01</span>
+          <blockquote class="quote-txt">“She was happy, actually, because I was with her when I sent it. She was blushing and she really loved and appreciated it. Thank you.”</blockquote>
+          <figcaption class="muted" style="font-size:12.5px">Client · Personalised website</figcaption>
+        </figure>
+
+        <figure class="tile lift dark c-5">
+          <span class="spec">CLIENT NOTE · 02</span>
+          <blockquote class="quote-txt">“Nahhhh man, you are good. Thanks so so much.”</blockquote>
+          <figcaption class="muted" style="font-size:12.5px">Client · Birthday website</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS BENTO ================= -->
+    <section id="process">
+      <div class="sec-label">
+        <h2>How we work</h2>
+        <span class="spec">04 // WORKFLOW</span>
+      </div>
+      <div class="bento">
+        <div class="tile lift c-3">
+          <span class="spec">STEP 01</span>
+          <h3>Understand</h3>
+          <p class="muted">Goals, audience, date, and visual direction aligned upfront.</p>
+        </div>
+        <div class="tile lift c-3">
+          <span class="spec">STEP 02</span>
+          <h3>Design</h3>
+          <p class="muted">Intentional layout and typography shaped around your brand.</p>
+        </div>
+        <div class="tile lift c-3">
+          <span class="spec">STEP 03</span>
+          <h3>Develop</h3>
+          <p class="muted">Fast, responsive build tested across phones, tablets, and desktop.</p>
+        </div>
+        <div class="tile lift c-3">
+          <span class="spec">STEP 04</span>
+          <h3>Launch</h3>
+          <p class="muted">Final review, clean handover, and full ownership of your files.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING BENTO ================= -->
+    <section id="pricing">
+      <div class="sec-label">
+        <h2>Simple packages</h2>
+        <span class="spec">05 // PRICING</span>
+      </div>
+      <div class="bento">
+        <article class="tile lift tier-tile c-4">
+          <div class="row" style="justify-content:space-between">
+            <h3>Starter</h3>
+            <span class="spec">INDIVIDUALS</span>
+          </div>
+          <div class="tier-amt">$45</div>
+          <p class="muted">Celebrations and single-page WhatsApp stores.</p>
+          <ul class="check-list">
+            <li>1-page website or WhatsApp store</li>
+            <li>Up to 10 products or sections</li>
+            <li>Order buttons &amp; form, 48h delivery</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20Starter%20package%20%28%2445%29." target="_blank" rel="noopener">Choose Starter ↗</a>
+        </article>
+
+        <article class="tile lift dark tier-tile c-4">
+          <div class="row" style="justify-content:space-between">
+            <h3>Professional</h3>
+            <span class="spec" style="color:#FFFFFF">MOST POPULAR</span>
+          </div>
+          <div class="tier-amt">$175</div>
+          <p class="muted">Small businesses ready to sell cleanly online.</p>
+          <ul class="check-list">
+            <li>Everything in Starter</li>
+            <li>Up to 30 products</li>
+            <li>Size, length &amp; colour options, 2 revisions</li>
+          </ul>
+          <a class="btn btn-light" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20Professional%20package%20%28%24175%29." target="_blank" rel="noopener">Choose Professional ↗</a>
+        </article>
+
+        <article class="tile lift tier-tile c-4">
+          <div class="row" style="justify-content:space-between">
+            <h3>Premium</h3>
+            <span class="spec">GROWING BRANDS</span>
+          </div>
+          <div class="tier-amt">$400+</div>
+          <p class="muted">Full brand identity, store, and priority support.</p>
+          <ul class="check-list">
+            <li>Everything in Professional</li>
+            <li>Brand kit: logo, colours &amp; fonts</li>
+            <li>10 Instagram templates &amp; priority support</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20Premium%20package%20%28%24400%2B%29." target="_blank" rel="noopener">Choose Premium ↗</a>
+        </article>
+
+        <div class="tile c-12" style="padding:18px 24px">
+          <div class="row" style="justify-content:space-between;gap:14px">
+            <span class="muted" style="font-size:13px"><strong>Monthly Care ($25/mo, optional):</strong> product updates, price changes &amp; promo banners.</span>
+            <span class="muted" style="font-size:13px">Domain paid separately · 50% deposit to start, 50% on launch (bank transfer).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT & FOUNDER BENTO ================= -->
+    <section id="about">
+      <div class="sec-label">
+        <h2>About &amp; founder</h2>
+        <span class="spec">06 // STUDIO</span>
+      </div>
+      <div class="bento" id="founder">
+        <div class="tile lift portrait-tile c-4">
+          <img src="assets/founder-portrait.webp" width="640" height="800" loading="lazy" alt="Portrait of Timi, founder of Aether Timi">
+          <div class="row" style="justify-content:space-between;padding:0 6px">
+            <strong style="font-size:14px">Timi</strong>
+            <span class="spec">FOUNDER · NIGERIA</span>
+          </div>
+        </div>
+
+        <div class="tile c-8" style="justify-content:space-between">
+          <span class="spec">THE AETHER TIMI APPROACH</span>
+          <h3 style="font-size:clamp(22px,3vw,30px);letter-spacing:-0.03em">Technology with a human perspective.</h3>
+          <p class="muted" style="font-size:15px">Aether Timi combines creative direction, modern web engineering, and AI-assisted workflows—while keeping human judgement at the centre of every pixel and decision.</p>
+          <div class="bento" style="gap:10px">
+            <div class="tile c-6" style="padding:14px;background:var(--bg);box-shadow:none">
+              <strong style="font-size:13px">Design-led</strong>
+              <span class="muted" style="font-size:12.5px">Purpose before decoration.</span>
+            </div>
+            <div class="tile c-6" style="padding:14px;background:var(--bg);box-shadow:none">
+              <strong style="font-size:13px">AI-assisted, human-reviewed</strong>
+              <span class="muted" style="font-size:12.5px">Speed without losing craft.</span>
+            </div>
+          </div>
+          <div class="row" style="justify-content:space-between;padding-top:4px">
+            <span class="muted" style="font-size:13px;font-weight:600">“We Transform Ideas Into Digital Experiences.”</span>
+            <a class="btn btn-sm" href="#contact">Work with Timi ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ BENTO ================= -->
+    <section id="faq">
+      <div class="sec-label">
+        <h2>Questions, answered</h2>
+        <span class="spec">07 // FAQ</span>
+      </div>
+      <div class="bento">
+        <div class="tile c-8">
+          <div class="faq-list">
+            <details class="faq-item" open><summary>How do I get started?</summary><p>Pick a package or message us on WhatsApp with what you need, your date, and the style you like.</p></details>
+            <details class="faq-item"><summary>How long does a project take?</summary><p>Most projects deliver in about 48 hours once we have your details and content. Bigger builds take longer.</p></details>
+            <details class="faq-item"><summary>How much does it cost?</summary><p>Packages start at $45 (domain not included). For custom scopes, we confirm the price upfront.</p></details>
+            <details class="faq-item"><summary>What do you need from me?</summary><p>Your details, date, photos, text, and style references. For businesses, add your logo and products.</p></details>
+            <details class="faq-item"><summary>Do you work outside Nigeria?</summary><p>Yes—clients anywhere can reach us via WhatsApp or email.</p></details>
+            <details class="faq-item"><summary>How do I pay &amp; who owns the site?</summary><p>50% deposit to start and 50% on launch by bank transfer. You own 100% of your files and content.</p></details>
+            <details class="faq-item"><summary>Do you use AI?</summary><p>Yes. AI helps us move faster, and every site is reviewed by a human before delivery.</p></details>
+          </div>
+        </div>
+
+        <aside class="tile lift dark c-4" style="justify-content:space-between">
+          <div style="display:grid;gap:12px">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="spec">DIRECT LINE</span>
+            <h3>Still curious?</h3>
+            <p class="muted">Message us on WhatsApp and a real person replies directly.</p>
+          </div>
+          <a class="btn btn-light" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Ask on WhatsApp ↗</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT BENTO ================= -->
+    <section id="contact">
+      <div class="sec-label">
+        <h2>Start a project</h2>
+        <span class="spec">08 // CONTACT</span>
+      </div>
+      <div class="bento">
+        <div class="tile c-5" style="justify-content:space-between">
+          <div style="display:grid;gap:12px">
+            <span class="spec">GET IN TOUCH</span>
+            <h3 style="font-size:26px;letter-spacing:-0.03em">Your next project starts with a conversation.</h3>
+            <p class="muted">WhatsApp is the fastest way to reach us. Fill out the brief and send directly via WhatsApp or email.</p>
+          </div>
+          <div style="display:grid;gap:12px">
+            <span class="spec">CHANNELS</span>
+            <div class="row">
+              <a class="btn btn-sm btn-ghost" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn btn-sm btn-ghost" href="https://x.com/AetherTimi" target="_blank" rel="noopener">X ↗</a>
+              <a class="btn btn-sm btn-ghost" href="https://www.tiktok.com/@aethertimi" target="_blank" rel="noopener">TikTok ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile c-7">
+          <form id="f" novalidate>
+            <div class="bento" style="gap:12px">
+              <div class="c-6"><label>Your name<input id="f-name" autocomplete="name" required></label></div>
+              <div class="c-6"><label>What do you need?
+                <select id="f-need">
+                  <option>Birthday website</option>
+                  <option>Wedding website</option>
+                  <option>Proposal page</option>
+                  <option>Event or landing page</option>
+                  <option>Business website</option>
+                  <option>Branding &amp; design</option>
+                  <option>Something else</option>
+                </select>
+              </label></div>
+              <div class="c-12"><label>Package (optional)
+                <select id="f-pkg">
+                  <option value="">Not sure yet</option>
+                  <option>Starter ($45)</option>
+                  <option>Professional ($175)</option>
+                  <option>Premium ($400+)</option>
+                </select>
+              </label></div>
+              <div class="c-12"><label>About your project<textarea id="f-msg" placeholder="Occasion or goal, target date, and the look you have in mind." required></textarea></label></div>
+            </div>
+            <div class="err" id="f-err" role="alert"></div>
+            <div class="row">
+              <button class="btn" type="submit">Send on WhatsApp ↗</button>
+              <a class="btn btn-ghost" id="f-mail" href="mailto:aethertimi@gmail.com?subject=Project%20Enquiry%20-%20Aether%20Timi">Send by email</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="tile" style="padding:22px 26px;gap:16px">
+      <div class="row" style="justify-content:space-between;gap:14px">
+        <div class="row editions" role="group" aria-label="Choose an edition">
+          <span class="spec" style="margin-right:4px">EDITION</span>
+          <a href="/?edition=classic" data-edition="classic">Classic</a>
+          <a href="/comic" data-edition="comic">Comic</a>
+          <a href="/clay" data-edition="clay">Clay</a>
+          <a href="/terminal" data-edition="terminal">Terminal</a>
+          <a href="/brutalist" data-edition="brutalist">Brutalist</a>
+          <a href="/desktop" data-edition="desktop">Desktop</a>
+          <a href="/bento" data-edition="bento" aria-current="page">Bento</a>
+        </div>
+        <div class="row" style="font-size:13px;color:var(--muted)">
+          <a href="#work">Work</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="/privacy">Privacy</a>
+          <span>&copy; <span id="year">2026</span> Aether Timi</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+
+    /* Hero live demo rotator */
+    var demos = [
+      { url: 'https://birthday-website-nine-coral.vercel.app/', label: 'LIVE · BIRTHDAY' },
+      { url: 'https://aethertimi-ctrl.github.io/ET-ET-SALON/', label: 'LIVE · SALON' },
+      { url: 'https://rave-template.vercel.app/', label: 'LIVE · IRAVE' }
+    ];
+    var slides = document.querySelectorAll('.demo-slide');
+    var dots = document.querySelectorAll('.demo-dots span');
+    var chip = document.getElementById('demo-chip');
+    var phone = document.getElementById('demo-phone');
+    var lbl = document.getElementById('demo-label');
+    var idx = 0;
+    function show(n){
+      idx = n;
+      slides.forEach(function(s, k){ s.classList.toggle('on', k === n); });
+      dots.forEach(function(d, k){ d.classList.toggle('on', k === n); });
+      if (chip) chip.href = demos[n].url;
+      if (phone) phone.href = demos[n].url;
+      if (lbl) lbl.textContent = demos[n].label;
+    }
+    if (slides.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(function(){ show((idx + 1) % slides.length); }, 4200);
+    }
+
+    /* Contact form handover (validated for both WhatsApp and Email) */
+    var f = document.getElementById('f');
+    function body(){
+      var n = document.getElementById('f-name').value.trim();
+      var need = document.getElementById('f-need').value;
+      var pk = document.getElementById('f-pkg').value;
+      var m = document.getElementById('f-msg').value.trim();
+      return { n: n, m: m, t: 'Hi Aether Timi, my name is ' + n + '.\nI need: ' + need + (pk ? '\nPackage: ' + pk : '') + '\n\n' + m };
+    }
+    if (f) {
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        var b = body(), er = document.getElementById('f-err');
+        if (!b.n || !b.m) { er.textContent = 'Please add your name and a short note before sending.'; return; }
+        er.textContent = '';
+        window.open('https://wa.me/2348139342375?text=' + encodeURIComponent(b.t), '_blank', 'noopener');
+      });
+    }
+    var mail = document.getElementById('f-mail');
+    if (mail) {
+      mail.addEventListener('click', function(e){
+        var b = body(), er = document.getElementById('f-err');
+        if (!b.n || !b.m) { e.preventDefault(); er.textContent = 'Please add your name and a short note before sending.'; return; }
+        er.textContent = '';
+        this.href = 'mailto:aethertimi@gmail.com?subject=' + encodeURIComponent('Project Enquiry - Aether Timi') + '&body=' + encodeURIComponent(b.t);
+      });
+    }
+  })();
+  </script>
+  <script>try{localStorage.setItem('aether-edition','bento')}catch(x){}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
+</body>
+</html>
