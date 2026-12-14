@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>Aether Timi · The Terminal Edition</title>
 <meta name="description" content="The Aether Timi website as a developer command line. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
-<link rel="canonical" href="https://aether-timi-portfolio.vercel.app/">
+<link rel="canonical" href="https://aether-timi-portfolio.vercel.app/terminal">
 <meta property="og:title" content="Aether Timi · The Terminal Edition">
 <meta property="og:description" content="The Aether Timi website as a developer command line. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
 <meta property="og:type" content="website">
@@ -653,9 +653,30 @@ footer p{color:var(--muted);font-size:.85rem}
     if(!b.n||!b.m){e.preventDefault();er.textContent='Please add your name and a short note before sending.';return}
     er.textContent='';this.href='mailto:aethertimi@gmail.com?subject='+encodeURIComponent('Project Enquiry - Aether Timi')+'&body='+encodeURIComponent(b.t);
   });
+
+  /* ---- interactive bottom CLI command bar ---- */
+  var bar = document.createElement('form');
+  bar.setAttribute('aria-label', 'Terminal command prompt');
+  bar.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:850;display:flex;align-items:center;gap:8px;padding:7px 12px;background:rgba(10,10,12,.94);border:1px solid rgba(74,222,128,.4);font:12px/1 "JetBrains Mono",monospace;color:#4ADE80;box-shadow:0 10px 28px rgba(0,0,0,.5);max-width:calc(100vw - 170px)';
+  bar.innerHTML = '<span aria-hidden="true">aether@timi:~$</span><input type="text" id="cli-in" placeholder="help | work | pricing | contact" aria-label="Type a command" style="width:190px;max-width:42vw;background:transparent;border:0;color:#F4F4F5;font:inherit;outline:none;min-height:0;padding:2px 0"><span id="cli-out" style="color:#F59E0B;font-size:11px"></span>';
+  document.body.appendChild(bar);
+  var cliIn = document.getElementById('cli-in'), cliOut = document.getElementById('cli-out');
+  var routes = { home:'#home', services:'#services', work:'#work', process:'#process', pricing:'#pricing', about:'#about', faq:'#faq', contact:'#contact' };
+  bar.addEventListener('submit', function(e){
+    e.preventDefault();
+    var cmd = (cliIn.value || '').trim().toLowerCase();
+    cliIn.value = '';
+    if (!cmd) return;
+    if (cmd === 'help' || cmd === 'ls') { cliOut.textContent = 'work, services, pricing, about, faq, contact, editions'; return; }
+    if (cmd === 'clear') { cliOut.textContent = ''; return; }
+    if (cmd === 'editions') { var eb = document.getElementById('ae-ed-fab'); if (eb) eb.click(); cliOut.textContent = 'opened editions'; return; }
+    if (routes[cmd]) { var t = document.querySelector(routes[cmd]); if (t) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); cliOut.textContent = '-> ' + cmd; return; }
+    cliOut.textContent = 'unknown: ' + cmd + ' (try help)';
+  });
 })();
 </script>
 <script>try{localStorage.setItem('aether-edition','terminal')}catch(x){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
+<script src="/assets/core.js" defer></script>
 </body>
 </html>

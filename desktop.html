@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#008080">
   <title>Aether Timi — Desktop OS Edition | AI Creative Developer</title>
   <meta name="description" content="The Aether Timi website as a nostalgic 90s desktop operating system. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
-  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/">
+  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/desktop">
   <meta property="og:title" content="Aether Timi — Desktop OS Edition | AI Creative Developer">
   <meta property="og:description" content="The Aether Timi website as a nostalgic 90s desktop operating system. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere. Packages from $45.">
   <meta property="og:type" content="website">
@@ -1578,12 +1578,39 @@
       focusWin(w);
     }
     function restoreAll(){
-      wins.forEach(function(w){ w.classList.remove('closed', 'minimized', 'maximized'); });
+      wins.forEach(function(w){
+        w.classList.remove('closed', 'minimized', 'maximized');
+        w.style.transform = '';
+        w.style.zIndex = '';
+        w._dx = 0; w._dy = 0;
+      });
       if (wins[0]) focusWin(wins[0]);
     }
 
+    var zTop = 10;
     wins.forEach(function(w){
+      w._dx = 0; w._dy = 0;
       w.addEventListener('pointerdown', function(){ focusWin(w); });
+      var tb = w.querySelector('.titlebar');
+      if (tb) {
+        var dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+        tb.addEventListener('pointerdown', function(e){
+          if (e.target.closest && e.target.closest('.win-btn')) return;
+          if (w.classList.contains('maximized')) return;
+          dragging = true; sx = e.clientX; sy = e.clientY; ox = w._dx; oy = w._dy;
+          zTop++; w.style.zIndex = String(zTop); w.style.position = 'relative';
+          tb.style.cursor = 'grabbing';
+          try { tb.setPointerCapture(e.pointerId); } catch (x) {}
+        });
+        tb.addEventListener('pointermove', function(e){
+          if (!dragging) return;
+          w._dx = ox + (e.clientX - sx); w._dy = oy + (e.clientY - sy);
+          w.style.transform = 'translate3d(' + w._dx + 'px,' + w._dy + 'px,0)';
+        });
+        var stopDrag = function(){ if (!dragging) return; dragging = false; tb.style.cursor = 'grab'; };
+        tb.addEventListener('pointerup', stopDrag);
+        tb.addEventListener('pointercancel', stopDrag);
+      }
       var btns = w.querySelectorAll('.win-btn');
       btns.forEach(function(b){
         b.addEventListener('click', function(e){
@@ -1710,5 +1737,6 @@
   </script>
   <script>try{localStorage.setItem('aether-edition','desktop')}catch(x){}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
+<script src="/assets/core.js" defer></script>
 </body>
 </html>
