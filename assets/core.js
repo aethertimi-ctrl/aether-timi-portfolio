@@ -106,6 +106,10 @@
     }
 
     fab.addEventListener('click', openModal);
+    document.addEventListener('click', function (e) {
+      var trig = e.target && e.target.closest && e.target.closest('[data-open-editions]');
+      if (trig) { e.preventDefault(); openModal(); }
+    });
     closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', function (e) {

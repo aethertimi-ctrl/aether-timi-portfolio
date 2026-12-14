@@ -798,6 +798,52 @@
     }
     ::view-transition-group(pv-shared){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
     ::view-transition-old(pv-shared),::view-transition-new(pv-shared){height:100%;width:100%;object-fit:cover;overflow:clip}
+    /* === Direction 1: Lagos Editorial House (Anti-AI Flagship System) === */
+    .gradient{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:currentColor!important;color:var(--accent)!important;font-style:italic;font-weight:400}
+    .hs-blob{display:none!important}
+    .btn{border-radius:6px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;letter-spacing:.01em}
+    .btn-primary{background:var(--text)!important;color:var(--bg)!important;border:1px solid var(--text)!important}
+    .btn-primary:hover{background:var(--accent)!important;border-color:var(--accent)!important;color:#14110E!important;transform:translateY(-1px)}
+    .btn-outline{background:transparent!important;border:1px solid var(--line)!important}
+    .btn-outline:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+    .kicker{border-radius:0!important;background:none!important;border:0!important;padding:0!important;letter-spacing:.2em!important;font-size:11px!important;color:var(--accent)!important}
+    /* Break 31-card monotony: editorial ledger for Services, pull-quotes for Reviews, cadence for Process, open About */
+    .services-grid{gap:0 40px!important}
+    .card.service{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:28px 0!important;backdrop-filter:none!important}
+    .card.service:hover{transform:none!important;border-top-color:var(--accent)!important}
+    .service-icon{border-radius:6px!important;background:transparent!important;border:1px solid var(--line)!important}
+    .card.review{background:transparent!important;border:0!important;border-left:2px solid var(--accent)!important;border-radius:0!important;box-shadow:none!important;padding:6px 0 6px 24px!important;backdrop-filter:none!important}
+    .card.review blockquote{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:clamp(19px,2vw,23px)!important;line-height:1.42!important;color:var(--text)!important}
+    .card.step{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:22px 0 8px!important;backdrop-filter:none!important}
+    .card.step:hover{transform:none!important;border-top-color:var(--accent)!important}
+    .card.about-panel{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:44px 0!important;backdrop-filter:none!important}
+    .card.work-card,.card.price,.card.quiz,.card.form,.card.contact-card{border-radius:10px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+    .card.price.is-pop{border-color:var(--accent)!important}
+    .price-pop,.badge,.hs-chip,.image-label{border-radius:4px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+    .nav-wrap{backdrop-filter:blur(12px)!important}
+    /* Hero Occasion Selector */
+    .occ-bar{display:inline-flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:4px;border:1px solid var(--line);border-radius:6px;background:transparent}
+    .occ-btn{padding:6px 13px;border:0;border-radius:4px;background:transparent;color:var(--muted);font:500 12.5px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
+    .occ-btn[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+    .occ-note{margin:-8px 0 22px;font-size:13.5px;color:var(--accent);font-weight:500}
+    /* Case-Study Strip inside Live Preview Modal */
+    .pv-case{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .pv-case strong{color:var(--text);font-weight:600}
+    .pv-case-cta{padding:6px 12px;border-radius:4px;background:var(--text);color:var(--bg);font-weight:600;font-size:12px;text-decoration:none}
+    .pv-case-cta:hover{background:var(--accent);color:#14110E}
+    /* Clean Footer Edition Trigger */
+    .ed-trigger{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);font:500 13px/1 "DM Sans",system-ui,sans-serif;cursor:pointer}
+    .ed-trigger:hover{border-color:var(--accent);color:var(--accent)}
+    /* Mobile Sticky Thumb-Zone CTA Bar */
+    .mob-cta{display:none}
+    @media(max-width:640px){
+      .mob-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:820;display:grid;grid-template-columns:1fr 1.3fr;gap:8px;padding:8px;border-radius:8px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}
+      .mob-cta a{padding:11px 12px;text-align:center;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none}
+      .mob-cta .mc-sec{border:1px solid var(--line);color:var(--text)}
+      .mob-cta .mc-pri{background:var(--text);color:var(--bg)}
+      :root.floats-off .mob-cta{opacity:0;pointer-events:none;transform:translateY(16px)}
+      .wa-float,.faq-fab{bottom:74px!important}
+    }
   </style>
 <script>try{var q=location.search;if(/[?&]edition=classic/.test(q))localStorage.setItem("aether-edition","classic");else{var ed=localStorage.getItem("aether-edition");if(ed==="comic"||ed==="clay"||ed==="terminal"||ed==="brutalist"||ed==="blueprint"||ed==="bento"||ed==="atelier"||ed==="swiss"||ed==="sketchbook")location.replace("/"+ed+location.hash)}}catch(e){}</script>
 </head>
@@ -830,13 +876,19 @@
     <section class="hero" id="home" style="padding-bottom:96px">
       <div class="container hero-grid">
         <div>
+          <div class="occ-bar" role="group" aria-label="Choose your project focus">
+            <button type="button" class="occ-btn" data-occ="0" aria-pressed="true">Celebrations</button>
+            <button type="button" class="occ-btn" data-occ="1" aria-pressed="false">Businesses</button>
+            <button type="button" class="occ-btn" data-occ="2" aria-pressed="false">Events</button>
+          </div>
           <h1 id="h1" aria-label="We build digital experiences that move brands forward.">
             <span class="w" style="--i:0" aria-hidden="true">We</span> <span class="w" style="--i:1" aria-hidden="true">build</span> <span class="w" style="--i:2" aria-hidden="true">digital</span> <span class="w" style="--i:3" aria-hidden="true">experiences</span>
             <span class="gradient"><span class="w" style="--i:4" aria-hidden="true">that</span> <span class="w" style="--i:5" aria-hidden="true">move</span> <span class="w" style="--i:6" aria-hidden="true">brands</span> <span class="w" style="--i:7" aria-hidden="true">forward.</span></span>
           </h1>
           <p class="hero-copy rise" style="--d:.75s" data-i18n="hero_copy">An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.</p>
+          <p class="occ-note" id="occ-note">Birthdays, weddings &amp; proposals — bespoke sites delivered in 48 hours from $45.</p>
           <div class="hero-actions rise" style="--d:.9s">
-            <a class="btn btn-primary" href="#contact" data-i18n="hero_start">Start a project <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" id="hero-cta" href="#contact" data-i18n="hero_start">Start a project <span class="arr" aria-hidden="true">↗</span></a>
             <a class="btn btn-outline btn-down" href="#work" data-i18n="hero_explore">Explore our work <span class="arr" aria-hidden="true">↓</span></a>
           </div>
           <ul class="trust rise" style="--d:1s"><li data-i18n="tr1">48-hour delivery</li><li data-i18n="tr2">50% deposit to start</li><li data-i18n="tr3">You own your files</li></ul>
@@ -846,7 +898,7 @@
           <button type="button" class="hs-chip hs-c1" id="hs-open"><i aria-hidden="true">&#9654;&#xFE0E;</i> <span data-i18n="hv_c1">Live demo, tap to preview</span></button>
           <div class="hs-phone" aria-hidden="true"><span class="hs-notch"></span>
             <div class="hs-screen">
-              <div class="hs-slide s1 on"><img src="assets/demos/birthday.webp" width="480" height="1039" alt=""></div>
+              <div class="hs-slide s1 on"><img src="assets/demos/birthday.webp" width="480" height="1039" fetchpriority="high" alt=""></div>
               <div class="hs-slide s2"><img src="assets/demos/salon.webp" width="480" height="1039" alt="" loading="lazy"></div>
               <div class="hs-slide s3"><img src="assets/demos/rave.webp" width="480" height="1039" alt="" loading="lazy"></div>
             </div>
@@ -1030,7 +1082,7 @@
     <div class="container footer-inner">
       <a class="brand" href="#home" aria-label="Aether Timi — back to top"><img class="logo-dark" src="assets/logo-mark-on-dark.svg" width="36" height="36" alt="" loading="lazy"><img class="logo-light" src="assets/logo-mark.svg" width="36" height="36" alt="" loading="lazy"><span class="brand-text" aria-hidden="true">Aether Timi</span></a>
       <span data-i18n="ft_copy">© <span id="year">2026</span> Aether Timi. All rights reserved.</span>
-      <div class="editions" role="group" aria-label="Choose an edition"><span>Edition:</span><a href="/?edition=classic" data-edition="classic" aria-current="page">Classic</a><a href="/comic" data-edition="comic">Comic</a><a href="/clay" data-edition="clay">Clay</a><a href="/terminal" data-edition="terminal">Terminal</a><a href="/brutalist" data-edition="brutalist">Brutalist</a><a href="/blueprint" data-edition="blueprint">Blueprint</a><a href="/bento" data-edition="bento">Bento</a><a href="/atelier" data-edition="atelier">Atelier</a><a href="/swiss" data-edition="swiss">Swiss</a><a href="/sketchbook" data-edition="sketchbook">Sketchbook</a></div>
+      <button type="button" class="ed-trigger" data-open-editions>Switch Edition (10 Styles) ↗</button>
       <div class="footer-links"><a href="#services" data-i18n="nav_services">Services</a><a href="#work" data-i18n="ft_work">Work</a><a href="#contact" data-i18n="nav_contact">Contact</a><a href="#contact" id="faq-link" data-i18n="fq_k">FAQ</a><a href="/privacy" data-i18n="ft_privacy">Privacy</a><a class="ico" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="ico" href="https://x.com/AetherTimi" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a class="ico" href="https://www.tiktok.com/@aethertimi" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3.1c-1.4.1-2.7-.3-4-1.1v6.1c0 3.7-2.6 6.2-6 6.2-3.3 0-6-2.5-6-6 0-3.7 3.1-6.4 6.7-5.9v3.2c-1.9-.4-3.4.8-3.4 2.6 0 1.5 1.1 2.7 2.7 2.7 1.7 0 2.7-1.2 2.7-3.1V3h3.3z"/></svg></a></div>
     </div>
   </footer>
@@ -1069,6 +1121,7 @@
         <div class="pv-seg" role="group"><button type="button" data-dev="phone" aria-pressed="true" data-i18n="pv_phone">Phone</button><button type="button" data-dev="desk" aria-pressed="false" data-i18n="pv_desk">Desktop</button></div>
         <a class="link pv-open" id="pv-open" href="#" target="_blank" rel="noopener" data-i18n="pv_open">Open in new tab <span aria-hidden="true">↗</span></a>
         <button class="pv-x" type="button" data-close data-i18n-aria="pv_close" aria-label="Close preview">&times;</button></div>
+      <div class="pv-case" id="pv-case"><span><strong id="pv-cat">Case Study</strong> · Delivered in 48h · Mobile-first</span><a class="pv-case-cta" id="pv-build" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27d%20like%20a%20website%20similar%20to%20your%20live%20demo." target="_blank" rel="noopener">Build something like this ↗</a></div>
       <div class="pv-stage"><div class="pv-frame" data-dev="phone"><iframe id="pv-if" title="" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer"></iframe></div></div>
       <p class="pv-hint" data-i18n="pv_hint">Not loading? Open it in a new tab.</p>
     </div>
@@ -1307,6 +1360,9 @@
         }
         function show(url, name, trigger){
           var src = srcFor(trigger); origin = src;
+          var cat = $('#pv-cat'), bld = $('#pv-build');
+          if (cat) cat.textContent = name || 'Live Case Study';
+          if (bld) bld.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Aether Timi, I saw the "' + (name || 'live demo') + '" preview and would like to build something similar.');
           swap(function(){
             last = trigger; ttl.textContent = name; openA.href = url; fr.title = t('pv_title') + ': ' + name;
             setDev('phone'); fr.src = url; pv.hidden = false; root.style.overflow = 'hidden'; sheetIn($('.pv-box', pv)); $('.pv-x', pv).focus();
@@ -1347,12 +1403,22 @@
         });
       })();
 
-      /* hero phone: rotate demo screens, chip opens that demo's preview */
+      /* hero phone: rotate demo screens + occasion selector */
       (function(){
-        var slides = $$('.hs-slide'), btn = $('#hs-open'), i = 0, timer = null, inView = true;
+        var slides = $$('.hs-slide'), btn = $('#hs-open'), occBtns = $$('.occ-btn'), occNote = $('#occ-note'), i = 0, timer = null, inView = true, manual = false;
+        var notes = [
+          'Birthdays, weddings & proposals — bespoke sites delivered in 48 hours from $45.',
+          'Small businesses & WhatsApp stores — up to 30 products, clean ordering from $175.',
+          'Parties, raves & launches — high-impact event landing pages built for phones first.'
+        ];
         if (!slides.length) return;
-        function show(n){ slides[i].classList.remove('on'); i = n; slides[i].classList.add('on'); }
-        function tick(){ clearTimeout(timer); if (reduce || !inView || document.hidden) return; timer = setTimeout(function(){ show((i + 1) % slides.length); tick(); }, 4200); }
+        function show(n){
+          slides[i].classList.remove('on'); i = n; slides[i].classList.add('on');
+          occBtns.forEach(function(b, k){ b.setAttribute('aria-pressed', String(k === n)); });
+          if (occNote && notes[n]) occNote.textContent = notes[n];
+        }
+        function tick(){ clearTimeout(timer); if (reduce || manual || !inView || document.hidden) return; timer = setTimeout(function(){ show((i + 1) % slides.length); tick(); }, 4200); }
+        occBtns.forEach(function(b){ b.addEventListener('click', function(){ manual = true; clearTimeout(timer); show(parseInt(b.getAttribute('data-occ'), 10) || 0); }); });
         if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting; tick(); }).observe($('.hero-stage'));
         document.addEventListener('visibilitychange', tick);
         if (btn) btn.addEventListener('click', function(){ document.dispatchEvent(new CustomEvent('open-preview', {detail: {i: i, trigger: btn}})); });
@@ -1510,26 +1576,12 @@
         });
       })();
 
-      /* pointer tilt on cards + hero card */
-      if (!reduce && hoverOK) {
-        $$('.tilt').forEach(function(card){
-          card.addEventListener('pointermove', function(e){
-            var r = card.getBoundingClientRect(), px = (e.clientX-r.left)/r.width-.5, py = (e.clientY-r.top)/r.height-.5;
-            card.style.transform = 'perspective(900px) rotateX('+(-py*6).toFixed(2)+'deg) rotateY('+(px*7).toFixed(2)+'deg) translateY(-6px)';
-          });
-          card.addEventListener('pointerleave', function(){ card.style.transform=''; });
-        });
-        var vis = $('.visual'), inner = $('.tilt-inner');
-        if (vis && inner) {
-          vis.addEventListener('pointermove', function(e){
-            var r = vis.getBoundingClientRect(), px = (e.clientX-r.left)/r.width-.5, py = (e.clientY-r.top)/r.height-.5;
-            inner.style.transform = 'rotateX('+(-py*10).toFixed(2)+'deg) rotateY('+(px*12).toFixed(2)+'deg)';
-          });
-          vis.addEventListener('pointerleave', function(){ inner.style.transform=''; });
-        }
-      }
     })();
   </script>
+  <div class="mob-cta" aria-label="Quick actions">
+    <a class="mc-sec" href="#pricing">View Pricing</a>
+    <a class="mc-pri" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20start%20a%20project." target="_blank" rel="noopener">WhatsApp ↗</a>
+  </div>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
 <script src="/assets/core.js" defer></script>
 </body>
