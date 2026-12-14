@@ -7,7 +7,18 @@
 <title>Aether Timi · The Terminal Edition</title>
 <meta name="description" content="The Aether Timi website as a developer command line. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
 <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/">
+<meta property="og:title" content="Aether Timi · The Terminal Edition">
+<meta property="og:description" content="The Aether Timi website as a developer command line. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aether-timi-portfolio.vercel.app/terminal">
+<meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aether Timi · The Terminal Edition">
+<meta name="twitter:description" content="The Aether Timi website as a developer command line. An AI creative developer crafting websites for celebrations, events and brands, from Nigeria to anywhere.">
+<meta name="twitter:site" content="@AetherTimi">
+<meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0A0C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -517,7 +528,7 @@ footer p{color:var(--muted);font-size:.85rem}
         <div class="socials"><span class="tag">Find us on</span>
           <a class="btn sm" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener">GitHub</a>
           <a class="btn sm" href="https://x.com/AetherTimi" target="_blank" rel="noopener">X</a>
-          <a class="btn sm" href="https://www.tiktok.com/@aethertimi?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">TikTok</a></div>
+          <a class="btn sm" href="https://www.tiktok.com/@aethertimi" target="_blank" rel="noopener">TikTok</a></div>
       </div>
       <div class="win rv am" data-title="[ NEW_MESSAGE ]">
         <h3 style="margin-bottom:18px">Start with a few details</h3>
@@ -540,7 +551,7 @@ footer p{color:var(--muted);font-size:.85rem}
     <span class="rule dbl" aria-hidden="true" style="width:100%"></span>
     <div class="fin">END OF TRANSMISSION<span class="caret" aria-hidden="true">▌</span></div>
     <div class="row"><a href="#work">Work</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="/privacy">Privacy</a></div>
-    <div class="row editions" role="group" aria-label="Choose an edition"><span class="tag">Edition</span><a class="btn sm" href="/?edition=classic" data-edition="classic">Classic</a><a class="btn sm" href="/comic" data-edition="comic">Comic</a><a class="btn sm" href="/clay" data-edition="clay">Clay</a><a class="btn sm" href="/terminal" data-edition="terminal" aria-current="page">Terminal</a></div>
+    <div class="row editions" role="group" aria-label="Choose an edition"><span class="tag">Edition</span><a class="btn sm" href="/?edition=classic" data-edition="classic">Classic</a><a class="btn sm" href="/comic" data-edition="comic">Comic</a><a class="btn sm" href="/clay" data-edition="clay">Clay</a><a class="btn sm" href="/terminal" data-edition="terminal" aria-current="page">Terminal</a><a class="btn sm" href="/brutalist" data-edition="brutalist">Brutalist</a></div>
     <p>© <span id="year">2026</span> Aether Timi. All rights reserved.</p>
   </div>
 </footer>
@@ -566,12 +577,12 @@ footer p{color:var(--muted);font-size:.85rem}
       for(var i=0;i<s.length;i++){
         var ch=s.charAt(i);
         if(/\s/.test(ch)){frag.appendChild(document.createTextNode(ch));}
-        else{var sp=document.createElement('span');sp.className='c';sp.textContent=ch;sp._ch=ch;chars.push(sp);frag.appendChild(sp);}
+        else{var sp=document.createElement('span');sp.className='c';sp.setAttribute('aria-hidden','true');sp.textContent=ch;sp._ch=ch;chars.push(sp);frag.appendChild(sp);}
       }
       t.parentNode.replaceChild(frag,t);
     });
     el._chars=chars;
-    if(/^H[1-3]$/.test(el.tagName))el.setAttribute('aria-label',el.textContent);
+    el.setAttribute('aria-label',el.textContent);
   }
   function caret(){var c=document.createElement('span');c.className='caret';c.setAttribute('aria-hidden','true');c.textContent='▌';return c;}
   function typeIt(el){
@@ -637,11 +648,14 @@ footer p{color:var(--muted);font-size:.85rem}
     if(!b.n||!b.m){er.textContent='Please add your name and a short note before sending.';return}
     er.textContent='';window.open('https://wa.me/2348139342375?text='+encodeURIComponent(b.t),'_blank','noopener');
   });
-  document.getElementById('f-mail').addEventListener('click',function(){
-    var b=body();this.href='mailto:Aethertimi@gmail.com?subject='+encodeURIComponent('Project Enquiry - Aether Timi')+'&body='+encodeURIComponent(b.t);
+  document.getElementById('f-mail').addEventListener('click',function(e){
+    var b=body(),er=document.getElementById('f-err');
+    if(!b.n||!b.m){e.preventDefault();er.textContent='Please add your name and a short note before sending.';return}
+    er.textContent='';this.href='mailto:aethertimi@gmail.com?subject='+encodeURIComponent('Project Enquiry - Aether Timi')+'&body='+encodeURIComponent(b.t);
   });
 })();
 </script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
+<script>try{localStorage.setItem('aether-edition','terminal')}catch(x){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-edition]');if(a){try{localStorage.setItem('aether-edition',a.getAttribute('data-edition'))}catch(x){}}});</script>
 </body>
 </html>
