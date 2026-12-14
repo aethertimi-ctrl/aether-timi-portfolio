@@ -240,6 +240,11 @@ footer .fin{font-size:2.6rem}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:rotate(var(--r,0deg))}
 }
+    /* Comic Panel Strip Carousel */
+    .comic-strip{display:flex!important;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 6px 20px;scrollbar-width:none}
+    .comic-strip::-webkit-scrollbar{display:none}
+    .comic-strip .work{flex:0 0 min(440px,86vw);scroll-snap-align:center}
+    .strip-ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -320,7 +325,7 @@ footer .fin{font-size:2.6rem}
     <div class="chapter rv"><span class="cap dk tag">Chapter 2 · Selected work</span>
       <h2>Good ideas deserve <span class="hl">great execution.</span></h2>
       <p class="intro">A selection of celebration, event and business websites built by Aether Timi. Open any live demo to see it in action.</p></div>
-    <div class="work-grid">
+    <div class="work-grid comic-strip" id="comic-strip" role="region" aria-roledescription="carousel" aria-label="Selected work comic strip">
       <article class="panel work hov rv" style="--r:-.5deg">
         <div class="shot"><img src="assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and rose-gold birthday website"></div>
         <div class="txt"><span class="cap">Birthday website</span><h3>Burgundy &amp; Rose-Gold Birthday</h3><p>A responsive birthday website in burgundy and rose-gold, built to feel personal.</p>
@@ -336,6 +341,13 @@ footer .fin{font-size:2.6rem}
         <span class="cap" style="--r:-2deg">Event website</span><h3>iRave, the Oblee Edition</h3><p>An event landing page that sets the mood before the first track drops.</p>
         <a class="btn sm red" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
       </article>
+    </div>
+    <div class="strip-ctrl">
+      <span class="cap dk" id="strip-count" aria-live="polite">PANEL 1 / 3</span>
+      <div class="row">
+        <button type="button" class="btn sm wh" id="strip-prev" aria-label="Previous panel">◀ PREV</button>
+        <button type="button" class="btn sm" id="strip-next" aria-label="Next panel">NEXT ▶</button>
+      </div>
     </div>
 
     <div class="letters">
@@ -502,6 +514,19 @@ footer .fin{font-size:2.6rem}
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
   else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)});}
   setTimeout(function(){els.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},60);
+  var strip=document.getElementById('comic-strip');
+  if(strip){
+    var panels=strip.querySelectorAll('.work'),cnt=document.getElementById('strip-count'),pBtn=document.getElementById('strip-prev'),nBtn=document.getElementById('strip-next'),cur=0;
+    function setCur(i){cur=Math.max(0,Math.min(panels.length-1,i));if(cnt)cnt.textContent='PANEL '+(cur+1)+' / '+panels.length;}
+    function go(i){setCur(i);panels[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'center',block:'nearest'});}
+    if(pBtn)pBtn.addEventListener('click',function(){go(cur-1)});
+    if(nBtn)nBtn.addEventListener('click',function(){go(cur+1)});
+    strip.addEventListener('scroll',function(){
+      var mid=strip.scrollLeft+strip.clientWidth/2,best=0,bd=1e9;
+      panels.forEach(function(p,k){var d=Math.abs((p.offsetLeft+p.offsetWidth/2)-mid);if(d<bd){bd=d;best=k;}});
+      setCur(best);
+    },{passive:true});
+  }
   var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
   var f=document.getElementById('f');
   function body(){

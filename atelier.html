@@ -344,10 +344,72 @@
     }
     .sec-head p { color: var(--muted); font-size: 16px; max-width: 52ch; }
 
-    /* Full-bleed Editorial Lookbook (Work) */
-    .lookbook {
+    /* Full-bleed Editorial Lookbook Carousel (Work) */
+    .lb-stage {
       display: grid;
-      gap: clamp(56px, 8vw, 108px);
+    }
+    .lb-stage .plate-row {
+      grid-area: 1 / 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s var(--ease);
+    }
+    .lb-stage .plate-row.on {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+    .lb-stage .plate-row .plate-media img {
+      transform: scale(1.035);
+      transition: transform 1.2s var(--ease), filter 0.8s var(--ease);
+    }
+    .lb-stage .plate-row.on .plate-media img {
+      transform: scale(1);
+    }
+    .lb-ctrl {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .lb-track {
+      flex: 1;
+      max-width: 320px;
+      height: 1px;
+      background: var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .lb-fill {
+      display: block;
+      height: 100%;
+      width: 33.333%;
+      background: var(--gold);
+      transition: width 0.6s var(--ease);
+    }
+    .lb-btns {
+      display: flex;
+      gap: 10px;
+    }
+    .lb-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border: 1px solid var(--gold-soft);
+      color: var(--ivory);
+      font-size: 16px;
+      cursor: pointer;
+      transition: border-color 0.35s var(--ease), color 0.35s var(--ease), background 0.35s var(--ease);
+    }
+    .lb-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(197, 165, 114, 0.08);
     }
     .plate-row {
       display: grid;
@@ -755,8 +817,8 @@
           <p>A curated lookbook of celebration, event, and business websites crafted by Aether Timi.</p>
         </div>
 
-        <div class="lookbook">
-          <article class="plate-row rv">
+        <div class="lb-stage rv" id="lb-stage" role="region" aria-roledescription="carousel" aria-label="Selected commissions lookbook">
+          <article class="plate-row on">
             <a class="plate-media" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">
               <img src="assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and rose-gold birthday website">
             </a>
@@ -768,7 +830,7 @@
             </div>
           </article>
 
-          <article class="plate-row rev rv">
+          <article class="plate-row rev">
             <a class="plate-media" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener">
               <img src="assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="Et Et Mobile Salon website">
             </a>
@@ -780,7 +842,7 @@
             </div>
           </article>
 
-          <article class="plate-row rv">
+          <article class="plate-row">
             <a class="plate-media" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">
               <img src="assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave event landing page">
             </a>
@@ -791,6 +853,15 @@
               <div><a class="link-ul" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">View live site ↗</a></div>
             </div>
           </article>
+        </div>
+
+        <div class="lb-ctrl rv">
+          <span class="cap" id="lb-count" aria-live="polite">01 / 03</span>
+          <div class="lb-track" aria-hidden="true"><span class="lb-fill" id="lb-fill"></span></div>
+          <div class="lb-btns">
+            <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous project">←</button>
+            <button type="button" class="lb-btn" id="lb-next" aria-label="Next project">→</button>
+          </div>
         </div>
 
         <div class="quotes rv">
@@ -1071,6 +1142,27 @@
     }
     if (slides.length && !rm) {
       setInterval(function(){ show((idx + 1) % slides.length); }, 5200);
+    }
+
+    /* Editorial Lookbook Crossfade Carousel */
+    var lbStage = document.getElementById('lb-stage');
+    if (lbStage) {
+      var lbSlides = lbStage.querySelectorAll('.plate-row');
+      var lbCount = document.getElementById('lb-count');
+      var lbFill = document.getElementById('lb-fill');
+      var lbPrev = document.getElementById('lb-prev');
+      var lbNext = document.getElementById('lb-next');
+      var lbCur = 0, tx = 0;
+      function lbGo(n) {
+        lbCur = (n + lbSlides.length) % lbSlides.length;
+        lbSlides.forEach(function(s, k){ s.classList.toggle('on', k === lbCur); });
+        if (lbCount) lbCount.textContent = '0' + (lbCur + 1) + ' / 0' + lbSlides.length;
+        if (lbFill) lbFill.style.width = ((lbCur + 1) / lbSlides.length * 100) + '%';
+      }
+      if (lbPrev) lbPrev.addEventListener('click', function(){ lbGo(lbCur - 1); });
+      if (lbNext) lbNext.addEventListener('click', function(){ lbGo(lbCur + 1); });
+      lbStage.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, { passive: true });
+      lbStage.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 45) lbGo(lbCur + (dx < 0 ? 1 : -1)); }, { passive: true });
     }
 
     /* Contact form handover (validated for both WhatsApp and Email) */

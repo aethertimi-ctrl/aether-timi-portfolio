@@ -391,11 +391,37 @@
       color: var(--ink);
     }
 
-    /* Work */
-    .work-grid {
+    /* Taped-Photo Flipbook Deck (Work) */
+    .flip-wrap {
+      max-width: 680px;
+      margin-inline: auto;
+    }
+    .flip-deck {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      padding-top: 14px;
+    }
+    .flip-deck .work-card {
+      grid-area: 1 / 1;
+      opacity: 0;
+      pointer-events: none;
+      transform: rotate(2.4deg) translateX(18px) scale(0.97);
+      transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
+    }
+    .flip-deck .work-card.on {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+      transform: rotate(var(--tilt, -0.8deg)) translateX(0) scale(1);
+    }
+    .flip-deck .work-card.on:hover {
+      transform: rotate(var(--tilt, -0.8deg)) translateY(-4px);
+    }
+    .flip-ctrl {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
     .work-img {
       display: block;
@@ -777,30 +803,38 @@
           <p class="muted">Pinned from the studio board—open any live demo to see it in action.</p>
         </div>
 
-        <div class="work-grid">
-          <article class="taped work-card">
-            <a class="work-img" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener"><img src="assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and rose-gold birthday website"></a>
-            <span class="note" style="font-size:18px">Birthday website</span>
-            <h3>Burgundy &amp; Rose-Gold Birthday</h3>
-            <p class="muted" style="font-size:14px">A responsive birthday website in burgundy and rose-gold, built to feel personal.</p>
-            <a class="btn btn-sm" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
-          </article>
+        <div class="flip-wrap">
+          <div class="flip-deck" id="flip-deck" role="region" aria-roledescription="carousel" aria-label="Selected work flipbook">
+            <article class="taped work-card on" style="--tilt:-1.1deg">
+              <a class="work-img" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener"><img src="assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and rose-gold birthday website"></a>
+              <span class="note" style="font-size:18px">Fig 01 · Birthday website</span>
+              <h3>Burgundy &amp; Rose-Gold Birthday</h3>
+              <p class="muted" style="font-size:14.5px">A responsive birthday website in burgundy and rose-gold, built to feel personal.</p>
+              <a class="btn btn-sm" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+            </article>
 
-          <article class="taped work-card">
-            <a class="work-img" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener"><img src="assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="Et Et Mobile Salon website"></a>
-            <span class="note" style="font-size:18px">Business website</span>
-            <h3>Et Et Mobile Salon</h3>
-            <p class="muted" style="font-size:14px">A mobile salon site bringing grooming to your door, with services and WhatsApp booking.</p>
-            <a class="btn btn-sm btn-mint" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener">Live demo ↗</a>
-          </article>
+            <article class="taped work-card" style="--tilt:0.9deg">
+              <a class="work-img" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener"><img src="assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="Et Et Mobile Salon website"></a>
+              <span class="note" style="font-size:18px">Fig 02 · Business website</span>
+              <h3>Et Et Mobile Salon</h3>
+              <p class="muted" style="font-size:14.5px">A mobile salon site bringing grooming to your door, with services and WhatsApp booking.</p>
+              <a class="btn btn-sm btn-mint" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener">Live demo ↗</a>
+            </article>
 
-          <article class="taped work-card">
-            <a class="work-img" href="https://rave-template.vercel.app/" target="_blank" rel="noopener"><img src="assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave event landing page"></a>
-            <span class="note" style="font-size:18px">Event website</span>
-            <h3>iRave, the Oblee Edition</h3>
-            <p class="muted" style="font-size:14px">An event landing page that sets the mood before the first track drops.</p>
-            <a class="btn btn-sm btn-peach" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
-          </article>
+            <article class="taped work-card" style="--tilt:-0.6deg">
+              <a class="work-img" href="https://rave-template.vercel.app/" target="_blank" rel="noopener"><img src="assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave event landing page"></a>
+              <span class="note" style="font-size:18px">Fig 03 · Event website</span>
+              <h3>iRave, the Oblee Edition</h3>
+              <p class="muted" style="font-size:14.5px">An event landing page that sets the mood before the first track drops.</p>
+              <a class="btn btn-sm btn-peach" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+            </article>
+          </div>
+
+          <div class="flip-ctrl">
+            <button type="button" class="btn btn-sm btn-paper" id="flip-prev" aria-label="Previous sketch">← Prev</button>
+            <span class="note" id="flip-count" aria-live="polite">Fig 01 of 03</span>
+            <button type="button" class="btn btn-sm" id="flip-next" aria-label="Next sketch">Next →</button>
+          </div>
         </div>
 
         <div class="quotes">
@@ -1032,6 +1066,25 @@
     }
     if (slides.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setInterval(function(){ show((idx + 1) % slides.length); }, 4200);
+    }
+
+    /* Taped-Photo Flipbook Carousel */
+    var flipDeck = document.getElementById('flip-deck');
+    if (flipDeck) {
+      var cards = flipDeck.querySelectorAll('.work-card');
+      var fCnt = document.getElementById('flip-count');
+      var fPrev = document.getElementById('flip-prev');
+      var fNext = document.getElementById('flip-next');
+      var fCur = 0, ftx = 0;
+      function fGo(n) {
+        fCur = (n + cards.length) % cards.length;
+        cards.forEach(function(c, k){ c.classList.toggle('on', k === fCur); });
+        if (fCnt) fCnt.textContent = 'Fig 0' + (fCur + 1) + ' of 0' + cards.length;
+      }
+      if (fPrev) fPrev.addEventListener('click', function(){ fGo(fCur - 1); });
+      if (fNext) fNext.addEventListener('click', function(){ fGo(fCur + 1); });
+      flipDeck.addEventListener('touchstart', function(e){ ftx = e.changedTouches[0].clientX; }, { passive: true });
+      flipDeck.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - ftx; if (Math.abs(dx) > 45) fGo(fCur + (dx < 0 ? 1 : -1)); }, { passive: true });
     }
 
     /* Contact form handover (validated for both WhatsApp and Email) */
