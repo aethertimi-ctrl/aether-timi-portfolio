@@ -2091,8 +2091,21 @@
     var qBox = $('#quiz');
     if (qBox) {
       var sets = $$('.qz-set', qBox), bar = $('#qz-bar'), back = $('#qz-back'), next = $('#qz-next'), cnt = $('#qz-count'), qErr = $('#qz-err'), res = $('#qz-res'), stepsEl = $('#qz-steps'), chips = $('#qz-chips'), note = $('#qz-note');
-      var cur = 0, LABEL = { svc: 'Service', tl: 'Timeline', st: 'Direction', ex: 'Extras' };
+      var cur = 0, autoTimer = null, navKey = false, LABEL = { svc: 'Service', tl: 'Timeline', st: 'Direction', ex: 'Extras' };
       function picked(s) { return $$('input:checked', s); }
+      function clearAuto() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
+      function smoothTo(el) {
+        if (!el || !el.scrollIntoView) return;
+        requestAnimationFrame(function () {
+          el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        });
+      }
+      function nextUnanswered(from) {
+        for (var j = from + 1; j < sets.length; j++) {
+          if (!picked(sets[j]).length) return j;
+        }
+        return Math.min(from + 1, sets.length - 1);
+      }
       function renderQ() {
         sets.forEach(function (s, i) { s.hidden = i !== cur; });
         bar.style.width = ((cur + 1) / sets.length * 100) + '%';
@@ -2109,7 +2122,12 @@
         });
         return { text: lines.join('\n'), items: items };
       }
+      qBox.addEventListener('pointerdown', function () { navKey = false; });
+      qBox.addEventListener('keydown', function (e) {
+        navKey = (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight');
+      });
       next.addEventListener('click', function () {
+        clearAuto();
         if (cur < 3 && !picked(sets[cur]).length) { qErr.hidden = false; return; }
         qErr.hidden = true;
         if (cur === sets.length - 1) {
@@ -2117,17 +2135,47 @@
           stepsEl.hidden = true; res.hidden = false; note.hidden = true;
           chips.innerHTML = b.items.map(function (v) { return '<li>' + v + '</li>'; }).join('');
           $('#qz-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Aether Timi, here is my project brief:\n' + b.text);
+          smoothTo(res);
           return;
         }
-        cur++; renderQ();
+        cur++; renderQ(); smoothTo(sets[cur]);
       });
-      back.addEventListener('click', function () { qErr.hidden = true; if (cur > 0) { cur--; renderQ(); } });
-      qBox.addEventListener('change', function () { qErr.hidden = true; });
+      back.addEventListener('click', function () {
+        clearAuto(); qErr.hidden = true;
+        if (cur > 0) { cur--; renderQ(); smoothTo(sets[cur]); }
+      });
+      qBox.addEventListener('change', function (e) {
+        qErr.hidden = true;
+        clearAuto();
+        var input = e.target;
+        if (!input || input.tagName !== 'INPUT' || navKey) return;
+        var setEl = input.closest && input.closest('.qz-set');
+        var stepIdx = setEl ? sets.indexOf(setEl) : -1;
+        if (stepIdx !== cur) return;
+        if (stepIdx < sets.length - 1 && input.type === 'radio') {
+          var targetIdx = nextUnanswered(stepIdx);
+          autoTimer = setTimeout(function () {
+            autoTimer = null;
+            if (cur !== stepIdx || !picked(sets[stepIdx]).length) return;
+            cur = targetIdx;
+            renderQ();
+            smoothTo(sets[cur]);
+          }, 340);
+        } else if (stepIdx === sets.length - 1) {
+          autoTimer = setTimeout(function () {
+            autoTimer = null;
+            if (cur === sets.length - 1 && !stepsEl.hidden) smoothTo(next);
+          }, 420);
+        }
+      });
       $('#qz-restart').addEventListener('click', function () {
+        clearAuto();
         $$('input', qBox).forEach(function (i) { i.checked = false; });
         cur = 0; res.hidden = true; stepsEl.hidden = false; renderQ();
+        smoothTo(qBox);
       });
       $('#qz-use').addEventListener('click', function () {
+        clearAuto();
         var b = buildQ(), svc = picked(sets[0])[0], sel = $('#f-service'), msg = $('#f-msg');
         if (svc && sel) sel.value = svc.value;
         msg.value = 'Project Brief:\n' + b.text + '\n\n';
