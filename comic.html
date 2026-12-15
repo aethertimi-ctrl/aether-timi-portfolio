@@ -116,7 +116,7 @@ h1 .l2{display:block;color:var(--red);-webkit-text-stroke:2.5px var(--ink);paint
 .strip{margin-top:clamp(34px,5vw,56px);background:var(--ink);color:var(--yellow);border-block:5px solid var(--ink);overflow:hidden;transform:rotate(-1deg);margin-inline:-20px;box-shadow:0 0 0 4px var(--yellow) inset}
 .strip div{display:flex;width:max-content;animation:marq 32s linear infinite;font-family:var(--disp);letter-spacing:.12em;font-size:1.5rem;padding:.35em 0}
 .strip span{padding-inline:1.3em;white-space:nowrap}.strip span::after{content:"★";margin-left:2.6em;color:var(--red)}
-@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes marq{to{transform:translateX(-60%)}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut);margin-top:clamp(40px,6vw,64px)}
 .stat h3{font-size:1.8rem;margin-bottom:4px}.stat p{font-size:.98rem;line-height:1.35}
 .stat .panel{height:100%;padding:18px 20px}
@@ -125,7 +125,7 @@ h1 .l2{display:block;color:var(--red);-webkit-text-stroke:2.5px var(--ink);paint
 .svc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,3.4vw,40px)}
 .svc{display:flex;flex-direction:column;gap:10px}
 .svc:nth-child(1){grid-column:span 7}.svc:nth-child(2){grid-column:span 5}.svc:nth-child(3){grid-column:span 5}.svc:nth-child(4){grid-column:span 7}
-.svc .num{font-family:var(--disp);font-size:1.05rem;background:var(--ink);color:var(--yellow);width:2.2em;height:2.2em;display:grid;place-items:center;border-radius:50%;position:absolute;top:-16px;left:-12px;z-index:5;border:3px solid var(--paper)}
+.svc .num{font-family:var(--disp);font-size:1.05rem;background:var(--ink);color:var(--yellow);width:2.2em;height:2.2em;display:grid;place-items:center;border-radius:60%;position:absolute;top:-16px;left:-12px;z-index:5;border:3px solid var(--paper)}
 .svc .sfx{font-size:clamp(2.2rem,4vw,3.2rem);align-self:flex-end;margin:-6px -4px -6px 0}
 .svc h3{font-size:clamp(1.6rem,2.8vw,2.1rem)}
 .svc ul{list-style:none;padding:0;display:grid;gap:6px;margin-top:6px}
@@ -154,8 +154,8 @@ h1 .l2{display:block;color:var(--red);-webkit-text-stroke:2.5px var(--ink);paint
 .step .big{font-family:var(--disp);font-size:5.2rem;line-height:.8;color:var(--yellow);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);margin-bottom:10px}
 .step h3{font-size:1.9rem;margin:4px 0 8px}.step p{font-size:1rem;line-height:1.4}
 .step .arw{position:absolute;right:calc(clamp(24px,3vw,38px)/-2 - 20px);top:46%;width:40px;height:34px;background:var(--yellow);border:4px solid var(--ink);clip-path:none;z-index:6;display:none}
-.step:not(:last-child) .arw{display:block;clip-path:polygon(0 25%,55% 25%,55% 0,100% 50%,55% 100%,55% 75%,0 75%);border:0;background:var(--ink)}
-.step:not(:last-child) .arw::after{content:"";position:absolute;inset:4px;background:var(--yellow);clip-path:polygon(0 25%,55% 25%,55% 0,100% 50%,55% 100%,55% 75%,0 75%)}
+.step:not(:last-child) .arw{display:block;clip-path:polygon(0 25%,55% 25%,55% 0,100% 60%,55% 100%,55% 75%,0 75%);border:0;background:var(--ink)}
+.step:not(:last-child) .arw::after{content:"";position:absolute;inset:4px;background:var(--yellow);clip-path:polygon(0 25%,55% 25%,55% 0,100% 60%,55% 100%,55% 75%,0 75%)}
 
 /* ---------- pricing ---------- */
 .pricing{padding-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,3.4vw,44px);align-items:stretch}
@@ -193,7 +193,7 @@ h1 .l2{display:block;color:var(--red);-webkit-text-stroke:2.5px var(--ink);paint
 .faq details[open]{background:var(--yellow);transform:rotate(-.4deg)}
 .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:.8em 1em;font-family:var(--disp);font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:.04em;text-transform:uppercase}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{font-style:normal;flex:0 0 auto;width:1.9em;height:1.9em;border-radius:50%;background:var(--red);color:var(--white);display:grid;place-items:center;border:3px solid var(--ink);font-size:1.05rem}
+.faq summary i{font-style:normal;flex:0 0 auto;width:1.9em;height:1.9em;border-radius:60%;background:var(--red);color:var(--white);display:grid;place-items:center;border:3px solid var(--ink);font-size:1.05rem}
 .faq summary::after{content:"+";margin-left:auto;font-size:2rem;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq .ans{padding:0 1.2em 1.1em 4.4em}
@@ -274,7 +274,7 @@ footer .fin{font-size:2.6rem}
           <a class="btn red" href="#contact">Start a project ↗</a>
           <a class="btn wh" href="#work">Explore our work ↓</a>
         </div>
-        <ul class="trust"><li>48-hour delivery</li><li>50% deposit to start</li><li>You own your files</li></ul>
+        <ul class="trust"><li>7-day standard delivery</li><li>60% upfront deposit</li><li>You own your files</li></ul>
       </div>
 
       <div class="panel hero-art ht ht-teal hov rv" style="--r:1.2deg;--d:.12s">
@@ -290,7 +290,7 @@ footer .fin{font-size:2.6rem}
 
     <div class="stats">
       <div class="stat rv" style="--r:-1deg"><div class="panel hov" style="--bg:var(--white)"><h3>Design-led</h3><p>Every detail has a purpose.</p></div></div>
-      <div class="stat rv" style="--r:.8deg;--d:.08s"><div class="panel hov" style="--bg:var(--yellow)"><h3>AI-assisted</h3><p>Smarter, more efficient workflows.</p></div></div>
+      <div class="stat rv" style="--r:.8deg;--d:.08s"><div class="panel hov" style="--bg:var(--yellow)"><h3>Intelligently crafted</h3><p>Smarter, more efficient workflows.</p></div></div>
       <div class="stat rv" style="--r:-.6deg;--d:.16s"><div class="panel hov" style="--bg:var(--white)"><h3>Human-guided</h3><p>Thoughtful creative direction.</p></div></div>
     </div>
   </div>
@@ -381,30 +381,30 @@ footer .fin{font-size:2.6rem}
       <p class="intro" style="background:var(--white);border:3px solid var(--ink);padding:.5em .8em;box-shadow:4px 4px 0 var(--ink)">Stores that take orders on WhatsApp. Pick a package and WhatsApp opens with it already written.</p></div>
     <div class="pricing">
       <article class="panel tier hov rv" style="--r:.6deg;--bg:var(--white)">
-        <div class="hd" style="background:var(--teal)"><h3>Nigeria (NGN)</h3><div class="amt">₦150k+</div></div>
+        <div class="hd" style="background:var(--teal)"><h3>Essential</h3><div class="amt">$150</div></div>
         <p>Best for individuals and celebrations.</p>
-        <ul><li>1-page website or WhatsApp store</li><li>Up to 10 products or sections</li><li>Order buttons and order form, delivered in 48 hours</li></ul>
-        <a class="btn" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20a%20Nigerian%20website%20project%20%28from%20%E2%82%A6150%2C000%29." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
+        <ul><li>1-page website or WhatsApp store</li><li>Up to 10 products or sections</li><li>Order buttons and order form, delivered in 7 Days</li></ul>
+        <a class="btn" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20a%20Nigerian%20website%20project%20%28from%20%E2%82%A6160%2C000%29." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
       </article>
       <article class="panel tier pop hov rv" style="--d:.1s;--bg:var(--white)">
         <span class="burst rd" style="--s:124px;--fs:.82rem"><span>Most popular!</span></span>
-        <div class="hd" style="background:var(--red)"><h3 style="color:var(--white)">International (USD)</h3><div class="amt">Custom USD</div></div>
+        <div class="hd" style="background:var(--red)"><h3 style="color:var(--white)">Standard</h3><div class="amt">$250</div></div>
         <p>Best for small businesses.</p>
         <ul><li>Everything in Starter</li><li>Up to 30 products</li><li>Size, length and colour options, 2 revision rounds</li></ul>
-        <a class="btn red" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20an%20international%20USD%20quotation." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
+        <a class="btn red" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20the%20Standard%20package%20%28%24250%20USD%2C%2060%25%20deposit%2C%207-day%20delivery%29." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
       </article>
       <article class="panel tier hov rv" style="--r:-.6deg;--d:.2s;--bg:var(--white)">
-        <div class="hd" style="background:var(--ink)"><h3 style="color:var(--yellow)">Full Studio Scope</h3><div class="amt">Flagship</div></div>
+        <div class="hd" style="background:var(--ink)"><h3 style="color:var(--yellow)">Flagship</h3><div class="amt">$400+</div></div>
         <p>Best for growing businesses and online stores.</p>
         <ul><li>Everything in Professional</li><li>Full brand kit: logo, colours and fonts</li><li>10 Instagram templates and priority support</li></ul>
-        <a class="btn" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20a%20full%20studio%20website%20scope." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
+        <a class="btn" href="https://wa.me/2348139342375?text=Hi%20Aether%20Timi%2C%20I%27m%20interested%20in%20the%20the%20Flagship%20package%20%28%24400%2B%20USD%2C%2060%25%20deposit%29." target="_blank" rel="noopener">Choose on WhatsApp ↗</a>
       </article>
     </div>
     <div class="pnotes rv">
-      <p>Nigerian projects start from ₦150,000; international clients receive a tailored USD quotation after Discovery.</p>
+      <p>All projects are priced in USD. 60% upfront deposit starts work; remaining 40% is payable upon completion before final delivery.</p>
       <p>Optional ongoing support is available post-launch for updates, new listings, and promo banners.</p>
       <p>Prices do not include domain registration or renewal. A custom domain is paid separately, and we can help you pick and set it up.</p>
-      <p>50% deposit to start, 50% on launch. Payment by bank transfer.</p>
+      <p>60% upfront deposit to start, remaining 40% payable upon completion before final delivery and handover.</p>
     </div>
   </div>
 </section>
@@ -416,12 +416,12 @@ footer .fin{font-size:2.6rem}
       <div class="rv">
         <span class="cap dk">Chapter 5 · The Aether Timi approach</span>
         <h2 class="disp" style="font-size:clamp(2.2rem,5.4vw,4.2rem);margin:14px 0 16px">Technology with a <span class="hl">human perspective.</span></h2>
-        <p>Aether Timi is an independent digital agency built around a simple belief: technology should make good ideas more powerful. We combine creative direction, modern development tools and AI-assisted workflows while keeping human judgement at the centre of every decision.</p>
+        <p>Aether Timi is an independent digital agency built around a simple belief: technology should make good ideas more powerful. We combine creative direction, modern development tools and intelligent modern workflows while keeping human judgement at the centre of every decision.</p>
       </div>
       <div class="panel rv ht ht-teal" style="--r:1deg;--d:.1s"><div class="pill4" style="margin:0">
         <div><b>Purpose before decoration</b>Design choices support a clear goal.</div>
         <div><b>Built for real devices</b>Responsive experiences across screen sizes.</div>
-        <div><b>AI-assisted, human-reviewed</b>Efficiency without losing thoughtful oversight.</div>
+        <div><b>Intelligently crafted, human-led</b>Efficiency without losing thoughtful oversight.</div>
         <div><b>Clear collaboration</b>Defined scope, feedback and delivery steps.</div></div></div>
     </div>
 
@@ -447,15 +447,15 @@ footer .fin{font-size:2.6rem}
     <div class="chapter rv"><span class="cap dk tag">Q &amp; A</span><h2>Questions, <span class="hl">answered.</span></h2></div>
     <div class="faqwrap"><div class="faq">
       <details open class="rv"><summary><i>Q</i>How do I get started?</summary><p class="ans">Pick a package or message us on WhatsApp. Tell us what you need (a celebration site, an event page, a brand site or a WhatsApp store), your date and the look you like, and we'll reply with the next steps.</p></details>
-      <details class="rv"><summary><i>Q</i>How long does a project take?</summary><p class="ans">Most projects are delivered in about 48 hours once we have your details and content. Bigger ones take longer. Tell us your date and we'll say honestly whether it's realistic.</p></details>
-      <details class="rv"><summary><i>Q</i>How much does it cost?</summary><p class="ans">Nigerian projects start from ₦150,000 (USD quotations available internationally) (see Pricing above, domain not included). For anything bigger, we confirm the price after hearing what you need.</p></details>
+      <details class="rv"><summary><i>Q</i>How long does a project take?</summary><p class="ans">Most projects are delivered in about 7 Days once we have your details and content. Bigger ones take longer. Tell us your date and we'll say honestly whether it's realistic.</p></details>
+      <details class="rv"><summary><i>Q</i>How much does it cost?</summary><p class="ans">All projects are priced in USD, starting from $150 USD (60% deposit, 7-day standard delivery) (see Pricing above, domain not included). For anything bigger, we confirm the price after hearing what you need.</p></details>
       <details class="rv"><summary><i>Q</i>What do you need from me?</summary><p class="ans">Your details and date, photos, any text or music you want, and a sense of the style you like. For a business, add your logo and products. We'll guide you through the rest.</p></details>
       <details class="rv"><summary><i>Q</i>Can I see an example first?</summary><p class="ans">Yes. Open any live demo in Our Work and see it in action.</p></details>
       <details class="rv"><summary><i>Q</i>Do you work with people outside Nigeria?</summary><p class="ans">Yes. Use the email form or WhatsApp, wherever you are.</p></details>
-      <details class="rv"><summary><i>Q</i>How do I pay?</summary><p class="ans">50% deposit to start and 50% on launch, by bank transfer.</p></details>
+      <details class="rv"><summary><i>Q</i>How do I pay?</summary><p class="ans">60% upfront deposit to start and the remaining 40% payable upon completion before final delivery.</p></details>
       <details class="rv"><summary><i>Q</i>Who owns the website?</summary><p class="ans">You own your files and content, and we hand everything over when the project is complete.</p></details>
       <details class="rv"><summary><i>Q</i>What can you build?</summary><p class="ans">Websites for birthdays, weddings and events, sites for brands and small businesses, and WhatsApp stores that take orders. See Our Work for examples.</p></details>
-      <details class="rv"><summary><i>Q</i>Do you use AI?</summary><p class="ans">Yes. AI helps us build faster, and every site is checked by a person before we deliver it.</p></details>
+      <details class="rv"><summary><i>Q</i>Do you use AI?</summary><p class="ans">Yes. Modern intelligent tools support our workflow pace, and every site is designed, built, and tested by hand.</p></details>
     </div>
     <aside class="panel faqside rv ht ht-teal" style="--r:1.2deg"><span class="sfx">Ask!</span><p>Still curious? Message us on WhatsApp and a real person replies.</p><a class="btn" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Ask on WhatsApp ↗</a></aside></div>
   </div>
@@ -488,7 +488,7 @@ footer .fin{font-size:2.6rem}
         <form id="f" novalidate>
           <label>Your name<input id="f-name" autocomplete="name" required></label>
           <label>What do you need?<select id="f-need"><option>Birthday website</option><option>Wedding website</option><option>Proposal page</option><option>Event or landing page</option><option>Business website</option><option>Shortlet booking website</option><option>WhatsApp store</option><option>Something else</option></select></label>
-          <label>Package (optional)<select id="f-pkg"><option value="">Not sure yet</option><option>Nigeria — Starting from ₦150,000</option><option>International — USD Quotation</option><option>Custom Studio Scope</option></select></label>
+          <label>Package (optional)<select id="f-pkg"><option value="">Not sure yet</option><option>Essential ($150 USD — $90 deposit / $60 balance)</option><option>Standard ($250 USD — $150 deposit / $100 balance)</option><option>Flagship ($400+ USD — 60% deposit / 40% balance)</option></select></label>
           <label>About your project<textarea id="f-msg" placeholder="What is the occasion or goal, when do you need it, and what look do you have in mind?" required></textarea></label>
           <div class="err" id="f-err" role="alert"></div>
           <div class="row"><button class="btn red" type="submit">Send on WhatsApp ↗</button><a class="btn sm wh" id="f-mail" href="mailto:Aethertimi@gmail.com?subject=Project%20Enquiry%20-%20Aether%20Timi">Send by email</a></div>

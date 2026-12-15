@@ -4,7 +4,7 @@
 
 ### Independent Digital Design & Development Studio
 
-**Thoughtfully designed. Professionally developed. Built to make an impression.**
+**Intelligently Crafted. Professionally Developed.**
 
 [Visit the live website](https://aether-timi-portfolio.vercel.app) · [GitHub profile](https://github.com/aethertimi-ctrl) · [Contact](mailto:aethertimi@gmail.com)
 
@@ -14,7 +14,7 @@
 
 ## About the project
 
-The Aether Timi website is the official digital studio of **Aether Timi**, an independent digital design and development studio based in Nigeria and serving clients locally and internationally (Nigerian projects starting from ₦150,000; custom USD quotations available worldwide).
+The Aether Timi website is the official digital studio of **Aether Timi**, an independent digital design and development studio based in Nigeria and serving clients worldwide. All pricing is standardised in **USD** (starting from **\$150 USD**), with a **7-day standard delivery** timeline and a **60% upfront deposit / 40% upon completion before final handover** payment structure.
 
 It presents the creative direction, services, selected projects and contact options in one responsive experience. The visual identity pairs a futuristic interface with a restrained dark palette, warm bronze accents and a custom A+T monogram.
 
@@ -107,8 +107,8 @@ The repository is configured for a static deployment. For a new Vercel project, 
 
 <div align="center">
 
-**Aether Timi — AI Creative Developer**
+**Aether Timi — Independent Digital Design & Development Studio**
 
-*Your vision. My creativity. One unforgettable digital experience.*
+*Intelligently Crafted. Professionally Developed.*
 
 </div>
