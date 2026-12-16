@@ -1,0 +1,805 @@
+/* ==========================================================================
+   AETHER TIMI — Shared Interactive Engine (5-Page Studio Architecture)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var D = window.AETHER_DATA;
+  if (!D) return;
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function waUrl(text) {
+    return 'https://wa.me/' + D.studio.whatsappNumber + '?text=' + encodeURIComponent(text);
+  }
+
+  /* ========================================================================
+     1. THEME TOGGLE (Dark Obsidian / Light Warm Alabaster)
+     ======================================================================== */
+  var SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+  var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(theme) {
+    var root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F2EB' : '#0F0E0D');
+    var btn = $('#themeBtn');
+    if (btn) {
+      btn.innerHTML = theme === 'light' ? MOON_SVG : SUN_SVG;
+      var label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+  }
+
+  function initTheme() {
+    var current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(current);
+    var btn = $('#themeBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('aether-theme', next); } catch (e) {}
+        applyTheme(next);
+      });
+    }
+  }
+
+  /* ========================================================================
+     2. MOBILE NAVIGATION DRAWER (with dimmed backdrop & Escape close)
+     ======================================================================== */
+  function initNav() {
+    var menuBtn = $('#menuBtn');
+    var navLinks = $('#navLinks');
+    var backdrop = $('#navBackdrop');
+    if (!menuBtn || !navLinks) return;
+
+    function setOpen(open) {
+      navLinks.classList.toggle('open', open);
+      if (backdrop) backdrop.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    menuBtn.addEventListener('click', function () {
+      setOpen(!navLinks.classList.contains('open'));
+    });
+    if (backdrop) {
+      backdrop.addEventListener('click', function () { setOpen(false); });
+    }
+    $$('a', navLinks).forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setOpen(false);
+        menuBtn.focus();
+      }
+    });
+  }
+
+  /* ========================================================================
+     3. SCROLL PROGRESS & REVEALS
+     ======================================================================== */
+  function initScroll() {
+    var bar = $('#scroll-progress');
+    if (bar) {
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + pct + ')';
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+
+    var els = $$('.rv');
+    if (!els.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ========================================================================
+     4. FOCUS-TRAPPED MODALS (Live Preview & Subtle Footer Editions)
+     ======================================================================== */
+  var lastFocused = null;
+  var activeModal = null;
+
+  function getFocusable(container) {
+    return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', container)
+      .filter(function (el) { return el.offsetParent !== null; });
+  }
+
+  function openModal(modal) {
+    if (!modal) return;
+    lastFocused = document.activeElement;
+    activeModal = modal;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var focusables = getFocusable(modal);
+    if (focusables.length) focusables[0].focus();
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (modal.id === 'pv-modal') {
+      var iframe = $('#pv-iframe');
+      if (iframe) iframe.src = 'about:blank';
+    }
+    activeModal = null;
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!activeModal) return;
+    if (e.key === 'Escape') {
+      closeModal(activeModal);
+      return;
+    }
+    if (e.key === 'Tab') {
+      var focusables = getFocusable(activeModal);
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  function mountModals() {
+    if (!$('#pv-modal')) {
+      var pv = document.createElement('div');
+      pv.id = 'pv-modal';
+      pv.className = 'modal-backdrop';
+      pv.setAttribute('role', 'dialog');
+      pv.setAttribute('aria-modal', 'true');
+      pv.setAttribute('aria-labelledby', 'pv-title');
+      pv.hidden = true;
+      pv.innerHTML =
+        '<div class="modal-box">' +
+          '<div class="modal-head">' +
+            '<div><span class="mono" style="display:block">Interactive Live Preview</span><strong id="pv-title" style="font-family:var(--serif);font-size:18px;font-weight:400"></strong></div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">' +
+              '<div class="modal-seg" role="group" aria-label="Preview viewport">' +
+                '<button type="button" id="pv-desk" class="active" aria-pressed="true">Desktop</button>' +
+                '<button type="button" id="pv-phone" aria-pressed="false">Phone</button>' +
+              '</div>' +
+              '<a id="pv-ext" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Open live site ↗</a>' +
+              '<a id="pv-build" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Start similar ↗</a>' +
+              '<button type="button" class="icon-btn" data-close-modal aria-label="Close preview">✕</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pv-frame-wrap" id="pv-wrap">' +
+            '<iframe id="pv-iframe" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(pv);
+
+      pv.addEventListener('click', function (e) {
+        if (e.target === pv || e.target.closest('[data-close-modal]')) closeModal(pv);
+      });
+      $('#pv-desk', pv).addEventListener('click', function () {
+        $('#pv-wrap', pv).classList.remove('phone');
+        this.classList.add('active'); this.setAttribute('aria-pressed', 'true');
+        $('#pv-phone', pv).classList.remove('active'); $('#pv-phone', pv).setAttribute('aria-pressed', 'false');
+      });
+      $('#pv-phone', pv).addEventListener('click', function () {
+        $('#pv-wrap', pv).classList.add('phone');
+        this.classList.add('active'); this.setAttribute('aria-pressed', 'true');
+        $('#pv-desk', pv).classList.remove('active'); $('#pv-desk', pv).setAttribute('aria-pressed', 'false');
+      });
+    }
+
+    if (!$('#editions-modal')) {
+      var ed = document.createElement('div');
+      ed.id = 'editions-modal';
+      ed.className = 'modal-backdrop';
+      ed.setAttribute('role', 'dialog');
+      ed.setAttribute('aria-modal', 'true');
+      ed.setAttribute('aria-labelledby', 'ed-title');
+      ed.hidden = true;
+      var cards = D.editions.map(function (item) {
+        var dots = item.colors.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('');
+        var cur = item.id === 'classic' ? ' aria-current="page"' : '';
+        return '<a class="edition-card" href="' + item.href + '"' + cur + '>' +
+          '<div class="edition-swatches">' + dots + '</div>' +
+          '<strong style="font-family:var(--serif);font-size:18px;font-weight:400">' + item.name + (item.id === 'classic' ? ' · Active' : '') + '</strong>' +
+          '<span class="muted" style="font-size:13.5px">' + item.vibe + '</span>' +
+        '</a>';
+      }).join('');
+      ed.innerHTML =
+        '<div class="modal-box" style="max-width:740px">' +
+          '<div class="modal-head">' +
+            '<div><span class="mono" style="display:block">Visual Archive</span><strong id="ed-title" style="font-family:var(--serif);font-size:19px;font-weight:400">Studio Style Editions (8)</strong></div>' +
+            '<button type="button" class="icon-btn" data-close-modal aria-label="Close editions">✕</button>' +
+          '</div>' +
+          '<div class="editions-grid">' + cards + '</div>' +
+        '</div>';
+      document.body.appendChild(ed);
+
+      ed.addEventListener('click', function (e) {
+        if (e.target === ed || e.target.closest('[data-close-modal]')) closeModal(ed);
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var pvTrigger = e.target.closest('[data-preview-project]');
+      if (pvTrigger) {
+        e.preventDefault();
+        var id = pvTrigger.getAttribute('data-preview-project');
+        var proj = D.projects.find(function (p) { return p.id === id; });
+        if (!proj) return;
+        var modal = $('#pv-modal');
+        $('#pv-title', modal).textContent = proj.name;
+        $('#pv-ext', modal).href = proj.liveUrl;
+        $('#pv-build', modal).href = waUrl('Hello Aether Timi, I viewed "' + proj.name + '" on your portfolio and would like to start a similar website project.');
+        $('#pv-iframe', modal).src = proj.liveUrl;
+        if (proj.imageType === 'mobile') {
+          $('#pv-phone', modal).click();
+        } else {
+          $('#pv-desk', modal).click();
+        }
+        openModal(modal);
+        return;
+      }
+
+      if (e.target.closest('[data-open-editions]')) {
+        e.preventDefault();
+        openModal($('#editions-modal'));
+      }
+    });
+  }
+
+  /* ========================================================================
+     5. HOMEPAGE HERO SHOWCASE ROTATOR (with explicit Pause button)
+     ======================================================================== */
+  function initHeroShowcase() {
+    var root = $('#hero-showcase');
+    if (!root) return;
+    var slides = $$('.hs-slide', root);
+    var tabs = $$('.hs-tab', root);
+    var nameEl = $('#hs-name', root);
+    var catEl = $('#hs-cat', root);
+    var previewBtn = $('#hs-preview-btn', root);
+    var pauseBtn = $('#hs-pause', root);
+    if (!slides.length) return;
+
+    var cur = 0;
+    var paused = reduceMotion;
+    var timer = null;
+
+    function show(idx) {
+      cur = (idx + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+      tabs.forEach(function (t, i) {
+        t.classList.toggle('active', i === cur);
+        t.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+      });
+      var proj = D.projects[cur];
+      if (proj) {
+        if (nameEl) nameEl.textContent = proj.name;
+        if (catEl) catEl.textContent = proj.num + ' · ' + proj.category;
+        if (previewBtn) previewBtn.setAttribute('data-preview-project', proj.id);
+      }
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (paused) return;
+      timer = setTimeout(function () { show(cur + 1); schedule(); }, 5200);
+    }
+
+    function updatePauseUI() {
+      if (!pauseBtn) return;
+      pauseBtn.textContent = paused ? '▶' : '❚❚';
+      pauseBtn.setAttribute('aria-label', paused ? 'Resume project slideshow' : 'Pause project slideshow');
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        paused = true;
+        clearTimeout(timer);
+        updatePauseUI();
+        show(i);
+      });
+    });
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function () {
+        paused = !paused;
+        updatePauseUI();
+        if (paused) clearTimeout(timer);
+        else schedule();
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clearTimeout(timer);
+      else if (!paused) schedule();
+    });
+
+    show(0);
+    updatePauseUI();
+    schedule();
+  }
+
+  /* ========================================================================
+     6. BEFORE / AFTER COMPARISON SLIDER (Accessible)
+     ======================================================================== */
+  function initBeforeAfter() {
+    var stage = $('#ba-stage');
+    var range = $('#ba-range');
+    if (!stage || !range) return;
+    function update() {
+      stage.style.setProperty('--pos', range.value + '%');
+    }
+    range.addEventListener('input', update);
+    update();
+  }
+
+  /* ========================================================================
+     7. WORK PAGE CATEGORY FILTER (/work)
+     ======================================================================== */
+  function initWorkFilter() {
+    var bar = $('#work-filters');
+    if (!bar) return;
+    var pills = $$('.filter-pill', bar);
+    var cards = $$('[data-case-cat]');
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var cat = pill.getAttribute('data-filter');
+        pills.forEach(function (p) {
+          var on = p === pill;
+          p.classList.toggle('active', on);
+          p.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var match = cat === 'all' || card.getAttribute('data-case-cat') === cat;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
+  /* ========================================================================
+     8. INTERACTIVE USD SCOPE ESTIMATOR (/services)
+     ======================================================================== */
+  function initEstimator() {
+    var root = $('#estimator');
+    if (!root) return;
+    var svcPills = $$('[data-est-svc]', root);
+    var tierPills = $$('[data-est-tier]', root);
+    var totalEl = $('#est-total', root);
+    var depEl = $('#est-dep', root);
+    var balEl = $('#est-bal', root);
+    var waBtn = $('#est-wa', root);
+    var contactBtn = $('#est-contact', root);
+
+    var selSvc = { name: 'Business Website', usd: 150 };
+    var selTier = { name: 'Professional', mult: 1.65 };
+
+    function fmt(n) { return '$' + n.toLocaleString('en-US') + ' USD'; }
+
+    function calc() {
+      var total = Math.max(150, Math.round((selSvc.usd * selTier.mult) / 10) * 10);
+      var dep = Math.round(total * 0.6);
+      var bal = total - dep;
+      if (totalEl) totalEl.textContent = fmt(total);
+      if (depEl) depEl.textContent = fmt(dep);
+      if (balEl) balEl.textContent = fmt(bal);
+      var msg =
+        'Hello Aether Timi, I used your USD Scope Estimator:\n' +
+        'Category: ' + selSvc.name + '\n' +
+        'Package Level: ' + selTier.name + '\n' +
+        'Estimated Investment: ' + fmt(total) + '\n' +
+        '60% Upfront Deposit: ' + fmt(dep) + '\n' +
+        '40% Before Handover: ' + fmt(bal) + '\n' +
+        'Standard Delivery: 7 Days';
+      if (waBtn) waBtn.href = waUrl(msg);
+      if (contactBtn) {
+        contactBtn.href = '/contact?service=' + encodeURIComponent(selSvc.name) + '&estimate=' + encodeURIComponent(fmt(total) + ' (' + selTier.name + ')');
+      }
+    }
+
+    svcPills.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        svcPills.forEach(function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        selSvc = { name: btn.getAttribute('data-est-svc'), usd: parseInt(btn.getAttribute('data-usd'), 10) || 150 };
+        calc();
+      });
+    });
+
+    tierPills.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tierPills.forEach(function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        selTier = { name: btn.getAttribute('data-est-tier'), mult: parseFloat(btn.getAttribute('data-mult')) || 1 };
+        calc();
+      });
+    });
+
+    calc();
+  }
+
+  /* ========================================================================
+     9. UPGRADED CONDITIONAL PROJECT QUESTIONNAIRE (/contact)
+     Auto-advance · Progress · Conditional Category Step · Validation · Summary
+     ======================================================================== */
+  var CONDITIONAL_QUESTIONS = {
+    'Business Websites': {
+      title: 'What is the primary goal of your business website?',
+      sub: 'Helps us shape the page architecture and calls to action.',
+      options: [
+        'Establish brand authority & credibility',
+        'Generate qualified client enquiries',
+        'Launch a focused product or service landing page',
+        'Personal brand / founder portfolio'
+      ]
+    },
+    'E-commerce & WhatsApp Stores': {
+      title: 'Roughly how many products or services will you feature?',
+      sub: 'So we structure browsing and WhatsApp ordering cleanly.',
+      options: [
+        'Focused catalogue (up to 15 items)',
+        'Growing storefront (15–40 items)',
+        'Service menu with direct WhatsApp booking',
+        'Large or custom catalogue (40+ items)'
+      ]
+    },
+    'Event & Celebration Websites': {
+      title: 'What kind of occasion are you planning?',
+      sub: 'We tailor the atmosphere, RSVP, and sharing flow to fit.',
+      options: [
+        'Birthday or milestone celebration',
+        'Wedding website & digital invitation',
+        'Concert, festival, or nightlife event',
+        'Conference, workshop, or private gathering'
+      ]
+    },
+    'Digital Experiences': {
+      title: 'Which custom experience are you looking to build?',
+      sub: 'Helps us estimate interaction depth and milestones.',
+      options: [
+        'Shortlet or hospitality booking website',
+        'Interactive brand campaign or microsite',
+        'Custom booking or client onboarding interface',
+        'Bespoke creative concept (open to studio direction)'
+      ]
+    }
+  };
+
+  function initQuestionnaire() {
+    var root = $('#project-quiz');
+    if (!root) return;
+
+    var steps = $$('.quiz-step', root);
+    var countEl = $('#qz-count', root);
+    var barEl = $('#qz-bar', root);
+    var errEl = $('#qz-err', root);
+    var backBtn = $('#qz-back', root);
+    var nextBtn = $('#qz-next', root);
+    var stepsWrap = $('#qz-steps-wrap', root);
+    var resultWrap = $('#qz-result', root);
+    var summaryGrid = $('#qz-summary-grid', root);
+    var waBtn = $('#qz-wa', root);
+    var useBtn = $('#qz-use', root);
+    var restartBtn = $('#qz-restart', root);
+    var condLegend = $('#qz-cond-legend', root);
+    var condSub = $('#qz-cond-sub', root);
+    var condOpts = $('#qz-cond-opts', root);
+
+    var cur = 0;
+    var total = steps.length; // 5 steps
+    var keyboardNav = false;
+    var advanceTimer = null;
+
+    root.addEventListener('keydown', function (e) {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) !== -1) keyboardNav = true;
+    });
+    root.addEventListener('pointerdown', function () { keyboardNav = false; });
+
+    function getRadio(name) {
+      var el = $('input[name="' + name + '"]:checked', root);
+      return el ? el.value : '';
+    }
+
+    function populateConditional(category) {
+      var cfg = CONDITIONAL_QUESTIONS[category] || CONDITIONAL_QUESTIONS['Business Websites'];
+      if (condLegend) condLegend.textContent = cfg.title;
+      if (condSub) condSub.textContent = cfg.sub;
+      if (condOpts) {
+        condOpts.innerHTML = cfg.options.map(function (opt) {
+          return '<label class="qz-opt"><input type="radio" name="qz_detail" value="' + opt.replace(/"/g, '&quot;') + '"><span>' + opt + '</span></label>';
+        }).join('');
+      }
+    }
+
+    function showStep(idx) {
+      cur = Math.max(0, Math.min(total - 1, idx));
+      steps.forEach(function (s, i) { s.hidden = i !== cur; });
+      if (countEl) countEl.textContent = 'Step ' + (cur + 1) + ' of ' + total;
+      if (barEl) barEl.style.width = (((cur + 1) / total) * 100) + '%';
+      if (backBtn) backBtn.hidden = cur === 0;
+      if (nextBtn) nextBtn.textContent = cur === total - 1 ? 'Review Project Brief →' : 'Continue →';
+      if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+    }
+
+    function validateCurrent() {
+      var step = steps[cur];
+      var requiredName = step.getAttribute('data-required-radio');
+      if (requiredName && !getRadio(requiredName)) {
+        if (errEl) {
+          errEl.textContent = 'Please select an option to continue.';
+          errEl.hidden = false;
+        }
+        return false;
+      }
+      if (cur === total - 1) {
+        var nameInput = $('#qz-client-name', root);
+        if (nameInput && !nameInput.value.trim()) {
+          if (errEl) {
+            errEl.textContent = 'Please enter your name or brand so we can address your brief properly.';
+            errEl.hidden = false;
+          }
+          nameInput.focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function buildBrief() {
+      var category = getRadio('qz_cat');
+      var detail = getRadio('qz_detail');
+      var pkg = getRadio('qz_pkg');
+      var timeline = getRadio('qz_tl');
+      var clientName = ($('#qz-client-name', root) && $('#qz-client-name', root).value.trim()) || '';
+      var notes = ($('#qz-notes', root) && $('#qz-notes', root).value.trim()) || '';
+
+      var rows = [
+        { k: 'Client / Brand', v: clientName },
+        { k: 'Service Category', v: category },
+        { k: 'Project Focus', v: detail },
+        { k: 'Target Package (USD)', v: pkg },
+        { k: 'Target Timeline', v: timeline },
+        { k: 'Commercial Terms', v: '7-day standard delivery · 60% upfront deposit / 40% before handover · USD' }
+      ];
+      if (notes) rows.push({ k: 'Additional Notes', v: notes });
+
+      var text = 'Hello Aether Timi, here is my project brief:\n' +
+        rows.map(function (r) { return '• ' + r.k + ': ' + r.v; }).join('\n');
+
+      return { rows: rows, text: text, category: category, pkg: pkg, clientName: clientName };
+    }
+
+    function showSummary() {
+      var brief = buildBrief();
+      if (summaryGrid) {
+        summaryGrid.innerHTML = '';
+        brief.rows.forEach(function (r) {
+          var div = document.createElement('div');
+          div.className = 'quiz-summary-item';
+          var sp = document.createElement('span');
+          sp.textContent = r.k;
+          var st = document.createElement('strong');
+          st.textContent = r.v;
+          div.appendChild(sp);
+          div.appendChild(st);
+          summaryGrid.appendChild(div);
+        });
+      }
+      if (waBtn) waBtn.href = waUrl(brief.text);
+      if (stepsWrap) stepsWrap.hidden = true;
+      if (resultWrap) resultWrap.hidden = false;
+      if (barEl) barEl.style.width = '100%';
+      if (countEl) countEl.textContent = 'Brief Ready';
+      resultWrap.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    root.addEventListener('change', function (e) {
+      var target = e.target;
+      if (!target || target.type !== 'radio') return;
+      if (target.name === 'qz_cat') {
+        populateConditional(target.value);
+      }
+      if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+      if (keyboardNav) return;
+      clearTimeout(advanceTimer);
+      advanceTimer = setTimeout(function () {
+        if (cur < total - 1) showStep(cur + 1);
+      }, 280);
+    });
+
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        if (cur > 0) showStep(cur - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (!validateCurrent()) return;
+        if (cur < total - 1) showStep(cur + 1);
+        else showSummary();
+      });
+    }
+
+    if (useBtn) {
+      useBtn.addEventListener('click', function () {
+        var brief = buildBrief();
+        var fName = $('#f-name');
+        var fSvc = $('#f-service');
+        var fPkg = $('#f-pkg');
+        var fMsg = $('#f-msg');
+        if (fName && brief.clientName) fName.value = brief.clientName;
+        if (fSvc && brief.category) fSvc.value = brief.category;
+        if (fPkg && brief.pkg) {
+          Array.prototype.forEach.call(fPkg.options, function (opt) {
+            if (opt.value.indexOf(brief.pkg.split(' ')[0]) !== -1) fPkg.value = opt.value;
+          });
+        }
+        if (fMsg) fMsg.value = brief.text;
+        var form = $('#project-form');
+        if (form) {
+          form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          var fEmail = $('#f-email');
+          if (fEmail) fEmail.focus();
+        }
+      });
+    }
+
+    if (restartBtn) {
+      restartBtn.addEventListener('click', function () {
+        $$('input[type="radio"]', root).forEach(function (i) { i.checked = false; });
+        var n = $('#qz-client-name', root); if (n) n.value = '';
+        var nt = $('#qz-notes', root); if (nt) nt.value = '';
+        if (resultWrap) resultWrap.hidden = true;
+        if (stepsWrap) stepsWrap.hidden = false;
+        showStep(0);
+      });
+    }
+
+    // Support URL pre-fill from /services estimator or service CTAs
+    var params = new URLSearchParams(window.location.search);
+    var preSvc = params.get('service');
+    var preEst = params.get('estimate');
+    if (preSvc || preEst) {
+      var fSvc = $('#f-service');
+      var fMsg = $('#f-msg');
+      if (fSvc && preSvc) {
+        Array.prototype.forEach.call(fSvc.options, function (opt) {
+          if (opt.value.toLowerCase().indexOf(preSvc.toLowerCase().split(' ')[0]) !== -1) fSvc.value = opt.value;
+        });
+      }
+      if (fMsg && preEst) {
+        fMsg.value = 'Estimated Scope from Services page: ' + (preSvc || 'Website Project') + ' — ' + preEst + ' (Standard 7-day delivery, 60% upfront deposit / 40% before handover).';
+      }
+    }
+
+    showStep(0);
+  }
+
+  /* ========================================================================
+     10. DIRECT ENQUIRY FORM (WhatsApp + Formspree Email)
+     ======================================================================== */
+  function initEnquiryForm() {
+    var form = $('#project-form');
+    if (!form) return;
+    var statusEl = $('#form-status');
+    var emailBtn = $('#send-email');
+
+    function collect(requireEmail) {
+      var name = ($('#f-name').value || '').trim();
+      var email = ($('#f-email').value || '').trim();
+      var service = $('#f-service').value;
+      var pkg = $('#f-pkg').value;
+      var msg = ($('#f-msg').value || '').trim();
+
+      if (!name) return { ok: false, err: 'Please enter your name.' };
+      if (requireEmail && (!email || !$('#f-email').checkValidity())) {
+        return { ok: false, err: 'Please enter a valid email address so we can reply.' };
+      }
+      if (!msg) return { ok: false, err: 'Please share a brief overview of your project.' };
+
+      var body =
+        'Hello Aether Timi, I would like to start a project:\n' +
+        'Name: ' + name + '\n' +
+        (email ? 'Email: ' + email + '\n' : '') +
+        'Service: ' + service + '\n' +
+        'Package: ' + pkg + '\n' +
+        'Project Details: ' + msg;
+
+      return { ok: true, name: name, email: email, service: service, pkg: pkg, msg: msg, body: body };
+    }
+
+    function setStatus(text, type) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.className = 'form-msg ' + (type || '');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var res = collect(false);
+      if (!res.ok) { setStatus(res.err, 'err'); return; }
+      setStatus('Opening WhatsApp with your prepared project enquiry…', 'ok');
+      window.open(waUrl(res.body), '_blank', 'noopener');
+    });
+
+    if (emailBtn) {
+      emailBtn.addEventListener('click', function () {
+        var res = collect(true);
+        if (!res.ok) { setStatus(res.err, 'err'); return; }
+        emailBtn.disabled = true;
+        emailBtn.textContent = 'Sending…';
+        setStatus('Sending your enquiry to Aether Timi…', '');
+
+        var data = new FormData(form);
+        data.set('_subject', 'Project Enquiry: ' + res.service + ' (' + res.pkg + ')');
+
+        fetch(D.studio.formspree, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error('Formspree error');
+            form.reset();
+            setStatus('Thank you — your project enquiry has been received. Timi will respond personally.', 'ok');
+          })
+          .catch(function () {
+            setStatus('Could not send directly right now. Please email ' + D.studio.email + ' or send via WhatsApp above.', 'err');
+          })
+          .finally(function () {
+            emailBtn.disabled = false;
+            emailBtn.textContent = 'Send via Email';
+          });
+      });
+    }
+  }
+
+  /* ========================================================================
+     11. YEAR STAMP & BOOT
+     ======================================================================== */
+  function boot() {
+    $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    initTheme();
+    initNav();
+    initScroll();
+    mountModals();
+    initHeroShowcase();
+    initBeforeAfter();
+    initWorkFilter();
+    initEstimator();
+    initQuestionnaire();
+    initEnquiryForm();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

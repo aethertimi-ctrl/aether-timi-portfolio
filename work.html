@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0E0D">
+  <title>Work &amp; Case Studies — Aether Timi Studio</title>
+  <meta name="description" content="Explore completed studio projects and structured case studies by Aether Timi across Business &amp; Commerce, Events &amp; Celebrations, and Experimental Experiences.">
+  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/work">
+  <meta property="og:title" content="Work &amp; Case Studies — Aether Timi Studio">
+  <meta property="og:description" content="Structured case studies, live interactive previews, and creative direction behind Aether Timi's websites and digital experiences.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/work">
+  <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AetherTimi">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('aether-theme'); } catch (e) {}
+      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      var active = t === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', active);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Aether Timi — Home">
+        <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="32" height="32" alt="">
+        <img class="logo-light" src="/assets/logo-mark.svg" width="32" height="32" alt="">
+        <span class="brand-wordmark">Aether Timi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/work" aria-current="page">Work</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn-primary nav-mobile-cta" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to light theme" title="Switch to light theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desk" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">Portfolio &amp; Case Studies</p>
+          <h1>Selected work, <em>documented with intent.</em></h1>
+        </div>
+        <div>
+          <p class="lead">
+            Every project below is live and interactive. Inspect the creative direction, objectives, technical execution, and preview each build directly in desktop or phone viewports.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Category Filters -->
+        <div class="filter-bar" id="work-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Work (4)</button>
+          <button type="button" class="filter-pill" data-filter="business" aria-pressed="false">Business &amp; Commerce</button>
+          <button type="button" class="filter-pill" data-filter="events" aria-pressed="false">Events &amp; Celebrations</button>
+          <button type="button" class="filter-pill" data-filter="experimental" aria-pressed="false">Experimental Experiences</button>
+        </div>
+
+        <div class="work-grid">
+          <!-- 01. BURGUNDY & ROSE-GOLD BIRTHDAY -->
+          <article class="case-card rv" id="birthday" data-case-cat="events">
+            <div class="case-media">
+              <div class="case-phone-frame">
+                <img src="/assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and Rose-Gold Birthday website mobile preview">
+              </div>
+              <span class="mono" style="margin-top:16px">Mobile-First Celebration Build</span>
+            </div>
+            <div>
+              <span class="case-badge">01 · Events &amp; Celebrations · Studio Demo</span>
+              <h2>Burgundy &amp; Rose-Gold Birthday</h2>
+              <p class="muted" style="margin-top:12px">
+                A bespoke digital celebration experience crafted to turn a personal milestone into a refined, intimate keepsake that feels effortless to share and revisit on any phone.
+              </p>
+
+              <div class="case-details">
+                <div>
+                  <span class="case-detail-label">Project Objective</span>
+                  <p class="muted" style="font-size:14.5px">Deliver an editorial celebration experience with strong typography, curated photography pacing, and clear event details—far removed from generic invitation links.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Design Direction</span>
+                  <p class="muted" style="font-size:14.5px">Deep burgundy grounds paired with soft rose-gold accents, graceful serif display headings, and generous breathing room so every wish and photo feels intentional.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Challenges Addressed</span>
+                  <p class="muted" style="font-size:14.5px">Balancing rich celebratory warmth with crisp text legibility and fast loading across everyday mobile connections.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Features Implemented</span>
+                  <ul class="check-list" style="margin-top:6px">
+                    <li>Editorial hero greeting &amp; milestone framing</li>
+                    <li>Curated photo gallery &amp; celebration story flow</li>
+                    <li>Responsive mobile &amp; desktop layout with lightweight static performance</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="case-detail-label">Technologies Used</span>
+                  <div class="tech-tags">
+                    <span>HTML5</span><span>CSS3</span><span>Vanilla JavaScript</span><span>Vercel</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button type="button" class="btn btn-primary btn-sm" data-preview-project="birthday">Interactive Preview</button>
+                <a class="btn btn-secondary btn-sm" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Visit Live Site <span class="arr" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. ET ET MOBILE SALON -->
+          <article class="case-card reverse rv" id="et-et-salon" data-case-cat="business">
+            <div class="case-media">
+              <div class="case-phone-frame">
+                <img src="/assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="ET ET Mobile Salon website and booking storefront preview">
+              </div>
+              <span class="mono" style="margin-top:16px">Mobile-First Booking Storefront</span>
+            </div>
+            <div>
+              <span class="case-badge">02 · Business &amp; Commerce · Studio Demo</span>
+              <h2>ET ET Mobile Salon</h2>
+              <p class="muted" style="margin-top:12px">
+                A doorstep grooming brand website and WhatsApp booking storefront built to make browsing treatments, understanding services, and confirming appointments frictionless.
+              </p>
+
+              <div class="case-details">
+                <div>
+                  <span class="case-detail-label">Project Objective</span>
+                  <p class="muted" style="font-size:14.5px">Position a mobile beauty and grooming business with the polish of an established studio while routing bookings directly into WhatsApp where customers already communicate.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Design Direction</span>
+                  <p class="muted" style="font-size:14.5px">Clean, modern editorial structure with clear service hierarchy, calm neutral surfaces, and unmistakable booking calls to action.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Challenges Addressed</span>
+                  <p class="muted" style="font-size:14.5px">Presenting multiple grooming treatments cleanly on small phone screens without overwhelming visitors or burying the booking action.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Features Implemented</span>
+                  <ul class="check-list" style="margin-top:6px">
+                    <li>Structured service menu &amp; doorstep positioning</li>
+                    <li>Direct WhatsApp booking &amp; enquiry integration</li>
+                    <li>Thumb-friendly responsive navigation and fast static delivery</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="case-detail-label">Technologies Used</span>
+                  <div class="tech-tags">
+                    <span>HTML5</span><span>CSS3</span><span>Vanilla JavaScript</span><span>WhatsApp Integration</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button type="button" class="btn btn-primary btn-sm" data-preview-project="et-et-salon">Interactive Preview</button>
+                <a class="btn btn-secondary btn-sm" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener">Visit Live Site <span class="arr" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. IRAVE — THE OBLEE EDITION -->
+          <article class="case-card rv" id="irave" data-case-cat="events">
+            <div class="case-media">
+              <div class="case-phone-frame">
+                <img src="/assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave The Oblee Edition event landing page preview">
+              </div>
+              <span class="mono" style="margin-top:16px">Event Landing Page · Mobile &amp; Desktop</span>
+            </div>
+            <div>
+              <span class="case-badge">03 · Events &amp; Celebrations · Studio Demo</span>
+              <h2>iRave — The Oblee Edition</h2>
+              <p class="muted" style="margin-top:12px">
+                A high-energy event landing page crafted to build anticipation, communicate venue and edition details clearly, and drive pass enquiries before the first track drops.
+              </p>
+
+              <div class="case-details">
+                <div>
+                  <span class="case-detail-label">Project Objective</span>
+                  <p class="muted" style="font-size:14.5px">Capture the kinetic atmosphere of a live city-wide rave while keeping edition cues, details, and pass actions immediately scannable from social links.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Design Direction</span>
+                  <p class="muted" style="font-size:14.5px">High-contrast dark canvas punctuated by electric acid-lime accents, bold editorial issue numbering, and sharp architectural framing.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Challenges Addressed</span>
+                  <p class="muted" style="font-size:14.5px">Maintaining unmistakable nightlife energy without sacrificing readability, load speed, or clear hierarchy on mobile viewports.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Features Implemented</span>
+                  <ul class="check-list" style="margin-top:6px">
+                    <li>Bold issue-style hero composition &amp; pass CTA</li>
+                    <li>Atmospheric typographic hierarchy &amp; event information flow</li>
+                    <li>Lightweight static build optimised for Instagram &amp; WhatsApp link traffic</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="case-detail-label">Technologies Used</span>
+                  <div class="tech-tags">
+                    <span>HTML5</span><span>CSS3</span><span>Vanilla JavaScript</span><span>Vercel</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button type="button" class="btn btn-primary btn-sm" data-preview-project="irave">Interactive Preview</button>
+                <a class="btn btn-secondary btn-sm" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">Visit Live Site <span class="arr" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. AETHER STAYS — MANAGED SHORTLETS -->
+          <article class="case-card reverse rv" id="aether-stays" data-case-cat="experimental">
+            <div class="case-media">
+              <div class="case-desktop-frame">
+                <img src="/assets/demos/shortlets.jpg" width="960" height="600" loading="lazy" alt="Aether Stays managed shortlets desktop and mobile booking showcase">
+              </div>
+              <span class="mono" style="margin-top:16px">Desktop &amp; Mobile Hospitality Interface</span>
+            </div>
+            <div>
+              <span class="case-badge">04 · Experimental Experiences · Studio Build</span>
+              <h2>Aether Stays — Managed Shortlets</h2>
+              <p class="muted" style="margin-top:12px">
+                A hospitality-grade shortlet booking foundation designed for managed apartments across prime Lagos neighbourhoods including Lekki, Victoria Island, Ikoyi, Oniru, and Ikeja GRA.
+              </p>
+
+              <div class="case-details">
+                <div>
+                  <span class="case-detail-label">Project Objective</span>
+                  <p class="muted" style="font-size:14.5px">Elevate shortlet apartment discovery from scattered social-media DMs into a structured, trustworthy digital showcase with clear location browsing and direct booking enquiries.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Design Direction</span>
+                  <p class="muted" style="font-size:14.5px">Calm, hospitality-focused editorial composition with architectural spacing, structured property cards, and refined booking pathways.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Challenges Addressed</span>
+                  <p class="muted" style="font-size:14.5px">Organising multi-location property details cleanly for both local Nigerian guests and international or diaspora travellers.</p>
+                </div>
+                <div>
+                  <span class="case-detail-label">Features Implemented</span>
+                  <ul class="check-list" style="margin-top:6px">
+                    <li>Curated managed-apartment showcase across key Lagos districts</li>
+                    <li>Structured property presentation &amp; hospitality positioning</li>
+                    <li>Direct WhatsApp booking flow across desktop and mobile viewports</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="case-detail-label">Technologies Used</span>
+                  <div class="tech-tags">
+                    <span>HTML5</span><span>CSS3</span><span>Vanilla JavaScript</span><span>GitHub Pages</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button type="button" class="btn btn-primary btn-sm" data-preview-project="aether-stays">Interactive Preview</button>
+                <a class="btn btn-secondary btn-sm" href="https://aethertimi-ctrl.github.io/Aether-Shortlets/" target="_blank" rel="noopener">Visit Live Site <span class="arr" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta rv">
+      <div class="container closing-cta-inner">
+        <div style="max-width:650px">
+          <p class="eyebrow">Commission a Build</p>
+          <h2>Want a similar level of craft for <em>your project?</em></h2>
+          <p class="lead" style="margin-top:14px">Packages start from $150 USD with 7-day standard delivery and a 60% / 40% deposit structure.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="/services">View Services &amp; Pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/">
+            <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="30" height="30" alt="">
+            <img class="logo-light" src="/assets/logo-mark.svg" width="30" height="30" alt="">
+            <span class="brand-wordmark">Aether Timi</span>
+          </a>
+          <p class="muted" style="margin-top:14px;max-width:38ch;font-size:14.5px">
+            An Independent Digital Design &amp; Development Studio. Intelligently Crafted. Professionally Developed. Built to make an impression.
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-title">Studio</p>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/services">Services &amp; Pricing</a>
+            <a href="/work">Work &amp; Case Studies</a>
+            <a href="/about">About &amp; Founder</a>
+            <a href="/contact">Start a Project</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">Connect &amp; Archive</p>
+          <div class="footer-nav">
+            <a href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp (+234 813 934 2375)</a>
+            <a href="mailto:aethertimi@gmail.com">aethertimi@gmail.com</a>
+            <a href="/privacy">Privacy Policy</a>
+            <button type="button" data-open-editions>Visual Style Editions (8) ↗</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Aether Timi. All rights reserved.</span>
+        <span>Nigeria · Serving clients worldwide · All pricing in USD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

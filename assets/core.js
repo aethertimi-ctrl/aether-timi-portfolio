@@ -2,7 +2,7 @@
   'use strict';
 
   var EDITIONS = [
-    { id: 'classic',    name: 'Classic',    href: '/?edition=classic', vibe: 'Flagship editorial studio',     colors: ['#12100E', '#D99B6C', '#F4EFE6'] },
+    { id: 'classic',    name: 'Studio Main', href: '/',               vibe: 'Architectural editorial studio', colors: ['#0F0E0D', '#C98A5B', '#F2EDE4'] },
     { id: 'bento',      name: 'Bento',      href: '/bento',            vibe: 'Industrial modular grid',       colors: ['#F5F5F7', '#111113', '#FFFFFF'] },
     { id: 'atelier',    name: 'Atelier',    href: '/atelier',          vibe: 'Quiet luxury · high fashion',   colors: ['#0E0D0C', '#C5A572', '#EAE4D8'] },
     { id: 'swiss',      name: 'Swiss',      href: '/swiss',            vibe: '12-col typographic grid',       colors: ['#F8F8F6', '#E63946', '#111111'] },
@@ -21,9 +21,9 @@
     return 'classic';
   }
 
-  /* 1. Visual Editions Drawer (accessible across all 10 editions) */
+  /* 1. Visual Editions Drawer (footer-triggered across all 8 editions; no overlapping mobile FAB) */
   function mountEditionsDrawer() {
-    if (document.getElementById('ae-ed-fab')) return;
+    if (document.getElementById('ae-ed-modal')) return;
     var cur = currentEdition();
 
     var css = [
@@ -57,18 +57,6 @@
     style.textContent = css;
     document.head.appendChild(style);
 
-    var curMeta = EDITIONS.filter(function (e) { return e.id === cur; })[0] || EDITIONS[0];
-
-    var fab = document.createElement('button');
-    fab.id = 'ae-ed-fab';
-    fab.type = 'button';
-    fab.setAttribute('aria-haspopup', 'dialog');
-    fab.setAttribute('aria-expanded', 'false');
-    fab.innerHTML = '<span class="ae-dots" aria-hidden="true">' +
-      curMeta.colors.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') +
-      '</span><span>Editions (8)</span>';
-    document.body.appendChild(fab);
-
     var modal = document.createElement('div');
     modal.id = 'ae-ed-modal';
     modal.hidden = true;
@@ -92,21 +80,20 @@
     document.body.appendChild(modal);
 
     var closeBtn = modal.querySelector('.ae-ed-close');
-    function openModal() {
+    var lastTrig = null;
+    function openModal(trig) {
+      lastTrig = trig || document.activeElement;
       modal.hidden = false;
-      fab.setAttribute('aria-expanded', 'true');
       closeBtn.focus();
     }
     function closeModal() {
       modal.hidden = true;
-      fab.setAttribute('aria-expanded', 'false');
-      fab.focus();
+      if (lastTrig && typeof lastTrig.focus === 'function') lastTrig.focus();
     }
 
-    fab.addEventListener('click', openModal);
     document.addEventListener('click', function (e) {
       var trig = e.target && e.target.closest && e.target.closest('[data-open-editions]');
-      if (trig) { e.preventDefault(); openModal(); }
+      if (trig) { e.preventDefault(); openModal(trig); }
     });
     closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
