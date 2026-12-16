@@ -12,12 +12,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/editions.css">
   <script>
     (function () {
+      document.documentElement.classList.add('js');
       var t = null;
       try { t = localStorage.getItem('aether-theme'); } catch (e) {}
       if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
-      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      var active = t === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', active);
+      var valid = ['atelier','bento','blueprint','brutalist','comic','sketchbook','swiss'];
+      var q = new URLSearchParams(window.location.search).get('edition');
+      var ed = null;
+      if (q === 'classic') { try { sessionStorage.removeItem('aether-edition'); } catch (e) {} }
+      else if (q && valid.indexOf(q) !== -1) { ed = q; try { sessionStorage.setItem('aether-edition', ed); } catch (e) {} }
+      else { try { var s = sessionStorage.getItem('aether-edition'); if (s && valid.indexOf(s) !== -1) ed = s; } catch (e) {} }
+      if (ed) document.documentElement.setAttribute('data-edition', ed);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && !ed) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
     })();
   </script>
 </head>

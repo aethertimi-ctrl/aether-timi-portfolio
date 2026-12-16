@@ -16,16 +16,68 @@
   }
 
   /* ========================================================================
-     1. THEME TOGGLE (Dark Obsidian / Light Warm Alabaster)
+     1. THEME TOGGLE & LIVE VISUAL STYLE EDITIONS (8 Skins across all 5 pages)
      ======================================================================== */
+  var VALID_EDITIONS = ['classic', 'bento', 'atelier', 'swiss', 'sketchbook', 'blueprint', 'brutalist', 'comic'];
+  var EDITION_META_COLORS = {
+    classic: null,
+    atelier: '#0E0D0C',
+    bento: '#F5F5F7',
+    blueprint: '#0D367B',
+    brutalist: '#F4F4F0',
+    comic: '#F4ECD8',
+    sketchbook: '#FAF6EE',
+    swiss: '#F8F8F6'
+  };
+
+  function getActiveEdition() {
+    var ed = document.documentElement.getAttribute('data-edition');
+    return VALID_EDITIONS.indexOf(ed) !== -1 ? ed : 'classic';
+  }
+
+  function applyEdition(id) {
+    var clean = VALID_EDITIONS.indexOf(id) !== -1 ? id : 'classic';
+    if (clean === 'classic') {
+      document.documentElement.removeAttribute('data-edition');
+      try { sessionStorage.removeItem('aether-edition'); } catch (e) {}
+    } else {
+      document.documentElement.setAttribute('data-edition', clean);
+      try { sessionStorage.setItem('aether-edition', clean); } catch (e) {}
+    }
+    var meta = $('meta[name="theme-color"]');
+    if (meta) {
+      if (EDITION_META_COLORS[clean]) {
+        meta.setAttribute('content', EDITION_META_COLORS[clean]);
+      } else {
+        var t = document.documentElement.getAttribute('data-theme') || 'dark';
+        meta.setAttribute('content', t === 'light' ? '#F6F2EB' : '#0F0E0D');
+      }
+    }
+    var edObj = D.editions.find(function (e) { return e.id === clean; });
+    $$('[data-open-editions]').forEach(function (btn) {
+      btn.textContent = clean === 'classic' ? 'Style Editions (8) ↗' : 'Style: ' + (edObj ? edObj.name : clean) + ' (8) ↗';
+    });
+    $$('#editions-modal .edition-card').forEach(function (card) {
+      var cid = card.getAttribute('data-edition-select');
+      var isAct = cid === clean;
+      if (isAct) card.setAttribute('aria-current', 'page');
+      else card.removeAttribute('aria-current');
+      var titleEl = $('strong', card);
+      var item = D.editions.find(function (e) { return e.id === cid; });
+      if (titleEl && item) titleEl.textContent = item.name + (isAct ? ' · Active' : '');
+    });
+  }
+
   var SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
   var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
   function applyTheme(theme) {
     var root = document.documentElement;
     root.setAttribute('data-theme', theme);
-    var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F2EB' : '#0F0E0D');
+    if (getActiveEdition() === 'classic') {
+      var meta = $('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F2EB' : '#0F0E0D');
+    }
     var btn = $('#themeBtn');
     if (btn) {
       btn.innerHTML = theme === 'light' ? MOON_SVG : SUN_SVG;
@@ -38,9 +90,11 @@
   function initTheme() {
     var current = document.documentElement.getAttribute('data-theme') || 'dark';
     applyTheme(current);
+    applyEdition(getActiveEdition());
     var btn = $('#themeBtn');
     if (btn) {
       btn.addEventListener('click', function () {
+        if (getActiveEdition() !== 'classic') applyEdition('classic');
         var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         try { localStorage.setItem('aether-theme', next); } catch (e) {}
         applyTheme(next);
@@ -223,19 +277,21 @@
       ed.setAttribute('aria-modal', 'true');
       ed.setAttribute('aria-labelledby', 'ed-title');
       ed.hidden = true;
+      var activeEd = getActiveEdition();
       var cards = D.editions.map(function (item) {
         var dots = item.colors.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('');
-        var cur = item.id === 'classic' ? ' aria-current="page"' : '';
-        return '<a class="edition-card" href="' + item.href + '"' + cur + '>' +
+        var isAct = item.id === activeEd;
+        var cur = isAct ? ' aria-current="page"' : '';
+        return '<button type="button" class="edition-card" data-edition-select="' + item.id + '"' + cur + ' style="text-align:left">' +
           '<div class="edition-swatches">' + dots + '</div>' +
-          '<strong style="font-family:var(--serif);font-size:18px;font-weight:400">' + item.name + (item.id === 'classic' ? ' · Active' : '') + '</strong>' +
+          '<strong style="font-family:var(--serif);font-size:18px;font-weight:400">' + item.name + (isAct ? ' · Active' : '') + '</strong>' +
           '<span class="muted" style="font-size:13.5px">' + item.vibe + '</span>' +
-        '</a>';
+        '</button>';
       }).join('');
       ed.innerHTML =
         '<div class="modal-box" style="max-width:740px">' +
           '<div class="modal-head">' +
-            '<div><span class="mono" style="display:block">Visual Archive</span><strong id="ed-title" style="font-family:var(--serif);font-size:19px;font-weight:400">Studio Style Editions (8)</strong></div>' +
+            '<div><span class="mono" style="display:block">Live Style Skins · Applied Across All 5 Pages</span><strong id="ed-title" style="font-family:var(--serif);font-size:19px;font-weight:400">Studio Style Editions (8)</strong></div>' +
             '<button type="button" class="icon-btn" data-close-modal aria-label="Close editions">✕</button>' +
           '</div>' +
           '<div class="editions-grid">' + cards + '</div>' +
@@ -243,6 +299,12 @@
       document.body.appendChild(ed);
 
       ed.addEventListener('click', function (e) {
+        var pick = e.target.closest('[data-edition-select]');
+        if (pick) {
+          applyEdition(pick.getAttribute('data-edition-select'));
+          closeModal(ed);
+          return;
+        }
         if (e.target === ed || e.target.closest('[data-close-modal]')) closeModal(ed);
       });
     }

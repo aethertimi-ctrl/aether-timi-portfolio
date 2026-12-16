@@ -31,7 +31,7 @@ All studio pricing is standardised in **USD** with a **7-day standard delivery**
 - `/about` (`about.html`) — **About & Founder:** Studio introduction, Meet the Founder (*Founder & AI Creative Developer*), Creative Philosophy, and How We Work.
 - `/contact` (`contact.html`) — **Contact & Onboarding:** Upgraded 5-step conditional project questionnaire (auto-advance, progress indicator, dynamic brief summary) with WhatsApp and Formspree email integration.
 
-Alternate visual style editions (`/atelier`, `/bento`, `/blueprint`, `/brutalist`, `/comic`, `/sketchbook`, `/swiss`) remain accessible via the subtle footer archive modal.
+All 8 visual style editions (`Studio Main`, `Atelier`, `Bento`, `Blueprint`, `Brutalist`, `Comic`, `Sketchbook`, `Swiss`) are powered as live CSS theme skins (`assets/editions.css`) across the entire five-page studio—eliminating content drift while keeping legacy routes (`/atelier`, `/bento`, etc.) active.
 
 ## Project Structure
 
@@ -46,12 +46,12 @@ Alternate visual style editions (`/atelier`, `/bento`, `/blueprint`, `/brutalist
 ├── 404.html            # Custom 404 page
 ├── assets/
 │   ├── styles.css      # Shared Architectural Editorial Craft design system
+│   ├── editions.css    # 7 live CSS style skins applied across all 5 pages
 │   ├── data.js         # Single source of truth for verified studio facts
-│   ├── site.js         # Shared interactive engine (theme, modals, quiz, forms)
-│   ├── core.js         # Editions modal & Formspree support for archive editions
+│   ├── site.js         # Shared interactive engine (theme, editions, modals, quiz, forms)
 │   ├── demos/          # Project preview imagery
 │   └── ...             # Custom A+T monogram SVGs, favicons, founder portrait
-├── atelier.html ...    # 7 alternate visual style editions
+├── atelier.html ...    # Lightweight skin-activator entrypoints for legacy URLs
 ├── og-image.png        # Canva-designed Open Graph social banner (1200×630)
 ├── robots.txt
 ├── sitemap.xml
