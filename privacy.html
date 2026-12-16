@@ -1,91 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <title>Privacy Policy — Aether Timi</title>
-  <meta name="description" content="Plain-language privacy policy for Aether Timi explaining contact form enquiries, local browser storage, and third-party hosting.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0E0D">
+  <title>Privacy Policy — Aether Timi Studio</title>
+  <meta name="description" content="Privacy notice for Aether Timi, an independent digital design and development studio.">
   <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/privacy">
-  <meta property="og:title" content="Privacy Policy — Aether Timi">
-  <meta property="og:description" content="Plain-language privacy policy for Aether Timi.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/privacy">
-  <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
   <script>
-    (function(){var t=null;try{t=localStorage.getItem('aether-theme')}catch(e){}
-    if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t)})();
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('aether-theme'); } catch (e) {}
+      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
   </script>
-  <style>
-    :root{--bg:#17130F;--text:#F6EFE4;--muted:#BDB1A2;--line:rgba(246,239,228,.16);--accent:#EDA67F;--btn:#3A66D9}
-    :root[data-theme="light"]{--bg:#FBF7F0;--text:#1F1A15;--muted:#5F5448;--line:rgba(60,40,20,.16);--accent:#A8482A;--btn:#2F5FD0}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 "DM Sans",system-ui,sans-serif}
-    .wrap{width:min(760px,calc(100% - 44px));margin:0 auto;padding:40px 0 72px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:56px}
-    header img{height:44px;width:44px;display:block}
-    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-    .brand-text{font:500 15px/1 "Fraunces",Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:var(--text)}
-    @media (max-width:420px){.brand img{height:38px;width:38px}.brand-text{font-size:12.5px;letter-spacing:.16em}}
-    .logo-light{display:none}:root[data-theme="light"] .logo-dark{display:none}:root[data-theme="light"] .logo-light{display:block}
-    h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em}
-    h1{font-size:clamp(36px,6vw,56px);margin:0 0 10px}
-    h2{font-size:24px;margin:40px 0 10px}
-    p,li{color:var(--muted)}
-    ul{padding-left:1.2em}
-    a{color:var(--accent)}
-    .back{font-size:15px;text-decoration:none;font-weight:500}
-    .btn{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:999px;background:var(--btn);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
-    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    .skip{position:absolute;left:-9999px;top:12px;z-index:999;padding:10px 16px;background:var(--btn);color:#fff;font-weight:700;border-radius:999px;text-decoration:none}
-    .skip:focus{left:12px}
-    .meta{font-size:14px}
-    footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-  </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="wrap">
-    <header><a class="brand" href="/" aria-label="Aether Timi — home"><img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="44" height="44" alt=""><img class="logo-light" src="/assets/logo-mark.svg" width="44" height="44" alt=""><span class="brand-text" aria-hidden="true">Aether Timi</span></a><a class="back" href="/">&larr; Back to site</a></header>
-    <main id="main">
-      <h1>Privacy policy</h1>
-      <p class="meta">Last updated: 14 December 2026</p>
-      <p>This page explains, in plain language, what information this website collects and what we do with it. Aether Timi is an independent digital agency run from Nigeria. If you have any question, reach us through the <a href="/#contact">contact section</a> of this site.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
-      <h2>What you send us</h2>
-      <p>If you use the contact form and choose <strong>Send by email</strong>, we receive your name, email address, the type of project you pick and the message you write. The form is processed by Formspree, a third-party form service, which delivers it to our inbox (with a direct email-app fallback if needed).</p>
-      <p>If you choose <strong>Send on WhatsApp</strong> or tap the WhatsApp button, your message is sent through WhatsApp, which has its own privacy terms. The project planner only builds a draft message in your browser; nothing is sent until you press send.</p>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Aether Timi — Home">
+        <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="32" height="32" alt="">
+        <img class="logo-light" src="/assets/logo-mark.svg" width="32" height="32" alt="">
+        <span class="brand-wordmark">Aether Timi</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn-primary nav-mobile-cta" href="/contact">Start a Project ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desk" href="/contact">Start a Project ↗</a>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-      <h2>How we use it</h2>
-      <ul>
-        <li>To reply to your enquiry and discuss your project.</li>
-        <li>To keep a record of the work we do together.</li>
-      </ul>
-      <p>We do not sell your information or use it for advertising. We keep enquiries for as long as we need them to respond and for our business records. You can ask us to delete yours at any time.</p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container" style="max-width:780px">
+        <p class="eyebrow">Legal &amp; Privacy</p>
+        <h1>Privacy Notice</h1>
+        <p class="mono" style="margin-top:14px">Last updated: 16 December 2026</p>
+      </div>
+    </section>
 
-      <h2>What is stored in your browser</h2>
-      <p>The site remembers your chosen light or dark theme and visual edition using your browser's local storage, so it looks the same next time. This stays on your device. We do not set tracking cookies or run invasive ad trackers.</p>
+    <section class="section">
+      <div class="container" style="max-width:780px;display:grid;gap:28px">
+        <div>
+          <h3>1. Who we are</h3>
+          <p class="muted" style="margin-top:8px">
+            <strong>Aether Timi</strong> is an independent digital design and development studio based in Nigeria, serving clients locally and internationally. You can reach us at <a href="mailto:aethertimi@gmail.com" style="text-decoration:underline">aethertimi@gmail.com</a> or via WhatsApp at +234 813 934 2375.
+          </p>
+        </div>
 
-      <h2>Other services this site uses</h2>
-      <ul>
-        <li><strong>Vercel &amp; Vercel Web Analytics</strong> hosts the site and provides cookieless, aggregated page-view metrics to help us understand which pages are useful, without identifying individual visitors.</li>
-        <li><strong>Google Fonts</strong> supplies the site's typefaces, which means your browser contacts Google when the page loads.</li>
-        <li><strong>Live demo previews</strong> load the demo websites we have built, which are hosted separately, when you press Preview or Live demo.</li>
-      </ul>
+        <div>
+          <h3>2. What information we collect</h3>
+          <p class="muted" style="margin-top:8px">
+            This static website does not require user accounts or tracking cookies. We only receive personal information that you voluntarily send us when you complete our project questionnaire, submit the email enquiry form (delivered via Formspree), or start a conversation on WhatsApp or email—such as your name, email address, service preferences, and project notes.
+          </p>
+        </div>
 
-      <h2>Your choices</h2>
-      <p>You can ask us what we hold about you, to correct it, or to delete it, by contacting us through the site. We aim to handle personal data carefully and in line with applicable data protection law, including Nigeria's Data Protection Act 2023.</p>
+        <div>
+          <h3>3. Browser storage &amp; third-party services</h3>
+          <p class="muted" style="margin-top:8px">
+            We store only your light/dark theme preference in your browser’s <code>localStorage</code> so your choice persists across pages. Typography is loaded from Google Fonts, email enquiries are routed securely through Formspree (<code>formspree.io</code>), and interactive project previews embed our live demo websites.
+          </p>
+        </div>
 
-      <h2>Changes</h2>
-      <p>If we change how the site works, for example by adding analytics, we will update this page and the date at the top.</p>
-      <a class="btn" href="/">Back to the homepage</a>
-    </main>
-    <footer>&copy; <span id="y">2026</span> Aether Timi. All rights reserved.</footer>
-  </div>
-  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-  <script defer src="/_vercel/insights/script.js"></script>
+        <div>
+          <h3>4. How we use your information</h3>
+          <p class="muted" style="margin-top:8px">
+            We use your enquiry details strictly to respond to your project request, prepare a scope quotation, and communicate during an active project. We never sell, rent, or share your contact details with third-party marketers.
+          </p>
+        </div>
+
+        <div>
+          <h3>5. Your rights</h3>
+          <p class="muted" style="margin-top:8px">
+            In line with Nigeria’s Data Protection Act 2023 and international privacy principles, you may request access to, correction of, or deletion of any enquiry correspondence we hold by emailing <a href="mailto:aethertimi@gmail.com" style="text-decoration:underline">aethertimi@gmail.com</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0">
+        <span>© <span data-year>2026</span> Aether Timi. All rights reserved.</span>
+        <a class="text-link" href="/">← Return to Studio Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>

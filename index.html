@@ -1,2237 +1,523 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#12100E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0E0D">
   <title>Aether Timi — Independent Digital Design &amp; Development Studio</title>
-  <meta name="description" content="Aether Timi is an independent digital design and development studio crafting distinctive websites for businesses, events, WhatsApp stores, and shortlet bookings. Intelligently crafted, professionally developed. Starting from $150 USD with 7-day standard delivery.">
+  <meta name="description" content="Aether Timi is an independent digital design and development studio crafting distinctive websites, WhatsApp stores, event experiences, and custom digital interfaces. Priced in USD with 7-day standard delivery.">
   <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/">
   <meta property="og:title" content="Aether Timi — Independent Digital Design &amp; Development Studio">
-  <meta property="og:description" content="Intelligently crafted. Professionally developed. Built to make an impression. Websites starting from $150 USD with 7-day standard delivery.">
+  <meta property="og:description" content="Digital experiences, thoughtfully designed. Distinctive websites, WhatsApp stores, and event experiences starting from $150 USD with 7-day standard delivery.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/">
   <meta property="og:site_name" content="Aether Timi">
-  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aether Timi — Independent Digital Design &amp; Development Studio.">
+  <meta property="og:image:alt" content="Aether Timi — Independent Digital Design and Development Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aether Timi — Independent Digital Design &amp; Development Studio">
-  <meta name="twitter:description" content="Thoughtfully designed. Professionally developed. Built to make an impression.">
+  <meta name="twitter:description" content="Digital experiences, thoughtfully designed. Websites, WhatsApp stores, and bespoke digital experiences priced in USD.">
   <meta name="twitter:site" content="@AetherTimi">
   <meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Aether Timi","description":"An independent digital design and development studio crafting distinctive websites for businesses, events, personal brands, WhatsApp stores, and shortlet bookings.","url":"https://aether-timi-portfolio.vercel.app/","logo":"https://aether-timi-portfolio.vercel.app/assets/logo-mark.svg","email":"mailto:aethertimi@gmail.com","telephone":"+2348139342375","priceRange":"From $150 USD","currenciesAccepted":"USD","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"NG"},"founder":{"@type":"Person","name":"Timi","jobTitle":"Founder, Digital Designer & Developer","image":"https://aether-timi-portfolio.vercel.app/assets/founder-portrait.webp"},"sameAs":["https://github.com/aethertimi-ctrl","https://x.com/AetherTimi","https://www.tiktok.com/@aethertimi"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Web Design & Development Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business Websites"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing Pages"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Event Websites"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Birthday and Wedding Websites"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"WhatsApp Stores"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Shortlet Booking Websites"}}]}}
-  </script>
-
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
   <script>
-    document.documentElement.classList.add('js');
-    (function(){
+    (function () {
+      document.documentElement.classList.add('js');
       var t = null;
       try { t = localStorage.getItem('aether-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', t);
+      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      var active = t === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', active);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
     })();
   </script>
-  <script>try{var q=location.search;if(/[?&]edition=classic/.test(q))localStorage.setItem("aether-edition","classic");else{var ed=localStorage.getItem("aether-edition");if(ed==="comic"||ed==="brutalist"||ed==="blueprint"||ed==="bento"||ed==="atelier"||ed==="swiss"||ed==="sketchbook")location.replace("/"+ed+location.hash)}}catch(e){}</script>
-
-  <style>
-    :root {
-      --bg: #12100E;
-      --surface: #1A1714;
-      --surface-2: #221E1A;
-      --text: #F4EFE6;
-      --muted: #ABA194;
-      --dim: #787065;
-      --accent: #D99B6C;
-      --accent-soft: rgba(217, 155, 108, 0.14);
-      --line: rgba(244, 239, 230, 0.13);
-      --line-strong: rgba(244, 239, 230, 0.28);
-      --serif: "Fraunces", Georgia, "Times New Roman", serif;
-      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --max: 1200px;
-    }
-
-    :root[data-theme="light"] {
-      --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --surface-2: #F2ECE3;
-      --text: #181512;
-      --muted: #5E564C;
-      --dim: #857B6E;
-      --accent: #9E4A24;
-      --accent-soft: rgba(158, 74, 36, 0.09);
-      --line: rgba(24, 21, 18, 0.12);
-      --line-strong: rgba(24, 21, 18, 0.28);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 84px;
-      overflow-x: clip;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
-    }
-
-    img, svg { max-width: 100%; display: block; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; }
-    p, h1, h2, h3, h4, figure, blockquote { margin: 0; }
-    ul { margin: 0; padding: 0; list-style: none; }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .skip {
-      position: absolute;
-      left: -9999px;
-      top: 12px;
-      z-index: 999;
-      padding: 10px 18px;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .skip:focus { left: 12px; }
-
-    .container {
-      width: min(var(--max), calc(100% - 44px));
-      margin-inline: auto;
-    }
-
-    /* Typography */
-    .eyebrow {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .mono {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--dim);
-    }
-    h1, h2, h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    h1 {
-      font-size: clamp(40px, 5.8vw, 76px);
-      line-height: 1.02;
-    }
-    h2 {
-      font-size: clamp(30px, 4vw, 52px);
-      line-height: 1.08;
-    }
-    h3 {
-      font-size: clamp(21px, 2.2vw, 28px);
-      line-height: 1.18;
-    }
-    em {
-      font-style: italic;
-      color: var(--accent);
-    }
-    .muted { color: var(--muted); }
-
-    /* Scroll Reveal */
-    .js .rv {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-    }
-    .js .rv.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 24px;
-      border-radius: 4px;
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
-    }
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-    }
-    .btn-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #12100E;
-      transform: translateY(-1px);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--line-strong);
-    }
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .btn-sm { padding: 9px 16px; font-size: 13px; }
-
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      padding-bottom: 3px;
-      border-bottom: 1px solid var(--line-strong);
-      background: none;
-      border-top: 0;
-      border-left: 0;
-      border-right: 0;
-      cursor: pointer;
-      transition: border-color 0.25s, color 0.25s;
-    }
-    .text-link:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    /* Progress Bar */
-    .progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--accent);
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      z-index: 200;
-    }
-
-    /* Navigation */
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      flex: none;
-    }
-    .brand img { width: 32px; height: 32px; }
-    .logo-light { display: none; }
-    :root[data-theme="light"] .logo-dark { display: none; }
-    :root[data-theme="light"] .logo-light { display: block; }
-    .brand-text {
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-    }
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s;
-      white-space: nowrap;
-    }
-    .nav-links a:hover,
-    .nav-links a[aria-current="true"] { color: var(--text); }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 4px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .icon-btn svg { width: 17px; height: 17px; }
-    .menu-btn { display: none; }
-
-    /* Sections */
-    section {
-      padding: clamp(72px, 9vw, 124px) 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .sec-head {
-      display: grid;
-      gap: 14px;
-      max-width: 720px;
-      margin-bottom: clamp(40px, 5vw, 64px);
-    }
-    .sec-head p { color: var(--muted); font-size: 16.5px; max-width: 56ch; }
-
-    /* Hero */
-    .hero {
-      padding-top: clamp(48px, 7vw, 96px);
-      padding-bottom: clamp(64px, 8vw, 108px);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: clamp(36px, 5vw, 72px);
-      align-items: center;
-    }
-    .hero-copy {
-      display: grid;
-      gap: 24px;
-    }
-    .hero-sub {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 52ch;
-    }
-    .hero-meta {
-      margin-top: 12px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .hero-meta strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 500;
-      margin-top: 4px;
-    }
-
-    /* Dominant Hero Showcase */
-    .hero-visual {
-      display: grid;
-      gap: 14px;
-    }
-    .hero-frame {
-      position: relative;
-      display: block;
-      aspect-ratio: 4 / 5;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .hs-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.85s var(--ease);
-    }
-    .hs-slide.on { opacity: 1; }
-    .hs-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      transition: transform 0.9s var(--ease);
-    }
-    .hero-frame:hover .hs-slide.on img { transform: scale(1.025); }
-    .hero-frame-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 20px 18px 16px;
-      background: linear-gradient(180deg, transparent, rgba(18, 16, 14, 0.9));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: #F4EFE6;
-    }
-    .hero-tabs {
-      display: flex;
-      gap: 6px;
-    }
-    .hero-tab {
-      flex: 1;
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .hero-tab[aria-pressed="true"] {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--text);
-    }
-
-    /* Services — 6-Service Hairline Editorial Ledger (no cards) */
-    .svc-ledger {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0 48px;
-      border-top: 1px solid var(--line);
-    }
-    .svc-row {
-      padding: 32px 0;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      gap: 12px;
-      align-content: start;
-    }
-    .svc-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .svc-meta {
-      margin-top: 6px;
-      display: grid;
-      gap: 6px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .svc-meta strong { color: var(--text); font-weight: 600; }
-
-    /* Selected Work — Varied Image-Dominant Case Showcases */
-    .work-stack {
-      display: grid;
-      gap: clamp(56px, 8vw, 96px);
-    }
-    .case-study {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: clamp(28px, 4vw, 56px);
-      align-items: center;
-    }
-    .case-study.rev { grid-template-columns: 0.75fr 1.25fr; }
-    .case-study.rev .case-media { order: 2; }
-    .case-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
-    .case-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      transition: transform 0.9s var(--ease);
-    }
-    .case-media:hover img { transform: scale(1.03); }
-    .case-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      padding: 5px 10px;
-      background: rgba(18, 16, 14, 0.86);
-      color: #F4EFE6;
-      border: 1px solid rgba(244, 239, 230, 0.22);
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .case-body {
-      display: grid;
-      gap: 14px;
-    }
-    .case-specs {
-      display: grid;
-      gap: 8px;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .case-specs strong { color: var(--text); font-weight: 600; }
-
-    /* Testimonials (Unboxed Pull Quotes) */
-    .quotes {
-      margin-top: clamp(64px, 8vw, 96px);
-      padding-top: clamp(48px, 6vw, 72px);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(28px, 4vw, 64px);
-    }
-    .quote {
-      border-left: 2px solid var(--accent);
-      padding-left: 24px;
-      display: grid;
-      gap: 14px;
-      align-content: space-between;
-    }
-    .quote blockquote {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(20px, 2.2vw, 25px);
-      line-height: 1.38;
-    }
-
-    /* Our Approach — 5-Stage Studio Process */
-    .approach-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 24px;
-    }
-    .stage {
-      padding-top: 20px;
-      border-top: 1px solid var(--line-strong);
-      display: grid;
-      gap: 10px;
-      align-content: start;
-    }
-    .stage p { font-size: 14px; color: var(--muted); }
-
-    /* Pricing — Nigerian ₦150,000 Anchor + International USD Quotes */
-    .pricing-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-    .price-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: clamp(26px, 3.2vw, 38px);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .price-panel.primary {
-      border-top: 2px solid var(--accent);
-    }
-    .price-figure {
-      font-family: var(--serif);
-      font-size: clamp(38px, 4.4vw, 54px);
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.025em;
-    }
-    .price-list {
-      display: grid;
-      gap: 9px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .price-list li::before {
-      content: "— ";
-      color: var(--accent);
-    }
-    .price-panel .btn { margin-top: auto; width: 100%; }
-
-    .terms-grid {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-    }
-    .terms-grid div { display: grid; gap: 6px; align-content: start; }
-    .terms-grid p { font-size: 13.5px; color: var(--muted); }
-
-    /* Interactive Before / After Studio Comparison Slider */
-    .ba-wrap {
-      margin-top: clamp(56px, 7vw, 88px);
-      padding-top: clamp(44px, 5vw, 68px);
-      border-top: 1px solid var(--line);
-      display: grid;
-      gap: 20px;
-    }
-    .ba-stage {
-      position: relative;
-      height: 360px;
-      border: 1px solid var(--line-strong);
-      overflow: hidden;
-      user-select: none;
-      background: #12100E;
-    }
-    .ba-pane {
-      position: absolute;
-      inset: 0;
-      padding: clamp(20px, 3.5vw, 38px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .ba-after {
-      background: #12100E;
-      color: #F4EFE6;
-    }
-    .ba-before {
-      background: linear-gradient(135deg, #1E1B4B, #312E81 55%, #1E3A8A);
-      color: #E0E7FF;
-      clip-path: inset(0 calc(100% - var(--pos, 52%)) 0 0);
-    }
-    .ba-tag {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 4px 10px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .ba-before .ba-tag { background: rgba(129, 140, 248, 0.25); border: 1px solid rgba(165, 180, 252, 0.45); border-radius: 999px; }
-    .ba-after .ba-tag { border: 1px solid rgba(217, 155, 108, 0.5); color: #D99B6C; }
-    .ba-mock-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .ba-before .ba-mcard {
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(165, 180, 252, 0.25);
-      font-size: 12px;
-      color: #C7D2FE;
-    }
-    .ba-after .ba-mcard {
-      padding: 12px 0 0;
-      border-top: 1px solid rgba(244, 239, 230, 0.2);
-      font-size: 12.5px;
-      color: #ABA194;
-    }
-    .ba-after .ba-mcard strong { display: block; color: #F4EFE6; font-family: var(--serif); font-size: 16px; font-weight: 400; margin-bottom: 2px; }
-    .ba-divider {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: var(--pos, 52%);
-      width: 2px;
-      background: var(--accent);
-      pointer-events: none;
-      z-index: 4;
-    }
-    .ba-knob {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #F4EFE6;
-      color: #12100E;
-      border: 2px solid var(--accent);
-      display: grid;
-      place-items: center;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .ba-range {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      opacity: 0;
-      cursor: ew-resize;
-      z-index: 5;
-    }
-
-    /* Interactive NGN / USD Scope Estimator */
-    .est-box {
-      margin-top: 32px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: clamp(22px, 3vw, 34px);
-      display: grid;
-      gap: 20px;
-    }
-    .est-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .est-controls { display: grid; gap: 16px; }
-    .est-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .est-pill {
-      padding: 8px 13px;
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, color 0.2s;
-    }
-    .est-pill[aria-pressed="true"] {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--text);
-    }
-    .est-out {
-      padding: 22px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      display: grid;
-      gap: 12px;
-    }
-    .est-price {
-      font-family: var(--serif);
-      font-size: clamp(32px, 3.8vw, 44px);
-      line-height: 1.05;
-      color: var(--accent);
-    }
-    @media (max-width: 820px) {
-      .est-grid { grid-template-columns: 1fr; }
-      .ba-mock-cards { grid-template-columns: 1fr; }
-      .ba-stage { height: 420px; }
-    }
-
-    /* About & Founder Spread */
-    .founder-grid {
-      display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: clamp(32px, 5vw, 76px);
-      align-items: start;
-    }
-    .portrait-wrap {
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .portrait-wrap img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center 35%;
-    }
-    .portrait-cap {
-      padding: 12px 16px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .founder-body { display: grid; gap: 18px; }
-    .philosophy-quote {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(24px, 2.8vw, 34px);
-      line-height: 1.24;
-      color: var(--accent);
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .founder-pillars {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      padding-top: 8px;
-    }
-    .founder-pillars div { display: grid; gap: 4px; }
-    .founder-pillars p { font-size: 14px; color: var(--muted); }
-
-    /* Contact & Project Questionnaire */
-    .quiz-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: clamp(24px, 3vw, 36px);
-      margin-bottom: 36px;
-      display: grid;
-      gap: 18px;
-    }
-    .qz-prog {
-      height: 2px;
-      background: var(--line);
-      overflow: hidden;
-    }
-    .qz-prog span {
-      display: block;
-      height: 100%;
-      background: var(--accent);
-      width: 25%;
-      transition: width 0.35s var(--ease);
-    }
-    fieldset.qz-set { border: 0; padding: 0; margin: 0; }
-    legend.qz-q {
-      font-family: var(--serif);
-      font-size: 22px;
-      margin-bottom: 14px;
-    }
-    .qz-opts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .qz-opt {
-      position: relative;
-      cursor: pointer;
-    }
-    .qz-opt input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .qz-opt span {
-      display: inline-block;
-      padding: 9px 15px;
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      font-size: 13.5px;
-      color: var(--muted);
-      transition: border-color 0.2s, background 0.2s, color 0.2s;
-    }
-    .qz-opt input:checked + span {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--text);
-    }
-    .qz-opt input:focus-visible + span {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .qz-nav {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .qz-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 18px;
-    }
-    .qz-chips li {
-      padding: 5px 11px;
-      border: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(28px, 4vw, 60px);
-      align-items: start;
-    }
-    .contact-channels { display: grid; gap: 14px; }
-    .channel-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      transition: border-color 0.25s;
-    }
-    .channel-link:hover { border-color: var(--accent); }
-    .channel-link small { display: block; font-family: var(--mono); font-size: 11px; color: var(--dim); text-transform: uppercase; }
-    .channel-link strong { font-size: 16px; font-weight: 600; }
-
-    .form-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: clamp(24px, 3vw, 36px);
-      display: grid;
-      gap: 16px;
-    }
-    .field { display: grid; gap: 6px; }
-    .field label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 12px 14px;
-      font-family: var(--sans);
-      font-size: 15px;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-    }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--accent);
-      outline: none;
-    }
-    .field textarea { min-height: 116px; resize: vertical; }
-    .trap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
-    .form-error { font-size: 13.5px; color: #E57373; font-weight: 500; }
-    .form-status { font-size: 13.5px; color: #6EE7B7; font-weight: 500; }
-    .form-status.bad { color: #E57373; }
-
-    /* Footer */
-    footer {
-      padding: 52px 0 84px;
-    }
-    .foot-grid {
-      display: grid;
-      gap: 28px;
-    }
-    .foot-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .foot-bottom {
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    /* Modals (Preview #pv & FAQ #fq) */
-    .pv[hidden] { display: none; }
-    .pv {
-      position: fixed;
-      inset: 0;
-      z-index: 950;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-    .pv-back {
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 9, 8, 0.78);
-      backdrop-filter: blur(6px);
-    }
-    .pv-box {
-      position: relative;
-      z-index: 2;
-      width: min(980px, 100%);
-      max-height: 90vh;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .fq-box { width: min(680px, 100%); }
-    .pv-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-    }
-    .pv-seg {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .pv-seg button {
-      padding: 6px 12px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-    .pv-seg button[aria-pressed="true"] {
-      background: var(--text);
-      color: var(--bg);
-    }
-    .pv-x {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--text);
-      font-size: 20px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .pv-case {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 18px;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .pv-stage {
-      flex: 1;
-      padding: 18px;
-      display: grid;
-      place-items: center;
-      background: var(--bg);
-      overflow: auto;
-    }
-    .pv-frame {
-      width: 390px;
-      max-width: 100%;
-      height: 68vh;
-      border: 1px solid var(--line-strong);
-      background: #FFFFFF;
-      transition: width 0.3s var(--ease);
-    }
-    .pv-frame[data-dev="desk"] { width: 100%; }
-    .pv-frame iframe { width: 100%; height: 100%; border: 0; }
-    .pv-hint {
-      padding: 8px 18px;
-      font-size: 12px;
-      color: var(--dim);
-      border-top: 1px solid var(--line);
-    }
-
-    .fq-body {
-      padding: 18px;
-      overflow: auto;
-      display: grid;
-      gap: 10px;
-    }
-    details.faq-item {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-    }
-    details.faq-item summary {
-      padding: 10px 0;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 600;
-    }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after { content: "+"; color: var(--accent); font-family: var(--mono); }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { font-size: 14.5px; color: var(--muted); padding-bottom: 6px; }
-
-    /* Mobile Sticky CTA Bar */
-    .mob-cta { display: none; }
-    @media (max-width: 640px) {
-      .mob-cta {
-        position: fixed;
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        z-index: 820;
-        display: grid;
-        grid-template-columns: 1fr 1.3fr;
-        gap: 8px;
-        padding: 8px;
-        background: var(--surface);
-        border: 1px solid var(--line-strong);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-      .mob-cta a {
-        padding: 11px 10px;
-        text-align: center;
-        font-size: 13px;
-        font-weight: 600;
-        border-radius: 4px;
-      }
-      .mob-cta .mc-sec { border: 1px solid var(--line-strong); color: var(--text); }
-      .mob-cta .mc-pri { background: var(--text); color: var(--bg); }
-      :root.floats-off .mob-cta { opacity: 0; pointer-events: none; transform: translateY(18px); }
-    }
-
-    /* Responsive */
-    @media (max-width: 1060px) {
-      .approach-grid { grid-template-columns: repeat(2, 1fr); }
-      .terms-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 920px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--surface);
-        border-bottom: 1px solid var(--line);
-        padding: 18px 22px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-      .nav-links.open { display: flex; }
-      .menu-btn { display: grid; }
-      .hero-grid, .svc-ledger, .case-study, .case-study.rev, .quotes, .pricing-layout, .founder-grid, .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .case-study.rev .case-media { order: 0; }
-      .portrait-wrap { max-width: 380px; }
-    }
-    @media (max-width: 560px) {
-      .hero-meta, .approach-grid, .terms-grid, .founder-pillars { grid-template-columns: 1fr; }
-      .nav-cta-desk { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-      }
-      .js .rv { opacity: 1; transform: none; }
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Aether Timi",
+    "description": "An independent digital design and development studio crafting distinctive websites, WhatsApp stores, event experiences, and custom digital interfaces for clients in Nigeria and worldwide.",
+    "url": "https://aether-timi-portfolio.vercel.app/",
+    "logo": "https://aether-timi-portfolio.vercel.app/assets/logo-mark-on-dark.svg",
+    "email": "mailto:aethertimi@gmail.com",
+    "telephone": "+2348139342375",
+    "priceRange": "$150–$400+ USD",
+    "currenciesAccepted": "USD",
+    "areaServed": "Worldwide",
+    "address": { "@type": "PostalAddress", "addressCountry": "NG" },
+    "founder": {
+      "@type": "Person",
+      "name": "Timi",
+      "jobTitle": "Founder & AI Creative Developer"
+    },
+    "sameAs": [
+      "https://github.com/aethertimi-ctrl",
+      "https://x.com/AetherTimi",
+      "https://www.tiktok.com/@aethertimi"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
-  <header class="nav-wrap">
+  <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="#home" aria-label="Aether Timi — home">
-        <img class="logo-dark" src="assets/logo-mark-on-dark.svg" width="32" height="32" alt="">
-        <img class="logo-light" src="assets/logo-mark.svg" width="32" height="32" alt="">
-        <span class="brand-text">Aether Timi</span>
+      <a class="brand" href="/" aria-label="Aether Timi — Home">
+        <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="32" height="32" alt="">
+        <img class="logo-light" src="/assets/logo-mark.svg" width="32" height="32" alt="">
+        <span class="brand-wordmark">Aether Timi</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#work">Selected Work</a>
-        <a href="#approach">Our Approach</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="/" aria-current="page">Home</a>
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn-primary nav-mobile-cta" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
-        <a class="btn btn-primary btn-sm nav-cta-desk" href="#contact">Start a Project ↗</a>
-        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to light theme" title="Switch to light theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desk" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ================= 01 HERO ================= -->
-    <section class="hero" id="home">
+    <!-- 01. HERO INTRODUCTION -->
+    <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Independent Digital Design &amp; Development Studio</span>
-          <h1>Digital experiences, designed to make your brand <em>impossible to overlook.</em></h1>
-          <p class="hero-sub">I design and develop distinctive websites for businesses, events and personal brands. Every experience is thoughtfully crafted, professionally developed and built with purpose.</p>
-          <div class="row">
-            <a class="btn btn-primary" href="#contact">Start a Project ↗</a>
-            <a class="btn btn-outline" href="#work">Explore Our Work ↓</a>
+          <p class="eyebrow">An Independent Digital Design &amp; Development Studio</p>
+          <h1>Digital experiences, <em>thoughtfully designed.</em></h1>
+          <p class="lead">
+            We design and develop distinctive digital experiences for businesses, brands and meaningful moments. Combining creative direction, modern technology and thoughtful execution.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/work">Explore Our Work <span class="arr-right arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-meta">
-            <div><span class="mono">Starting From</span><strong>$150 USD</strong></div>
-            <div><span class="mono">Standard Delivery</span><strong>7 Days</strong></div>
-            <div><span class="mono">Payment Terms</span><strong>60% / 40%</strong></div>
+          <div class="hero-facts" aria-label="Studio commercial terms">
+            <div>
+              <span class="mono">Starting Investment</span>
+              <strong>$150 USD</strong>
+            </div>
+            <div>
+              <span class="mono">Standard Delivery</span>
+              <strong>7 Days</strong>
+            </div>
+            <div>
+              <span class="mono">Payment Terms</span>
+              <strong>60% / 40%</strong>
+            </div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-frame" id="hs-open" role="button" tabindex="0" aria-label="Open interactive live preview of featured project">
-            <div class="hs-slide on"><img src="assets/demos/birthday.webp" width="480" height="1039" fetchpriority="high" alt="Burgundy and rose-gold birthday website studio demo"></div>
-            <div class="hs-slide"><img src="assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="ET ET Mobile Salon storefront studio demo"></div>
-            <div class="hs-slide"><img src="assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave event landing page studio demo"></div>
-            <div class="hs-slide"><img src="assets/demos/shortlets.jpg" width="960" height="600" loading="lazy" alt="Aether Stays shortlet booking website showcase"></div>
-            <div class="hero-frame-bar">
+        <!-- Framed Project Showcase (zero caption collision) -->
+        <div class="hero-showcase" id="hero-showcase" aria-label="Featured studio projects">
+          <div class="hs-topbar">
+            <div class="hs-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span id="hs-cat">01 · Events &amp; Celebrations</span>
+          </div>
+
+          <div class="hs-stage">
+            <div class="hs-slide active">
+              <div class="hs-device-phone">
+                <img src="/assets/demos/birthday.webp" width="480" height="1039" fetchpriority="high" alt="Burgundy and Rose-Gold Birthday website mobile preview">
+              </div>
+            </div>
+            <div class="hs-slide">
+              <div class="hs-device-phone">
+                <img src="/assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="ET ET Mobile Salon storefront mobile preview">
+              </div>
+            </div>
+            <div class="hs-slide">
+              <div class="hs-device-phone">
+                <img src="/assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave The Oblee Edition event website mobile preview">
+              </div>
+            </div>
+            <div class="hs-slide">
+              <div class="hs-device-desktop">
+                <img src="/assets/demos/shortlets.jpg" width="960" height="600" loading="lazy" alt="Aether Stays managed shortlets desktop preview">
+              </div>
+            </div>
+          </div>
+
+          <div class="hs-caption-bar">
+            <div>
+              <span class="mono">Featured Project</span>
+              <strong class="hs-caption-title" id="hs-name">Burgundy &amp; Rose-Gold Birthday</strong>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="hs-preview-btn" data-preview-project="birthday">Live Preview ↗</button>
+          </div>
+
+          <div class="hs-controls" role="tablist" aria-label="Select featured project">
+            <button type="button" class="hs-tab active" role="tab" aria-selected="true">01 Birthday</button>
+            <button type="button" class="hs-tab" role="tab" aria-selected="false">02 Salon</button>
+            <button type="button" class="hs-tab" role="tab" aria-selected="false">03 iRave</button>
+            <button type="button" class="hs-tab" role="tab" aria-selected="false">04 Shortlets</button>
+            <button type="button" class="hs-pause" id="hs-pause" aria-label="Pause project slideshow" aria-pressed="false">❚❚</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. STUDIO INTRODUCTION & SUBTLE FOUNDER BRIDGE -->
+    <section class="section rv">
+      <div class="container studio-spread">
+        <div>
+          <p class="eyebrow">The Studio</p>
+          <h2>Built for brands that refuse to look <em>interchangeable.</em></h2>
+        </div>
+        <div>
+          <p class="pull-quote">
+            “Good design is never decoration—it is the clarity, craft, and presence that makes a client trust you before the first conversation.”
+          </p>
+          <p class="muted" style="margin-top:24px;font-size:16.5px">
+            Based in Nigeria and serving clients worldwide, Aether Timi partners with growing businesses, startups, event organisers, and personal brands to translate ambitious ideas into fast, distinctive, commercially effective websites. Every build is shaped through deliberate art direction, clean engineering, and transparent USD pricing.
+          </p>
+          <div class="founder-note">
+            <div class="founder-chip">
+              <img src="/assets/founder-portrait.webp" width="48" height="48" loading="lazy" alt="Timi, Founder and AI Creative Developer at Aether Timi">
               <div>
-                <span class="mono" style="color:var(--accent);display:block" id="hs-tag">Studio Demo · 01</span>
-                <strong id="hs-name" style="font-family:var(--serif);font-size:18px;font-weight:400">Burgundy &amp; Rose-Gold Birthday</strong>
+                <strong style="display:block;font-weight:500">Led by Timi</strong>
+                <span class="mono">Founder &amp; AI Creative Developer</span>
               </div>
-              <span class="mono" style="color:#F4EFE6">Live Preview ↗</span>
             </div>
-          </div>
-          <div class="hero-tabs" role="group" aria-label="Switch featured project preview">
-            <button type="button" class="hero-tab" data-slide="0" aria-pressed="true">01 Birthday</button>
-            <button type="button" class="hero-tab" data-slide="1" aria-pressed="false">02 Salon</button>
-            <button type="button" class="hero-tab" data-slide="2" aria-pressed="false">03 Event</button>
-            <button type="button" class="hero-tab" data-slide="3" aria-pressed="false">04 Shortlet</button>
+            <a class="text-link" href="/about">About the Studio &amp; Founder →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 02 SERVICES (6 CORE OFFERINGS) ================= -->
-    <section id="services">
+    <!-- 03. SERVICES OVERVIEW (4 Restructured Categories) -->
+    <section class="section section-surface rv">
       <div class="container">
-        <div class="sec-head rv">
-          <span class="eyebrow">Services · 06 Specialisations</span>
-          <h2>Focused digital craft for <em>real commercial outcomes.</em></h2>
-          <p>Every engagement is scoped clearly around your audience, business objective, and technical deliverables.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2>Four focused disciplines, <em>built for real outcomes.</em></h2>
+          </div>
+          <p class="lead">
+            Every engagement is scoped cleanly in USD with 7-day standard delivery—designed to win attention, simplify customer action, and hold up across every device.
+          </p>
         </div>
 
-        <div class="svc-ledger">
-          <article class="svc-row rv">
-            <div class="svc-top"><h3>Business Websites</h3><span class="mono">01</span></div>
-            <p class="muted">Authoritative company and studio websites structured to earn trust, communicate your positioning clearly, and convert enquiries.</p>
-            <div class="svc-meta">
-              <div><strong>For:</strong> Founders, agencies, service providers, and growing companies.</div>
-              <div><strong>Deliverables:</strong> Custom visual direction, responsive multi-section build, SEO foundations, WhatsApp &amp; email intake.</div>
-            </div>
-          </article>
+        <div class="ledger">
+          <div class="ledger-row">
+            <span class="ledger-num">01</span>
+            <h3>Business Websites</h3>
+            <p>Corporate websites, focused landing pages, and personal brand platforms engineered to establish authority and convert enquiries.</p>
+            <a class="text-link" href="/services#business-websites">Details →</a>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-num">02</span>
+            <h3>E-commerce &amp; WhatsApp Stores</h3>
+            <p>Digital storefronts, curated product catalogues, and frictionless WhatsApp ordering experiences tailored for mobile-first buyers.</p>
+            <a class="text-link" href="/services#ecommerce-whatsapp">Details →</a>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-num">03</span>
+            <h3>Event &amp; Celebration Websites</h3>
+            <p>Birthday keepsakes, wedding hubs, concert landing pages, digital invitations, and seamless attendee registration flows.</p>
+            <a class="text-link" href="/services#events-celebrations">Details →</a>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-num">04</span>
+            <h3>Digital Experiences</h3>
+            <p>Bespoke interactive websites, managed shortlet booking interfaces, and campaign microsites built beyond standard layouts.</p>
+            <a class="text-link" href="/services#digital-experiences">Details →</a>
+          </div>
+        </div>
 
-          <article class="svc-row rv">
-            <div class="svc-top"><h3>Landing Pages</h3><span class="mono">02</span></div>
-            <p class="muted">High-clarity single-page campaigns built around one focused offer, product launch, or lead-generation goal.</p>
-            <div class="svc-meta">
-              <div><strong>For:</strong> Product launches, paid ad campaigns, creators, and personal brands.</div>
-              <div><strong>Deliverables:</strong> Conversion-structured copy hierarchy, fast mobile load, direct CTA routing, and clean analytics readiness.</div>
-            </div>
-          </article>
-
-          <article class="svc-row rv">
-            <div class="svc-top"><h3>Event Websites</h3><span class="mono">03</span></div>
-            <p class="muted">Atmospheric digital invitations and event hubs that set the tone before guests arrive and centralise schedules, tickets, or RSVPs.</p>
-            <div class="svc-meta">
-              <div><strong>For:</strong> Concerts, cultural nights, conferences, pop-ups, and private gatherings.</div>
-              <div><strong>Deliverables:</strong> Editorial art direction, line-up/schedule layout, venue &amp; ticket links, mobile-first sharing preview.</div>
-            </div>
-          </article>
-
-          <article class="svc-row rv">
-            <div class="svc-top"><h3>Birthday and Wedding Websites</h3><span class="mono">04</span></div>
-            <p class="muted">Personalised, keepsake celebration websites designed with warmth, storytelling, and effortless mobile sharing for friends and family.</p>
-            <div class="svc-meta">
-              <div><strong>For:</strong> Milestone birthdays, couples, proposals, and private family celebrations.</div>
-              <div><strong>Deliverables:</strong> Bespoke typography &amp; colour palette, photo galleries, countdowns, RSVP or guestbook flows.</div>
-            </div>
-          </article>
-
-          <article class="svc-row rv">
-            <div class="svc-top"><h3>WhatsApp Stores</h3><span class="mono">05</span></div>
-            <p class="muted">Clean, mobile-first product catalogues that turn browsing directly into structured, pre-filled WhatsApp orders—without checkout friction.</p>
-            <div class="svc-meta">
-              <div><strong>For:</strong> Retail brands, fashion/beauty vendors, food businesses, and Instagram sellers.</div>
-              <div><strong>Deliverables:</strong> Categorised product display, variant selection (size/colour/options), and one-tap WhatsApp order summaries.</div>
-            </div>
-          </article>
-
-          <article class="svc-row rv">
-            <div class="svc-top"><h3>Shortlet Booking Websites</h3><span class="mono">06</span></div>
-            <p class="muted">Hospitality-grade property showcases built to highlight apartments cleanly, present amenities and rates, and capture direct booking enquiries.</p>
-            <div class="svc-meta">
-              <div><strong>For:</strong> Shortlet hosts, serviced apartment operators, and boutique hospitality brands.</div>
-              <div><strong>Deliverables:</strong> High-impact photo galleries, apartment listings, rate &amp; amenity breakdowns, and direct WhatsApp/form booking intake.</div>
-            </div>
-          </article>
+        <div class="cta-row" style="margin-top:36px">
+          <a class="btn btn-primary" href="/services">View Services &amp; USD Pricing <span class="arr-right arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="/services#estimator">Estimate Your Scope</a>
         </div>
       </div>
     </section>
 
-    <!-- ================= 03 SELECTED WORK ================= -->
-    <section id="work">
+    <!-- 04. SELECTED PROJECTS -->
+    <section class="section rv">
       <div class="container">
-        <div class="sec-head rv">
-          <span class="eyebrow">Selected Work</span>
-          <h2>Crafted to be <em>experienced,</em> not merely viewed.</h2>
-          <p>Explore live studio demonstrations below. Open any build right here in Phone or Desktop view, or launch the live URL directly.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2>Crafted to be <em>experienced,</em> not merely viewed.</h2>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+            <p class="lead">A curated look at recent studio builds across commerce, celebrations, and hospitality—each inspectable live.</p>
+            <a class="text-link" href="/work">View All Case Studies →</a>
+          </div>
         </div>
 
-        <div class="work-stack">
-          <article class="case-study rv">
+        <div class="work-grid">
+          <article class="case-card">
             <div class="case-media">
-              <span class="case-badge">Studio Demo</span>
-              <img src="assets/demos/birthday.webp" width="480" height="1039" loading="lazy" alt="Burgundy and rose-gold birthday website preview">
-            </div>
-            <div class="case-body">
-              <span class="eyebrow">01 · Celebration &amp; Personal</span>
-              <h3>Burgundy &amp; Rose-Gold Birthday</h3>
-              <p class="muted">A bespoke digital celebration experience designed to feel intimate, refined, and memorable on every phone screen.</p>
-              <div class="case-specs">
-                <div><strong>Creative Direction:</strong> Deep burgundy ground paired with warm rose-gold accents and editorial serif pacing.</div>
-                <div><strong>Key Features:</strong> Mobile-first responsive layout, curated gallery sections, and personalised celebratory storytelling.</div>
-              </div>
-              <div class="row">
-                <button type="button" class="btn btn-primary btn-sm pv-btn" data-pv="https://birthday-website-nine-coral.vercel.app/" data-name="Burgundy &amp; Rose-Gold Birthday" data-kind="Studio Demo · Celebration">Preview Here</button>
-                <a class="text-link" href="https://birthday-website-nine-coral.vercel.app/" target="_blank" rel="noopener">Open live site ↗</a>
+              <div class="case-phone-frame">
+                <img src="/assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="ET ET Mobile Salon storefront preview">
               </div>
             </div>
-          </article>
-
-          <article class="case-study rev rv">
-            <div class="case-media">
-              <span class="case-badge">Studio Demo</span>
-              <img src="assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="ET ET Mobile Salon storefront preview" style="object-position:center 50%">
-            </div>
-            <div class="case-body">
-              <span class="eyebrow">02 · Beauty &amp; Grooming</span>
+            <div>
+              <span class="case-badge">01 · Business &amp; Commerce</span>
               <h3>ET ET Mobile Salon</h3>
-              <p class="muted">A doorstep grooming brand website and WhatsApp booking storefront built to make browsing services and booking effortless.</p>
-              <div class="case-specs">
-                <div><strong>Creative Direction:</strong> Clean warm-ivory editorial presentation with clear service hierarchy and high-contrast legibility.</div>
-                <div><strong>Key Features:</strong> Service &amp; product showcase, mobile-first navigation, and direct WhatsApp booking handoff.</div>
-              </div>
-              <div class="row">
-                <button type="button" class="btn btn-primary btn-sm pv-btn" data-pv="https://aethertimi-ctrl.github.io/ET-ET-SALON/" data-name="ET ET Mobile Salon" data-kind="Studio Demo · Beauty &amp; Grooming">Preview Here</button>
-                <a class="text-link" href="https://aethertimi-ctrl.github.io/ET-ET-SALON/" target="_blank" rel="noopener">Open live site ↗</a>
+              <p class="muted" style="margin-top:12px">
+                A doorstep grooming brand website and WhatsApp booking storefront built to make browsing treatments and confirming appointments effortless on mobile.
+              </p>
+              <div class="cta-row" style="margin-top:24px">
+                <button type="button" class="btn btn-primary btn-sm" data-preview-project="et-et-salon">Preview Here</button>
+                <a class="btn btn-secondary btn-sm" href="/work#et-et-salon">Read Case Study →</a>
               </div>
             </div>
           </article>
 
-          <article class="case-study rv">
+          <article class="case-card reverse">
             <div class="case-media">
-              <span class="case-badge">Studio Demo</span>
-              <img src="assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave event landing page preview">
-            </div>
-            <div class="case-body">
-              <span class="eyebrow">03 · Events &amp; Entertainment</span>
-              <h3>iRave, the Oblee Edition</h3>
-              <p class="muted">A high-energy event landing page crafted to build atmosphere and drive attendance before the first track drops.</p>
-              <div class="case-specs">
-                <div><strong>Creative Direction:</strong> Expressive display typography, bold contrast, and focused vertical pacing for social traffic.</div>
-                <div><strong>Key Features:</strong> Event highlights, mobile-optimised ticket/info flow, and fast-loading lightweight architecture.</div>
-              </div>
-              <div class="row">
-                <button type="button" class="btn btn-primary btn-sm pv-btn" data-pv="https://rave-template.vercel.app/" data-name="iRave, the Oblee Edition" data-kind="Studio Demo · Events">Preview Here</button>
-                <a class="text-link" href="https://rave-template.vercel.app/" target="_blank" rel="noopener">Open live site ↗</a>
+              <div class="case-desktop-frame">
+                <img src="/assets/demos/shortlets.jpg" width="960" height="600" loading="lazy" alt="Aether Stays managed shortlets booking interface">
               </div>
             </div>
-          </article>
-
-          <article class="case-study rev rv">
-            <div class="case-media">
-              <span class="case-badge">Studio Build · Hospitality</span>
-              <img src="assets/demos/shortlets.jpg" width="960" height="600" loading="lazy" alt="Aether Stays managed shortlet booking website preview" style="object-position:left top">
-            </div>
-            <div class="case-body">
-              <span class="eyebrow">04 · Shortlet &amp; Hospitality</span>
+            <div>
+              <span class="case-badge">02 · Experimental Experiences</span>
               <h3>Aether Stays — Managed Shortlets</h3>
-              <p class="muted">A hospitality-grade shortlet booking foundation designed for managed apartments across Lagos (Lekki, VI, Ikoyi, Oniru, Ikeja GRA).</p>
-              <div class="case-specs">
-                <div><strong>Creative Direction:</strong> Quiet-luxury espresso and champagne gold identity, custom monogram, and dark/light theme support.</div>
-                <div><strong>Key Features:</strong> Property presentation architecture, booking-request flow, and fast framework-free performance.</div>
+              <p class="muted" style="margin-top:12px">
+                A hospitality-grade shortlet booking foundation designed for managed apartments across Lekki, Victoria Island, Ikoyi, Oniru, and Ikeja GRA.
+              </p>
+              <div class="cta-row" style="margin-top:24px">
+                <button type="button" class="btn btn-primary btn-sm" data-preview-project="aether-stays">Preview Here</button>
+                <a class="btn btn-secondary btn-sm" href="/work#aether-stays">Read Case Study →</a>
               </div>
-              <div class="row">
-                <button type="button" class="btn btn-primary btn-sm pv-btn" data-pv="https://aethertimi-ctrl.github.io/Aether-Shortlets/" data-name="Aether Stays — Managed Shortlets" data-kind="Studio Build · Shortlet Hospitality">Preview Here</button>
-                <a class="text-link" href="https://aethertimi-ctrl.github.io/Aether-Shortlets/" target="_blank" rel="noopener">Open live site ↗</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <div class="case-phone-frame">
+                <img src="/assets/demos/rave.webp" width="480" height="1039" loading="lazy" alt="iRave The Oblee Edition event website preview">
+              </div>
+            </div>
+            <div>
+              <span class="case-badge">03 · Events &amp; Celebrations</span>
+              <h3>iRave — The Oblee Edition</h3>
+              <p class="muted" style="margin-top:12px">
+                A high-energy event landing page crafted to build atmosphere, communicate issue details clearly, and drive pass enquiries before doors open.
+              </p>
+              <div class="cta-row" style="margin-top:24px">
+                <button type="button" class="btn btn-primary btn-sm" data-preview-project="irave">Preview Here</button>
+                <a class="btn btn-secondary btn-sm" href="/work#irave">Read Case Study →</a>
               </div>
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Interactive Before / After Studio Comparison -->
-        <div class="ba-wrap rv">
-          <div class="row" style="justify-content:space-between">
-            <div>
-              <span class="eyebrow">Design Discipline · Interactive Comparison</span>
-              <h3 style="margin-top:4px">Generic Template vs. <em>Aether Timi Studio</em></h3>
-            </div>
-            <span class="mono">Drag slider to compare</span>
+    <!-- 05. CREATIVE PROCESS -->
+    <section class="section section-surface rv">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How We Work</p>
+            <h2>Structured from first brief to <em>confident handover.</em></h2>
           </div>
+          <p class="lead">A disciplined five-stage studio workflow—combining human creative direction with modern AI-assisted efficiency for 7-day standard delivery.</p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="mono">01 / Discovery</span>
+            <h3>Project Understanding</h3>
+            <p>We align on your objectives, audience, deliverables, and commercial scope before design begins.</p>
+          </li>
+          <li class="process-step">
+            <span class="mono">02 / Direction</span>
+            <h3>Creative Planning</h3>
+            <p>Typography, palette, page architecture, and visual hierarchy tailored to your brand—never a preset template.</p>
+          </li>
+          <li class="process-step">
+            <span class="mono">03 / Craft</span>
+            <h3>Design &amp; Development</h3>
+            <p>Clean front-end engineering and deliberate visual execution, accelerated responsibly by modern tools.</p>
+          </li>
+          <li class="process-step">
+            <span class="mono">04 / Quality</span>
+            <h3>Testing &amp; Refinement</h3>
+            <p>Thorough checks across mobile, tablet, and desktop for responsiveness, speed, contrast, and working CTAs.</p>
+          </li>
+          <li class="process-step">
+            <span class="mono">05 / Launch</span>
+            <h3>Delivery &amp; Handover</h3>
+            <p>Smooth launch and full ownership of your completed website files upon final 40% balance settlement.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06. WHY AETHER TIMI + ACCESSIBLE BEFORE/AFTER COMPARISON -->
+    <section class="section rv">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Why Aether Timi</p>
+            <h2>Design discipline that sets your brand <em>apart.</em></h2>
+          </div>
+          <p class="lead">Too many websites look assembled from the same automated template. We focus on clarity, restraint, and commercial conversion.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar">
+            <h3>Original Creative Direction</h3>
+            <p>Every layout, colour decision, and typographic pairing is chosen to match your brand’s real audience—in Nigeria and internationally.</p>
+          </div>
+          <div class="pillar">
+            <h3>Transparent Commercial Terms</h3>
+            <p>Clear USD pricing starting at $150, 7-day standard delivery, a straightforward 60% / 40% deposit structure, and full client file ownership.</p>
+          </div>
+          <div class="pillar">
+            <h3>Built to Convert</h3>
+            <p>Fast static performance, mobile-first ergonomics, and direct WhatsApp and email enquiry journeys designed to turn visits into conversations.</p>
+          </div>
+        </div>
+
+        <div class="ba-wrap">
+          <div class="ba-head">
+            <div>
+              <span class="mono">Design Discipline · Interactive Comparison</span>
+              <h3 style="margin-top:6px">Generic AI Template vs. Aether Timi Studio</h3>
+            </div>
+            <span class="mono">Drag slider or use arrow keys</span>
+          </div>
+
           <div class="ba-stage" id="ba-stage" style="--pos:50%">
-            <div class="ba-pane ba-after" aria-hidden="true">
+            <div class="ba-pane ba-after">
               <span class="ba-tag">After · Aether Timi Studio</span>
-              <div style="max-width:44ch">
-                <div style="font-family:var(--serif);font-size:clamp(22px,3vw,34px);line-height:1.1">Digital craft built to convert <em>discerning</em> clients.</div>
-                <p style="font-size:13.5px;color:#ABA194;margin-top:8px">Clear positioning, disciplined typography, transparent USD pricing from $150, and 7-day delivery.</p>
+              <div style="margin-top:16px">
+                <div style="font-family:var(--serif);font-size:clamp(22px,3vw,34px);line-height:1.1">Digital experiences built to convert <em>discerning</em> clients.</div>
+                <p style="font-size:14px;color:#A59B8E;margin-top:8px;max-width:54ch">Clear positioning, disciplined typography, transparent USD pricing from $150, and 7-day standard delivery.</p>
               </div>
-              <div class="ba-mock-cards">
-                <div class="ba-mcard"><strong>From $150 USD</strong>60% deposit · 40% on completion</div>
+              <div class="ba-metrics">
+                <div class="ba-mcard"><strong>From $150 USD</strong>60% deposit · 40% handover</div>
                 <div class="ba-mcard"><strong>7-Day Delivery</strong>Structured studio timeline</div>
-                <div class="ba-mcard"><strong>1-Tap Intake</strong>WhatsApp &amp; Formspree ready</div>
+                <div class="ba-mcard"><strong>100% Ownership</strong>Clean, portable code</div>
               </div>
             </div>
 
-            <div class="ba-pane ba-before" aria-hidden="true">
-              <span class="ba-tag">Before · Generic AI Template</span>
-              <div style="max-width:44ch">
-                <div style="font-family:var(--sans);font-weight:800;font-size:clamp(20px,2.8vw,30px);line-height:1.15;color:#A5B4FC">We Synergize Next-Gen Innovative Solutions 🚀</div>
-                <p style="font-size:13px;color:#C7D2FE;margin-top:8px">Purple gradients, vague agency buzzwords, identical rounded cards, and hidden pricing that loses leads.</p>
+            <div class="ba-pane ba-before">
+              <span class="ba-tag">Before · Generic Template</span>
+              <div style="margin-top:16px">
+                <div style="font-family:var(--sans);font-weight:800;font-size:clamp(20px,2.8vw,30px);line-height:1.15;color:#C7D2FE">We Synergize Next-Gen Innovative Solutions 🚀</div>
+                <p style="font-size:14px;color:#A5B4FC;margin-top:8px;max-width:52ch">Generic purple gradients, vague buzzwords, hidden pricing, and identical glowing cards.</p>
               </div>
-              <div class="ba-mock-cards">
-                <div class="ba-mcard">✨ Generic buzzwords</div>
-                <div class="ba-mcard">🔮 Heavy glass blur</div>
-                <div class="ba-mcard">❓ Unclear pricing</div>
+              <div class="ba-metrics">
+                <div class="ba-mcard"><strong>Contact Sales</strong>No pricing clarity</div>
+                <div class="ba-mcard"><strong>Unclear Timeline</strong>No delivery guarantee</div>
+                <div class="ba-mcard"><strong>Template Lock-In</strong>Bloated boilerplate</div>
               </div>
             </div>
 
-            <div class="ba-divider"><div class="ba-knob">↔</div></div>
-            <input class="ba-range" id="ba-range" type="range" min="10" max="90" value="50" aria-label="Compare generic template on left with Aether Timi studio design on right">
+            <div class="ba-divider" aria-hidden="true"><div class="ba-knob">↔</div></div>
+            <input class="ba-range" id="ba-range" type="range" min="10" max="90" value="50" aria-label="Compare generic template on the left with Aether Timi studio direction on the right">
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="quotes rv" id="reviews">
-          <figure class="quote">
+    <!-- 07. AUTHENTIC TESTIMONIALS -->
+    <section class="section section-surface rv">
+      <div class="container">
+        <div class="section-head-narrow">
+          <p class="eyebrow">Client Feedback</p>
+          <h2>Real words from <em>commissioned projects.</em></h2>
+        </div>
+
+        <div class="quotes-grid">
+          <figure class="quote-card">
             <blockquote>“She was happy, actually, because I was with her when I sent it. She was blushing and she really loved and appreciated it. Thank you.”</blockquote>
-            <figcaption class="mono">Commissioned Client · Personalised Website · Verified WhatsApp Feedback</figcaption>
+            <figcaption>Commissioned Client · Personalised Website · Verified WhatsApp Feedback</figcaption>
           </figure>
-          <figure class="quote">
+          <figure class="quote-card">
             <blockquote>“Nahhhh man, you are good. Thanks so so much.”</blockquote>
-            <figcaption class="mono">Commissioned Client · Birthday Website · Verified WhatsApp Feedback</figcaption>
+            <figcaption>Commissioned Client · Birthday Website · Verified WhatsApp Feedback</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ================= 04 OUR APPROACH (5 STAGES) ================= -->
-    <section id="approach">
-      <div class="container">
-        <div class="sec-head rv">
-          <span class="eyebrow">Our Approach</span>
-          <h2>Structured from first brief to <em>confident launch.</em></h2>
-          <p>Five clear stages ensure every website is intentional in design, reliable in code, and smooth to collaborate on.</p>
+    <!-- 08. PROJECT ENQUIRY CTA -->
+    <section class="closing-cta rv">
+      <div class="container closing-cta-inner">
+        <div style="max-width:680px">
+          <p class="eyebrow">Start a Conversation</p>
+          <h2>Have a website or digital experience <em>in mind?</em></h2>
+          <p class="lead" style="margin-top:16px">
+            Share your goals through our 2-minute interactive project brief or message the studio directly on WhatsApp. Standard delivery is 7 days, priced transparently in USD.
+          </p>
         </div>
-
-        <div class="approach-grid rv">
-          <div class="stage">
-            <span class="eyebrow">01 — Discovery</span>
-            <h3>Alignment</h3>
-            <p>We clarify your goals, audience, required pages, timeline, and content so scope and expectations are transparent from day one.</p>
-          </div>
-          <div class="stage">
-            <span class="eyebrow">02 — Creative Direction</span>
-            <h3>Art Direction</h3>
-            <p>We establish typography, colour palette, layout rhythm, and visual hierarchy tailored specifically to your brand or occasion.</p>
-          </div>
-          <div class="stage">
-            <span class="eyebrow">03 — Design &amp; Development</span>
-            <h3>Engineering</h3>
-            <p>We design and build clean, semantic, responsive code with purposeful interactions and fast-loading assets.</p>
-          </div>
-          <div class="stage">
-            <span class="eyebrow">04 — Testing &amp; Refinement</span>
-            <h3>Quality Assurance</h3>
-            <p>Every layout, link, form, and WhatsApp flow is tested across mobile, tablet, and desktop, then refined with your feedback.</p>
-          </div>
-          <div class="stage">
-            <span class="eyebrow">05 — Launch &amp; Support</span>
-            <h3>Handover</h3>
-            <p>Once approved, we deploy your website cleanly, hand over full file ownership, and remain available for ongoing updates.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 05 PRICING ================= -->
-    <section id="pricing" aria-labelledby="pr-h">
-      <div class="container">
-        <div class="sec-head rv">
-          <span class="eyebrow">Investment &amp; Pricing</span>
-          <h2 id="pr-h">Clear starting rates, <em>transparent scope.</em></h2>
-          <p>Every project is quoted honestly based on scope, pages, and features—with clear terms before any work begins.</p>
-        </div>
-
-        <div class="pricing-layout rv">
-          <article class="price-panel primary">
-            <span class="eyebrow">Essential Studio Build · USD</span>
-            <h3>Starting Package</h3>
-            <div class="price-figure">$150 <span class="mono" style="font-size:14px">USD</span></div>
-            <p class="muted">Our starting rate for focused single-page websites, landing pages, event hubs, and celebration sites—intelligently crafted, professionally developed, and delivered in 7 days.</p>
-            <ul class="price-list">
-              <li>60% upfront deposit ($90 USD) to commence work</li>
-              <li>40% balance ($60 USD) upon completion before final delivery</li>
-              <li>7-day standard delivery with responsive mobile &amp; desktop testing</li>
-              <li>WhatsApp &amp; email intake, SEO metadata &amp; full file ownership</li>
-            </ul>
-            <a class="btn btn-primary" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20start%20an%20Essential%20website%20project%20%28from%20%24150%20USD%2C%2060%25%20deposit%2C%207-day%20delivery%29." target="_blank" rel="noopener">Start Project ($150 USD) ↗</a>
-          </article>
-
-          <article class="price-panel">
-            <span class="eyebrow">Business, Store &amp; Shortlet · USD</span>
-            <h3>Full Studio Scope</h3>
-            <div class="price-figure">$250+ <span class="mono" style="font-size:14px">USD</span></div>
-            <p class="muted">Tailored multi-section business websites, WhatsApp product stores, and shortlet booking websites—scoped transparently in USD with clear milestones.</p>
-            <ul class="price-list">
-              <li>60% upfront deposit (e.g. $150 on $250) to begin</li>
-              <li>40% balance ($100 on $250) payable upon completion before handover</li>
-              <li>7-day standard delivery for core builds (larger scopes confirmed upfront)</li>
-              <li>Custom art direction, full testing &amp; optional ongoing support</li>
-            </ul>
-            <a class="btn btn-outline" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20request%20a%20USD%20quotation%20for%20a%20Full%20Studio%20Scope%20website%20%28from%20%24250%20USD%29." target="_blank" rel="noopener">Request USD Quote ↗</a>
-          </article>
-        </div>
-
-        <!-- Interactive USD Scope & 60/40 Payment Estimator -->
-        <div class="est-box rv" id="estimator">
-          <div class="row" style="justify-content:space-between">
-            <div>
-              <span class="eyebrow">Interactive USD Estimator · 60 / 40 Split</span>
-              <h3 style="margin-top:4px">Estimate your project investment &amp; deposit.</h3>
-            </div>
-            <span class="mono">All prices in USD ($) · 7-day standard delivery</span>
-          </div>
-
-          <div class="est-grid">
-            <div class="est-controls">
-              <div>
-                <span class="mono" style="display:block;margin-bottom:8px">1. Project Type</span>
-                <div class="est-pills" role="group" aria-label="Choose project type">
-                  <button type="button" class="est-pill" data-svc="Business Website" data-usd="250" aria-pressed="true">Business Website</button>
-                  <button type="button" class="est-pill" data-svc="Landing Page" data-usd="150" aria-pressed="false">Landing Page</button>
-                  <button type="button" class="est-pill" data-svc="Event Website" data-usd="150" aria-pressed="false">Event Website</button>
-                  <button type="button" class="est-pill" data-svc="Birthday or Wedding Website" data-usd="150" aria-pressed="false">Birthday / Wedding</button>
-                  <button type="button" class="est-pill" data-svc="WhatsApp Store" data-usd="300" aria-pressed="false">WhatsApp Store</button>
-                  <button type="button" class="est-pill" data-svc="Shortlet Booking Website" data-usd="400" aria-pressed="false">Shortlet Booking</button>
-                </div>
-              </div>
-              <div>
-                <span class="mono" style="display:block;margin-bottom:8px">2. Scope Depth</span>
-                <div class="est-pills" role="group" aria-label="Choose scope depth">
-                  <button type="button" class="est-pill" data-mult="1" data-tier="Essential" aria-pressed="true">Essential (Single-page / Core)</button>
-                  <button type="button" class="est-pill" data-mult="1.4" data-tier="Standard" aria-pressed="false">Standard (Multi-section / Catalogue)</button>
-                  <button type="button" class="est-pill" data-mult="2" data-tier="Flagship" aria-pressed="false">Flagship (Full Custom Studio Build)</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="est-out">
-              <span class="mono" id="est-summary">Business Website · Essential</span>
-              <div class="est-price" id="est-price">$250 USD</div>
-              <div style="display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px">
-                <div><span style="color:var(--muted)">60% Upfront Deposit:</span> <strong id="est-dep" style="color:var(--text)">$150 USD</strong></div>
-                <div><span style="color:var(--muted)">40% Before Handover:</span> <strong id="est-bal" style="color:var(--text)">$100 USD</strong></div>
-                <div><span style="color:var(--muted)">Standard Delivery:</span> <strong style="color:var(--accent)">7 Days</strong></div>
-              </div>
-              <p class="muted" style="font-size:12.5px">Final quote is confirmed after Discovery. 60% deposit starts work; remaining 40% is payable upon completion before final delivery.</p>
-              <div class="row" style="padding-top:4px">
-                <a class="btn btn-primary btn-sm" id="est-wa" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20start%20a%20Business%20Website%20%28Essential%20%E2%80%94%20%24250%20USD%3A%20%24150%20deposit%2C%20%24100%20before%20handover%29." target="_blank" rel="noopener">Send on WhatsApp ↗</a>
-                <button type="button" class="text-link" id="est-fill">Use in form</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="terms-grid rv">
-          <div>
-            <span class="eyebrow">Payment Policy (60 / 40)</span>
-            <p>60% upfront deposit to commence work. The remaining 40% is payable upon project completion, before final delivery and file handover.</p>
-          </div>
-          <div>
-            <span class="eyebrow">Standard Delivery</span>
-            <p>Standard project delivery is 7 days once your brief, content, and 60% upfront deposit are confirmed.</p>
-          </div>
-          <div>
-            <span class="eyebrow">Domain &amp; Hosting</span>
-            <p>Custom domain registration and paid hosting are billed separately; we guide selection and complete setup.</p>
-          </div>
-          <div>
-            <span class="eyebrow">Ongoing Support</span>
-            <p>Optional post-launch care is available for content updates, new listings, and seasonal promotions.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 06 ABOUT AETHER TIMI ================= -->
-    <section id="about">
-      <div class="container founder-grid" id="founder">
-        <figure class="portrait-wrap rv">
-          <img src="assets/founder-portrait.webp" width="880" height="1100" alt="Timi, founder of Aether Timi" loading="lazy" decoding="async">
-          <figcaption class="portrait-cap">
-            <span class="mono">Founder &amp; Designer</span>
-            <span class="eyebrow">Timi · Nigeria</span>
-          </figcaption>
-        </figure>
-
-        <div class="founder-body rv">
-          <span class="eyebrow">About Aether Timi</span>
-          <h2>Independent studio craft, <em>built with intent.</em></h2>
-          <blockquote class="philosophy-quote">“Intelligently Crafted. Professionally Developed. Built to make an impression.”</blockquote>
-          <p class="muted">Aether Timi is an independent digital design and development studio founded by Timi in Nigeria, serving clients locally and internationally. Every project begins with clear creative direction—never a generic template—so your website reflects the real quality of your business, event, or personal brand.</p>
-          <div class="founder-pillars">
-            <div>
-              <span class="eyebrow">Design &amp; Technical Craft</span>
-              <p>Editorial typography, disciplined spacing, and clean, fast-loading frontend code built for real-world devices.</p>
-            </div>
-            <div>
-              <span class="eyebrow">Intelligent Workflow &amp; QA</span>
-              <p>Modern intelligent tools support our research and engineering pace, while every layout, interaction, and line of code is art-directed and tested by hand.</p>
-            </div>
-          </div>
-          <div class="row" style="padding-top:8px">
-            <a class="btn btn-primary" href="#contact">Discuss Your Project ↗</a>
-            <button type="button" class="text-link" id="faq-inline-open">Read Studio FAQ</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 07 CONTACT & QUESTIONNAIRE ================= -->
-    <section id="contact">
-      <div class="container">
-        <div class="sec-head rv">
-          <span class="eyebrow">Start a Project</span>
-          <h2>Tell us what you are building, <em>and let's shape it properly.</em></h2>
-          <p>Use the quick project questionnaire below to assemble a brief, or reach out directly via WhatsApp or the enquiry form.</p>
-        </div>
-
-        <!-- Preserved 4-Step Project Questionnaire -->
-        <div class="quiz-box rv" id="quiz">
-          <div class="row" style="justify-content:space-between">
-            <div>
-              <span class="eyebrow">Project Questionnaire</span>
-              <h3 style="margin-top:4px">Build your project brief in four steps.</h3>
-            </div>
-            <span class="mono" id="qz-count" aria-live="polite">Step 1 of 4</span>
-          </div>
-          <div class="qz-prog" aria-hidden="true"><span id="qz-bar"></span></div>
-
-          <div id="qz-steps">
-            <fieldset class="qz-set" data-step="1" data-name="svc">
-              <legend class="qz-q">Which service do you need?</legend>
-              <div class="qz-opts">
-                <label class="qz-opt"><input type="radio" name="qz_svc" value="Business Website"><span>Business Website</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_svc" value="Landing Page"><span>Landing Page</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_svc" value="Event Website"><span>Event Website</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_svc" value="Birthday or Wedding Website"><span>Birthday or Wedding Website</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_svc" value="WhatsApp Store"><span>WhatsApp Store</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_svc" value="Shortlet Booking Website"><span>Shortlet Booking Website</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="qz-set" hidden data-step="2" data-name="tl">
-              <legend class="qz-q">What is your target timeline?</legend>
-              <div class="qz-opts">
-                <label class="qz-opt"><input type="radio" name="qz_tl" value="Standard 7-day delivery"><span>Standard 7-day delivery</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_tl" value="Within 2–4 weeks"><span>Within 2–4 weeks</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_tl" value="In 1–3 months"><span>In 1–3 months</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_tl" value="Planning ahead"><span>Planning ahead</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="qz-set" hidden data-step="3" data-name="st">
-              <legend class="qz-q">Which visual direction fits best?</legend>
-              <div class="qz-opts">
-                <label class="qz-opt"><input type="radio" name="qz_st" value="Minimal & Editorial"><span>Minimal &amp; Editorial</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_st" value="Warm & Celebratory"><span>Warm &amp; Celebratory</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_st" value="Bold & Contemporary"><span>Bold &amp; Contemporary</span></label>
-                <label class="qz-opt"><input type="radio" name="qz_st" value="Open to studio direction"><span>Open to studio direction</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="qz-set" hidden data-step="4" data-name="ex">
-              <legend class="qz-q">Any additional features? (Optional)</legend>
-              <div class="qz-opts">
-                <label class="qz-opt"><input type="checkbox" name="qz_ex" value="Photo gallery"><span>Photo gallery</span></label>
-                <label class="qz-opt"><input type="checkbox" name="qz_ex" value="WhatsApp order / booking flow"><span>WhatsApp order / booking flow</span></label>
-                <label class="qz-opt"><input type="checkbox" name="qz_ex" value="Domain & hosting setup"><span>Domain &amp; hosting setup</span></label>
-                <label class="qz-opt"><input type="checkbox" name="qz_ex" value="RSVP or countdown"><span>RSVP or countdown</span></label>
-                <label class="qz-opt"><input type="checkbox" name="qz_ex" value="Ongoing support"><span>Ongoing support</span></label>
-              </div>
-            </fieldset>
-
-            <p class="form-error" id="qz-err" role="alert" hidden style="margin-top:12px">Please select an option to continue.</p>
-            <div class="qz-nav">
-              <button class="btn btn-outline btn-sm" type="button" id="qz-back" hidden>← Back</button>
-              <button class="btn btn-primary btn-sm" type="button" id="qz-next">Next →</button>
-            </div>
-          </div>
-
-          <div id="qz-res" hidden>
-            <span class="eyebrow">Prepared Brief</span>
-            <ul class="qz-chips" id="qz-chips"></ul>
-            <div class="row">
-              <button class="btn btn-primary btn-sm" type="button" id="qz-use">Fill into Enquiry Form</button>
-              <a class="btn btn-outline btn-sm" id="qz-wa" href="#" target="_blank" rel="noopener">Send Brief on WhatsApp ↗</a>
-              <button class="text-link" type="button" id="qz-restart">Start over</button>
-            </div>
-            <p class="form-status" id="qz-note" role="status" aria-live="polite" hidden style="margin-top:10px">Brief added to the enquiry form below.</p>
-          </div>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-channels rv">
-            <a class="channel-link" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener">
-              <span><small>WhatsApp (Fastest)</small><strong>+234 813 934 2375</strong></span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a class="channel-link" href="mailto:aethertimi@gmail.com?subject=Project%20Enquiry%20-%20Aether%20Timi">
-              <span><small>Email</small><strong>aethertimi@gmail.com</strong></span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <p class="muted" style="font-size:14.5px;padding-top:6px">Every enquiry is answered personally by Timi. Standard delivery is 7 days, with a 60% upfront deposit and 40% due upon completion before final handover (all pricing in USD).</p>
-            <div class="row" style="padding-top:6px">
-              <a class="text-link" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener">GitHub</a>
-              <a class="text-link" href="https://x.com/AetherTimi" target="_blank" rel="noopener">X</a>
-              <a class="text-link" href="https://www.tiktok.com/@aethertimi" target="_blank" rel="noopener">TikTok</a>
-            </div>
-          </div>
-
-          <form class="form-box rv" id="project-form" novalidate>
-            <h3>Project Enquiry Form</h3>
-            <div class="field"><label for="f-name">Your Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="f-email">Your Email (required for email reply)</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
-            <div class="field">
-              <label for="f-service">Service Needed</label>
-              <select id="f-service" name="service">
-                <option value="Business Website">Business Website</option>
-                <option value="Landing Page">Landing Page</option>
-                <option value="Event Website">Event Website</option>
-                <option value="Birthday or Wedding Website">Birthday or Wedding Website</option>
-                <option value="WhatsApp Store">WhatsApp Store</option>
-                <option value="Shortlet Booking Website">Shortlet Booking Website</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-pkg">Estimated Scope (USD)</label>
-              <select id="f-pkg" name="package">
-                <option value="Essential — From $150 USD">Essential — From $150 USD ($90 deposit / $60 balance)</option>
-                <option value="Standard — From $250 USD">Standard — From $250 USD ($150 deposit / $100 balance)</option>
-                <option value="Flagship / Store / Shortlet — From $400 USD">Flagship / Store / Shortlet — From $400 USD ($240 deposit / $160 balance)</option>
-                <option value="Custom USD Quotation">Custom USD Quotation — advise me</option>
-              </select>
-            </div>
-            <div class="field"><label for="f-msg">About Your Project</label><textarea id="f-msg" name="message" required placeholder="Share your business, event or occasion, target launch date, and any references you like."></textarea></div>
-            <p class="muted" style="font-size:12.5px">Payment terms: <strong>60% upfront deposit</strong> to begin work, and <strong>40% upon completion</strong> before final delivery &amp; handover. Standard delivery: <strong>7 days</strong>.</p>
-            <div class="row">
-              <button class="btn btn-primary" type="submit">Send on WhatsApp ↗</button>
-              <button class="btn btn-outline" type="button" id="send-email">Send by Email</button>
-            </div>
-            <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="form-error" role="alert" hidden>Please add your name and a short project note before sending.</p>
-            <p class="form-status" role="status" aria-live="polite" hidden></p>
-          </form>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener">Message on WhatsApp ↗</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container foot-grid">
-      <div class="foot-top">
-        <a class="brand" href="#home" aria-label="Aether Timi — back to top">
-          <img class="logo-dark" src="assets/logo-mark-on-dark.svg" width="32" height="32" alt="" loading="lazy">
-          <img class="logo-light" src="assets/logo-mark.svg" width="32" height="32" alt="" loading="lazy">
-          <span class="brand-text">Aether Timi</span>
-        </a>
-        <p class="muted" style="font-size:14px">Intelligently Crafted. Professionally Developed. Built to make an impression.</p>
-        <button type="button" class="btn btn-outline btn-sm" data-open-editions>Switch Edition (8 Styles) ↗</button>
-      </div>
-      <div class="foot-bottom">
-        <span>&copy; <span id="year">2026</span> Aether Timi. All rights reserved.</span>
-        <div class="row" style="gap:20px">
-          <a href="#services">Services</a>
-          <a href="#work">Selected Work</a>
-          <a href="#approach">Our Approach</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#contact" id="faq-link">FAQ</a>
-          <a href="/privacy">Privacy</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/">
+            <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="30" height="30" alt="">
+            <img class="logo-light" src="/assets/logo-mark.svg" width="30" height="30" alt="">
+            <span class="brand-wordmark">Aether Timi</span>
+          </a>
+          <p class="muted" style="margin-top:14px;max-width:38ch;font-size:14.5px">
+            An Independent Digital Design &amp; Development Studio. Intelligently Crafted. Professionally Developed. Built to make an impression.
+          </p>
         </div>
+        <div>
+          <p class="footer-col-title">Studio</p>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/services">Services &amp; Pricing</a>
+            <a href="/work">Work &amp; Case Studies</a>
+            <a href="/about">About &amp; Founder</a>
+            <a href="/contact">Start a Project</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">Connect &amp; Archive</p>
+          <div class="footer-nav">
+            <a href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp (+234 813 934 2375)</a>
+            <a href="mailto:aethertimi@gmail.com">aethertimi@gmail.com</a>
+            <a href="/privacy">Privacy Policy</a>
+            <button type="button" data-open-editions>Visual Style Editions (8) ↗</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Aether Timi. All rights reserved.</span>
+        <span>Nigeria · Serving clients worldwide · All pricing in USD</span>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Sticky Thumb-Zone CTA -->
-  <div class="mob-cta" aria-label="Quick actions">
-    <a class="mc-sec" href="#pricing">Pricing</a>
-    <a class="mc-pri" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20start%20a%20project." target="_blank" rel="noopener">Start on WhatsApp ↗</a>
-  </div>
-
-  <!-- FAQ Modal -->
-  <div class="pv" id="fq" role="dialog" aria-modal="true" aria-labelledby="fq-title" hidden>
-    <div class="pv-back" data-close></div>
-    <div class="pv-box fq-box">
-      <div class="pv-bar"><strong id="fq-title">Frequently Asked Questions</strong><button class="pv-x" type="button" data-close aria-label="Close FAQ">&times;</button></div>
-      <div class="fq-body">
-        <details class="faq-item" open><summary>What is the standard delivery timeline?</summary><p>Standard delivery is 7 days once your project brief, content, and 60% upfront deposit are confirmed. Larger custom builds receive a clear milestone schedule upfront.</p></details>
-        <details class="faq-item"><summary>How does the 60 / 40 payment structure work?</summary><p>All projects are priced in USD. A 60% upfront deposit is required to start work, and the remaining 40% balance is payable upon project completion before final delivery and file handover.</p></details>
-        <details class="faq-item"><summary>What do you need from me to begin?</summary><p>Your goals, target launch date, brand colours or visual references, and any copy or photos you want included. For businesses, stores, or shortlets, add your logo and product or property details.</p></details>
-        <details class="faq-item"><summary>Are domain registration and hosting included?</summary><p>Custom domain registration and paid hosting are billed separately so they stay registered directly in your name. We guide provider selection and handle complete setup.</p></details>
-        <details class="faq-item"><summary>Who owns the website, and do you work internationally?</summary><p>You own 100% of your website files and content upon completion and final balance payment. We work with clients worldwide in USD via WhatsApp and email.</p></details>
-      </div>
-    </div>
-  </div>
-
-  <!-- Interactive Live Preview Modal -->
-  <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-title" hidden>
-    <div class="pv-back" data-close></div>
-    <div class="pv-box">
-      <div class="pv-bar">
-        <strong id="pv-title">Live Preview</strong>
-        <div class="pv-seg" role="group" aria-label="Preview viewport">
-          <button type="button" data-dev="phone" aria-pressed="true">Phone</button>
-          <button type="button" data-dev="desk" aria-pressed="false">Desktop</button>
-        </div>
-        <a class="text-link" id="pv-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-        <button class="pv-x" type="button" data-close aria-label="Close preview">&times;</button>
-      </div>
-      <div class="pv-case">
-        <span id="pv-cat">Studio Demo</span>
-        <a class="btn btn-primary btn-sm" id="pv-build" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20build%20a%20similar%20website." target="_blank" rel="noopener">Start a Similar Project ↗</a>
-      </div>
-      <div class="pv-stage">
-        <div class="pv-frame" data-dev="phone">
-          <iframe id="pv-if" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer"></iframe>
-        </div>
-      </div>
-      <p class="pv-hint">If a preview takes a moment to load, use "Open in new tab" above.</p>
-    </div>
-  </div>
-
-  <script>
-  (function () {
-    var $ = function (s, c) { return (c || document).querySelector(s); };
-    var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-    var root = document.documentElement;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var WA = '2348139342375', EMAIL = 'aethertimi@gmail.com', FORMSPREE = 'https://formspree.io/f/moedbbyq';
-
-    var yr = $('#year');
-    if (yr) yr.textContent = new Date().getFullYear();
-
-    /* Theme toggle */
-    var themeBtn = $('#themeBtn'), themeMeta = $('meta[name="theme-color"]');
-    function applyTheme(mode) {
-      root.setAttribute('data-theme', mode);
-      if (themeMeta) themeMeta.setAttribute('content', mode === 'light' ? '#FAF7F2' : '#12100E');
-      if (themeBtn) {
-        var next = mode === 'light' ? 'dark' : 'light';
-        themeBtn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-      }
-    }
-    applyTheme(root.getAttribute('data-theme') || 'dark');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        applyTheme(next);
-        try { localStorage.setItem('aether-theme', next); } catch (e) {}
-      });
-    }
-
-    /* Mobile navigation */
-    var menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
-    function closeMenu() {
-      if (!navLinks || !menuBtn) return;
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }
-    if (menuBtn && navLinks) {
-      menuBtn.addEventListener('click', function () {
-        var open = navLinks.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', String(open));
-      });
-      $$('a', navLinks).forEach(function (a) { a.addEventListener('click', closeMenu); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-    }
-
-    /* Scroll progress + floating mobile CTA visibility */
-    var prog = $('#progress'), hide = { contact: false, footer: false }, raf = 0;
-    function onScroll() {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var h = root.scrollHeight - window.innerHeight;
-        if (prog) prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
-        root.classList.toggle('floats-off', window.scrollY < 420 || hide.contact || hide.footer);
-      });
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    if ('IntersectionObserver' in window) {
-      [['contact', $('#contact')], ['footer', $('footer')]].forEach(function (p) {
-        if (p[1]) new IntersectionObserver(function (es) { hide[p[0]] = es[0].isIntersecting; onScroll(); }).observe(p[1]);
-      });
-    }
-    onScroll();
-
-    /* Scroll reveal */
-    var rvEls = $$('.rv');
-    if (reduce || !('IntersectionObserver' in window)) {
-      rvEls.forEach(function (e) { e.classList.add('in'); });
-    } else {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-      rvEls.forEach(function (e) { io.observe(e); });
-    }
-
-    /* Hero live showcase rotator & tab selector */
-    var demos = [
-      { url: 'https://birthday-website-nine-coral.vercel.app/', name: 'Burgundy & Rose-Gold Birthday', tag: 'Studio Demo · 01', kind: 'Studio Demo · Celebration' },
-      { url: 'https://aethertimi-ctrl.github.io/ET-ET-SALON/', name: 'ET ET Mobile Salon', tag: 'Studio Demo · 02', kind: 'Studio Demo · Beauty & Grooming' },
-      { url: 'https://rave-template.vercel.app/', name: 'iRave, the Oblee Edition', tag: 'Studio Demo · 03', kind: 'Studio Demo · Events' },
-      { url: 'https://aethertimi-ctrl.github.io/Aether-Shortlets/', name: 'Aether Stays — Managed Shortlets', tag: 'Studio Build · 04', kind: 'Studio Build · Shortlet Hospitality' }
-    ];
-    var slides = $$('.hs-slide'), tabs = $$('.hero-tab'), hsOpen = $('#hs-open'), hsName = $('#hs-name'), hsTag = $('#hs-tag');
-    var curSlide = 0, slideTimer = null, manual = false;
-    function showSlide(n) {
-      curSlide = (n + demos.length) % demos.length;
-      slides.forEach(function (s, k) { s.classList.toggle('on', k === curSlide); });
-      tabs.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === curSlide)); });
-      if (hsName) hsName.textContent = demos[curSlide].name;
-      if (hsTag) hsTag.textContent = demos[curSlide].tag;
-    }
-    tabs.forEach(function (b) {
-      b.addEventListener('click', function () {
-        manual = true; clearTimeout(slideTimer);
-        showSlide(parseInt(b.getAttribute('data-slide'), 10) || 0);
-      });
-    });
-    function tickSlide() {
-      clearTimeout(slideTimer);
-      if (reduce || manual || document.hidden) return;
-      slideTimer = setTimeout(function () { showSlide(curSlide + 1); tickSlide(); }, 4800);
-    }
-    document.addEventListener('visibilitychange', tickSlide);
-    tickSlide();
-
-    /* Live Preview Modal (#pv) */
-    var pv = $('#pv'), pvIf = $('#pv-if'), pvTitle = $('#pv-title'), pvOpen = $('#pv-open'), pvCat = $('#pv-cat'), pvBuild = $('#pv-build'), pvFrame = $('.pv-frame', pv), pvLast = null;
-    function setDev(d) {
-      if (!pvFrame) return;
-      pvFrame.setAttribute('data-dev', d);
-      $$('.pv-seg button', pv).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dev') === d)); });
-    }
-    function openPreview(url, name, kind, trigger) {
-      if (!pv) return;
-      pvLast = trigger;
-      pvTitle.textContent = name;
-      pvOpen.href = url;
-      if (pvCat) pvCat.textContent = kind || 'Studio Demo';
-      if (pvBuild) pvBuild.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Aether Timi, I viewed "' + name + '" and would like to start a similar website project.');
-      setDev('phone');
-      pvIf.src = url;
-      pv.hidden = false;
-      root.style.overflow = 'hidden';
-      $('.pv-x', pv).focus();
-    }
-    function closePreview() {
-      if (!pv || pv.hidden) return;
-      pv.hidden = true;
-      pvIf.src = 'about:blank';
-      root.style.overflow = '';
-      if (pvLast && pvLast.focus) pvLast.focus();
-    }
-    if (hsOpen) {
-      var launchHero = function () { var d = demos[curSlide]; openPreview(d.url, d.name, d.kind, hsOpen); };
-      hsOpen.addEventListener('click', launchHero);
-      hsOpen.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launchHero(); } });
-    }
-    $$('.pv-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        openPreview(b.getAttribute('data-pv'), b.getAttribute('data-name') || 'Live Preview', b.getAttribute('data-kind') || 'Studio Demo', b);
-      });
-    });
-    if (pv) {
-      $$('.pv-seg button', pv).forEach(function (b) { b.addEventListener('click', function () { setDev(b.getAttribute('data-dev')); }); });
-      $$('[data-close]', pv).forEach(function (b) { b.addEventListener('click', closePreview); });
-    }
-
-    /* FAQ Modal (#fq) */
-    var fq = $('#fq'), fqLast = null;
-    function openFaq(from) {
-      if (!fq) return;
-      fqLast = from;
-      fq.hidden = false;
-      root.style.overflow = 'hidden';
-      $('.pv-x', fq).focus();
-    }
-    function closeFaq() {
-      if (!fq || fq.hidden) return;
-      fq.hidden = true;
-      root.style.overflow = '';
-      if (fqLast && fqLast.focus) fqLast.focus();
-    }
-    ['#faq-link', '#faq-inline-open'].forEach(function (sel) {
-      var el = $(sel);
-      if (el) el.addEventListener('click', function (e) { e.preventDefault(); openFaq(el); });
-    });
-    if (fq) $$('[data-close]', fq).forEach(function (b) { b.addEventListener('click', closeFaq); });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closePreview(); closeFaq(); }
-    });
-
-    /* Before / After Draggable Studio Comparison */
-    var baStage = $('#ba-stage'), baRange = $('#ba-range');
-    if (baStage && baRange) {
-      var updBa = function () { baStage.style.setProperty('--pos', baRange.value + '%'); };
-      baRange.addEventListener('input', updBa);
-      updBa();
-    }
-
-    /* Interactive USD Scope & 60/40 Payment Estimator */
-    var estBox = $('#estimator');
-    if (estBox) {
-      var svc = 'Business Website', usd = 250, mult = 1, tier = 'Essential';
-      var estSum = $('#est-summary'), estPr = $('#est-price'), estDep = $('#est-dep'), estBal = $('#est-bal'), estWa = $('#est-wa'), estFill = $('#est-fill');
-      function fmtUsd(v) { return '$' + v.toLocaleString('en-US') + ' USD'; }
-      function updEst() {
-        var total = Math.max(150, Math.round((usd * mult) / 10) * 10);
-        var dep = Math.round(total * 0.6);
-        var bal = total - dep;
-        if (estSum) estSum.textContent = svc + ' · ' + tier;
-        if (estPr) estPr.textContent = fmtUsd(total);
-        if (estDep) estDep.textContent = fmtUsd(dep);
-        if (estBal) estBal.textContent = fmtUsd(bal);
-        var msg = 'Hello Aether Timi, I used your USD scope estimator:\nService: ' + svc + '\nScope: ' + tier + '\nEstimated Total: ' + fmtUsd(total) + '\n60% Upfront Deposit: ' + fmtUsd(dep) + '\n40% Completion Balance: ' + fmtUsd(bal) + '\nDelivery: 7 days standard';
-        if (estWa) estWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-      }
-      $$('[data-svc]', estBox).forEach(function (b) {
-        b.addEventListener('click', function () {
-          svc = b.getAttribute('data-svc');
-          usd = parseInt(b.getAttribute('data-usd'), 10) || 150;
-          $$('[data-svc]', estBox).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          updEst();
-        });
-      });
-      $$('[data-mult]', estBox).forEach(function (b) {
-        b.addEventListener('click', function () {
-          mult = parseFloat(b.getAttribute('data-mult')) || 1;
-          tier = b.getAttribute('data-tier') || 'Essential';
-          $$('[data-mult]', estBox).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          updEst();
-        });
-      });
-      if (estFill) {
-        estFill.addEventListener('click', function () {
-          var sel = $('#f-service'), pkg = $('#f-pkg'), msgEl = $('#f-msg');
-          var total = Math.max(150, Math.round((usd * mult) / 10) * 10);
-          var dep = Math.round(total * 0.6), bal = total - dep;
-          if (sel) sel.value = svc;
-          if (pkg) pkg.value = total >= 400 ? 'Flagship / Store / Shortlet — From $400 USD' : (total >= 250 ? 'Standard — From $250 USD' : 'Essential — From $150 USD');
-          if (msgEl) msgEl.value = 'Estimated Scope: ' + svc + ' — ' + tier + ' (' + fmtUsd(total) + ' | 60% deposit: ' + fmtUsd(dep) + ', 40% before handover: ' + fmtUsd(bal) + ', 7-day standard delivery)\n\n';
-          $('#project-form').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-          $('#f-name').focus();
-        });
-      }
-      updEst();
-    }
-
-    /* Project Questionnaire (#quiz) */
-    var qBox = $('#quiz');
-    if (qBox) {
-      var sets = $$('.qz-set', qBox), bar = $('#qz-bar'), back = $('#qz-back'), next = $('#qz-next'), cnt = $('#qz-count'), qErr = $('#qz-err'), res = $('#qz-res'), stepsEl = $('#qz-steps'), chips = $('#qz-chips'), note = $('#qz-note');
-      var cur = 0, autoTimer = null, navKey = false, LABEL = { svc: 'Service', tl: 'Timeline', st: 'Direction', ex: 'Extras' };
-      function picked(s) { return $$('input:checked', s); }
-      function clearAuto() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
-      function smoothTo(el) {
-        if (!el || !el.scrollIntoView) return;
-        requestAnimationFrame(function () {
-          el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-        });
-      }
-      function nextUnanswered(from) {
-        for (var j = from + 1; j < sets.length; j++) {
-          if (!picked(sets[j]).length) return j;
-        }
-        return Math.min(from + 1, sets.length - 1);
-      }
-      function renderQ() {
-        sets.forEach(function (s, i) { s.hidden = i !== cur; });
-        bar.style.width = ((cur + 1) / sets.length * 100) + '%';
-        back.hidden = cur === 0;
-        next.textContent = cur === sets.length - 1 ? 'Build Brief →' : 'Next →';
-        cnt.textContent = 'Step ' + (cur + 1) + ' of ' + sets.length;
-      }
-      function buildQ() {
-        var lines = [], items = [];
-        sets.forEach(function (s) {
-          var p = picked(s), n = s.getAttribute('data-name'), vals = p.map(function (i) { return i.value; });
-          lines.push(LABEL[n] + ': ' + (vals.length ? vals.join(', ') : 'None'));
-          vals.forEach(function (v) { items.push(v); });
-        });
-        return { text: lines.join('\n'), items: items };
-      }
-      qBox.addEventListener('pointerdown', function () { navKey = false; });
-      qBox.addEventListener('keydown', function (e) {
-        navKey = (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight');
-      });
-      next.addEventListener('click', function () {
-        clearAuto();
-        if (cur < 3 && !picked(sets[cur]).length) { qErr.hidden = false; return; }
-        qErr.hidden = true;
-        if (cur === sets.length - 1) {
-          var b = buildQ();
-          stepsEl.hidden = true; res.hidden = false; note.hidden = true;
-          chips.innerHTML = b.items.map(function (v) { return '<li>' + v + '</li>'; }).join('');
-          $('#qz-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Aether Timi, here is my project brief:\n' + b.text);
-          smoothTo(res);
-          return;
-        }
-        cur++; renderQ(); smoothTo(sets[cur]);
-      });
-      back.addEventListener('click', function () {
-        clearAuto(); qErr.hidden = true;
-        if (cur > 0) { cur--; renderQ(); smoothTo(sets[cur]); }
-      });
-      qBox.addEventListener('change', function (e) {
-        qErr.hidden = true;
-        clearAuto();
-        var input = e.target;
-        if (!input || input.tagName !== 'INPUT' || navKey) return;
-        var setEl = input.closest && input.closest('.qz-set');
-        var stepIdx = setEl ? sets.indexOf(setEl) : -1;
-        if (stepIdx !== cur) return;
-        if (stepIdx < sets.length - 1 && input.type === 'radio') {
-          var targetIdx = nextUnanswered(stepIdx);
-          autoTimer = setTimeout(function () {
-            autoTimer = null;
-            if (cur !== stepIdx || !picked(sets[stepIdx]).length) return;
-            cur = targetIdx;
-            renderQ();
-            smoothTo(sets[cur]);
-          }, 340);
-        } else if (stepIdx === sets.length - 1) {
-          autoTimer = setTimeout(function () {
-            autoTimer = null;
-            if (cur === sets.length - 1 && !stepsEl.hidden) smoothTo(next);
-          }, 420);
-        }
-      });
-      $('#qz-restart').addEventListener('click', function () {
-        clearAuto();
-        $$('input', qBox).forEach(function (i) { i.checked = false; });
-        cur = 0; res.hidden = true; stepsEl.hidden = false; renderQ();
-        smoothTo(qBox);
-      });
-      $('#qz-use').addEventListener('click', function () {
-        clearAuto();
-        var b = buildQ(), svc = picked(sets[0])[0], sel = $('#f-service'), msg = $('#f-msg');
-        if (svc && sel) sel.value = svc.value;
-        msg.value = 'Project Brief:\n' + b.text + '\n\n';
-        note.hidden = false;
-        $('#project-form').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-        $('#f-name').focus();
-      });
-      renderQ();
-    }
-
-    /* Contact Form (WhatsApp + Formspree Email) */
-    var form = $('#project-form');
-    if (form) {
-      var err = $('.form-error', form), status = $('.form-status', form), emailBtn = $('#send-email');
-      function buildForm() {
-        var d = new FormData(form), n = String(d.get('name') || '').trim(), sv = String(d.get('service') || ''), pk = String(d.get('package') || ''), m = String(d.get('message') || '').trim();
-        return { ok: !!(n && m), service: sv, text: 'Hello Aether Timi, my name is ' + n + '.\nService: ' + sv + '\nScope: ' + pk + '\n\n' + m };
-      }
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var b = buildForm();
-        err.hidden = b.ok;
-        if (b.ok) window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(b.text), '_blank', 'noopener');
-      });
-      emailBtn.addEventListener('click', function () {
-        var b = buildForm();
-        err.hidden = b.ok; status.hidden = true;
-        if (!b.ok) return;
-        var addr = String(new FormData(form).get('email') || '').trim();
-        if (!addr || !$('#f-email').checkValidity()) {
-          status.textContent = 'Please enter a valid email address so we can reply.';
-          status.className = 'form-status bad'; status.hidden = false;
-          $('#f-email').focus(); return;
-        }
-        var orig = emailBtn.textContent;
-        emailBtn.disabled = true; emailBtn.textContent = 'Sending...';
-        var data = new FormData(form);
-        data.append('_subject', 'Project Enquiry: ' + b.service);
-        fetch(FORMSPREE, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-          .then(function (r) {
-            if (!r.ok) throw new Error(r.status);
-            form.reset();
-            status.textContent = 'Enquiry sent! Timi will reply to ' + addr + ' shortly.';
-            status.className = 'form-status'; status.hidden = false;
-          })
-          .catch(function () {
-            status.className = 'form-status bad';
-            status.innerHTML = 'Could not send directly. <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Project Enquiry: ' + b.service) + '&body=' + encodeURIComponent(b.text) + '" style="text-decoration:underline">Open in your email app instead</a>.';
-            status.hidden = false;
-          })
-          .then(function () { emailBtn.disabled = false; emailBtn.textContent = orig; });
-      });
-    }
-  })();
-  </script>
-  <script src="/assets/core.js" defer></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>

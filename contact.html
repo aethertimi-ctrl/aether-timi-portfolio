@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0E0D">
+  <title>Start a Project &amp; Contact — Aether Timi Studio</title>
+  <meta name="description" content="Start your website or digital experience project with Aether Timi. Complete our interactive conditional project brief or message directly on WhatsApp or email. 7-day standard delivery, 60/40 USD terms.">
+  <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/contact">
+  <meta property="og:title" content="Start a Project &amp; Contact — Aether Timi Studio">
+  <meta property="og:description" content="Interactive project onboarding questionnaire and direct contact channels for Aether Timi Studio. Priced in USD with 7-day standard delivery.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/contact">
+  <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AetherTimi">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('aether-theme'); } catch (e) {}
+      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      var active = t === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', active);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Aether Timi — Home">
+        <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="32" height="32" alt="">
+        <img class="logo-light" src="/assets/logo-mark.svg" width="32" height="32" alt="">
+        <span class="brand-wordmark">Aether Timi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/contact" aria-current="page">Contact</a>
+        <a class="btn btn-primary nav-mobile-cta" href="#project-quiz">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to light theme" title="Switch to light theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desk" href="#project-quiz">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">Start a Project</p>
+          <h1>Tell us what you are building, <em>and let’s shape it properly.</em></h1>
+        </div>
+        <div>
+          <p class="lead">
+            Use the guided project questionnaire below to generate a structured brief in under two minutes, or reach the studio directly via WhatsApp or email.
+          </p>
+          <p class="mono" style="margin-top:14px;color:var(--accent)">Standard Delivery: 7 Days · 60% Upfront Deposit · Priced in USD</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- UPGRADED INTERACTIVE CONDITIONAL QUESTIONNAIRE -->
+        <div class="quiz-card" id="project-quiz" aria-labelledby="quiz-heading">
+          <div class="quiz-top">
+            <div>
+              <span class="mono" style="color:var(--accent)">Interactive Project Onboarding</span>
+              <h2 id="quiz-heading" style="font-size:clamp(24px,2.8vw,34px);margin-top:4px">Guided Project Brief</h2>
+            </div>
+            <span class="mono" id="qz-count" aria-live="polite">Step 1 of 5</span>
+          </div>
+
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-bar" id="qz-bar"></div>
+          </div>
+
+          <div id="qz-steps-wrap">
+            <!-- Step 1: Service Category -->
+            <fieldset class="quiz-step" data-required-radio="qz_cat">
+              <legend>1. Which service category fits your project?</legend>
+              <p class="quiz-step-sub">Selecting an option automatically advances and tailors the next question to your category.</p>
+              <div class="quiz-options">
+                <label class="qz-opt">
+                  <input type="radio" name="qz_cat" value="Business Websites">
+                  <span><div>Business Websites<small>Corporate, landing page, or personal brand</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_cat" value="E-commerce & WhatsApp Stores">
+                  <span><div>E-commerce &amp; WhatsApp Stores<small>Digital storefront, catalogue, or WhatsApp ordering</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_cat" value="Event & Celebration Websites">
+                  <span><div>Event &amp; Celebration Websites<small>Birthday, wedding, concert, or RSVP hub</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_cat" value="Digital Experiences">
+                  <span><div>Digital Experiences<small>Shortlet booking, interactive campaign, or bespoke build</small></div></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Conditional Category Question -->
+            <fieldset class="quiz-step" data-required-radio="qz_detail" hidden>
+              <legend id="qz-cond-legend">2. Tell us a little more about your goal</legend>
+              <p class="quiz-step-sub" id="qz-cond-sub">Tailored to your selected service category.</p>
+              <div class="quiz-options" id="qz-cond-opts"></div>
+            </fieldset>
+
+            <!-- Step 3: Package Level (USD) -->
+            <fieldset class="quiz-step" data-required-radio="qz_pkg" hidden>
+              <legend>3. Which USD package aligns best with your scope?</legend>
+              <p class="quiz-step-sub">All packages use a 60% upfront deposit to start work and 40% upon completion before handover.</p>
+              <div class="quiz-options">
+                <label class="qz-opt">
+                  <input type="radio" name="qz_pkg" value="Essential ($150 USD)">
+                  <span><div>Essential — $150 USD<small>$90 upfront deposit · $60 before handover</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_pkg" value="Professional ($250 USD)">
+                  <span><div>Professional — $250 USD<small>$150 upfront deposit · $100 before handover</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_pkg" value="Signature ($400+ USD)">
+                  <span><div>Signature — $400+ USD<small>Bespoke scope · 60% / 40% split</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_pkg" value="Not sure yet — recommend best USD package">
+                  <span><div>Recommend the best fit<small>We will advise transparently during discovery</small></div></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 4: Timeline -->
+            <fieldset class="quiz-step" data-required-radio="qz_tl" hidden>
+              <legend>4. What is your target timeline?</legend>
+              <p class="quiz-step-sub">Our standard delivery timeline is 7 days once brief, content, and 60% deposit are confirmed.</p>
+              <div class="quiz-options">
+                <label class="qz-opt">
+                  <input type="radio" name="qz_tl" value="Standard 7-day delivery">
+                  <span><div>Standard 7-day delivery<small>Ready to start immediately</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_tl" value="Within 2–4 weeks">
+                  <span><div>Within 2–4 weeks<small>Finalising copy or photography</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_tl" value="In 1–3 months">
+                  <span><div>In 1–3 months<small>Upcoming launch or event date</small></div></span>
+                </label>
+                <label class="qz-opt">
+                  <input type="radio" name="qz_tl" value="Flexible — agree during consultation">
+                  <span><div>Flexible timeline<small>Agree milestones during consultation</small></div></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 5: Name & Optional Notes -->
+            <fieldset class="quiz-step" hidden>
+              <legend>5. Who should we prepare this brief for?</legend>
+              <p class="quiz-step-sub">Add your name or brand and any quick context before reviewing your summary.</p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="qz-client-name">Your Name or Brand *</label>
+                  <input id="qz-client-name" type="text" placeholder="e.g. Ada / Studio Aura" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="qz-notes">Optional Notes (Pages, references, launch date)</label>
+                  <input id="qz-notes" type="text" placeholder="e.g. Need WhatsApp booking + dark aesthetic">
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="form-msg err" id="qz-err" role="alert" hidden></p>
+
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="qz-back" hidden>← Back</button>
+              <button type="button" class="btn btn-primary btn-sm" id="qz-next" style="margin-left:auto">Continue →</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Summary Output -->
+          <div id="qz-result" hidden>
+            <span class="mono" style="color:var(--ok)">Project Brief Prepared</span>
+            <h3 style="margin-top:6px">Review &amp; Send Your Brief</h3>
+            <p class="muted" style="font-size:14.5px;margin-top:6px">
+              Everything is formatted cleanly below. Submit straight to WhatsApp for the fastest reply, or copy it into the email form below.
+            </p>
+            <div class="quiz-summary-grid" id="qz-summary-grid"></div>
+            <div class="cta-row">
+              <a class="btn btn-primary" id="qz-wa" href="#" target="_blank" rel="noopener">Submit Brief via WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
+              <button type="button" class="btn btn-secondary" id="qz-use">Fill into Email Form ↓</button>
+              <button type="button" class="btn btn-ghost" id="qz-restart">Start Over</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIRECT CHANNELS & PROJECT ENQUIRY FORM -->
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow">Direct Studio Channels</p>
+            <h2>Prefer to message <em>directly?</em></h2>
+            <p class="muted" style="margin:14px 0 26px">
+              Every enquiry is answered personally by Timi. Standard delivery is 7 days, priced in USD with a 60% upfront deposit and 40% upon completion before handover.
+            </p>
+
+            <a class="channel-card" href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener">
+              <div>
+                <span class="mono">Fastest Response · WhatsApp</span>
+                <strong style="display:block;font-size:17px;font-weight:500;margin-top:2px">+234 813 934 2375</strong>
+              </div>
+              <span aria-hidden="true" style="color:var(--accent);font-size:20px">↗</span>
+            </a>
+
+            <a class="channel-card" href="mailto:aethertimi@gmail.com">
+              <div>
+                <span class="mono">Direct Email</span>
+                <strong style="display:block;font-size:17px;font-weight:500;margin-top:2px">aethertimi@gmail.com</strong>
+              </div>
+              <span aria-hidden="true" style="color:var(--accent);font-size:20px">↗</span>
+            </a>
+
+            <div class="social-row" aria-label="Studio social profiles">
+              <a class="social-pill" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="social-pill" href="https://x.com/AetherTimi" target="_blank" rel="noopener">X (@AetherTimi) ↗</a>
+              <a class="social-pill" href="https://www.tiktok.com/@aethertimi" target="_blank" rel="noopener">TikTok ↗</a>
+            </div>
+          </div>
+
+          <div class="form-box">
+            <span class="mono" style="color:var(--accent)">Direct Enquiry Form</span>
+            <h3 style="margin-top:6px;margin-bottom:20px">Send via WhatsApp or Email</h3>
+            <form id="project-form" novalidate>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="f-name">Your Name *</label>
+                  <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Full name or brand">
+                </div>
+                <div class="field">
+                  <label for="f-email">Email Address (required for email)</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com">
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="f-service">Service Category</label>
+                  <select id="f-service" name="service">
+                    <option value="Business Websites">Business Websites</option>
+                    <option value="E-commerce & WhatsApp Stores">E-commerce &amp; WhatsApp Stores</option>
+                    <option value="Event & Celebration Websites">Event &amp; Celebration Websites</option>
+                    <option value="Digital Experiences">Digital Experiences</option>
+                    <option value="Monthly Care">Monthly Care ($25/mo USD)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-pkg">Target Package (USD)</label>
+                  <select id="f-pkg" name="package">
+                    <option value="Essential — $150 USD ($90 deposit / $60 balance)">Essential — $150 USD</option>
+                    <option value="Professional — $250 USD ($150 deposit / $100 balance)" selected>Professional — $250 USD</option>
+                    <option value="Signature — $400+ USD (60% / 40% split)">Signature — $400+ USD</option>
+                    <option value="Custom USD Quotation — advise me">Custom USD Quotation — advise me</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-msg">About Your Project *</label>
+                <textarea id="f-msg" name="message" required placeholder="Share your goals, key pages or features, target launch date, and any visual references..."></textarea>
+              </div>
+
+              <!-- Honeypot spam trap -->
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+              <p class="muted" style="font-size:13px;margin-bottom:18px">
+                Commercial terms: <strong>USD pricing</strong> · <strong>7-day standard delivery</strong> · <strong>60% upfront deposit</strong> to commence work and <strong>40% upon completion</strong> before final handover.
+              </p>
+
+              <div class="cta-row">
+                <button type="submit" class="btn btn-primary">Send on WhatsApp <span class="arr" aria-hidden="true">↗</span></button>
+                <button type="button" class="btn btn-secondary" id="send-email">Send via Email</button>
+              </div>
+              <p class="form-msg" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/">
+            <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="30" height="30" alt="">
+            <img class="logo-light" src="/assets/logo-mark.svg" width="30" height="30" alt="">
+            <span class="brand-wordmark">Aether Timi</span>
+          </a>
+          <p class="muted" style="margin-top:14px;max-width:38ch;font-size:14.5px">
+            An Independent Digital Design &amp; Development Studio. Intelligently Crafted. Professionally Developed. Built to make an impression.
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-title">Studio</p>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/services">Services &amp; Pricing</a>
+            <a href="/work">Work &amp; Case Studies</a>
+            <a href="/about">About &amp; Founder</a>
+            <a href="/contact">Start a Project</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">Connect &amp; Archive</p>
+          <div class="footer-nav">
+            <a href="https://wa.me/2348139342375?text=Hello%20Aether%20Timi%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp (+234 813 934 2375)</a>
+            <a href="mailto:aethertimi@gmail.com">aethertimi@gmail.com</a>
+            <a href="/privacy">Privacy Policy</a>
+            <button type="button" data-open-editions>Visual Style Editions (8) ↗</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Aether Timi. All rights reserved.</span>
+        <span>Nigeria · Serving clients worldwide · All pricing in USD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
