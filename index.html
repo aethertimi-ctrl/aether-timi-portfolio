@@ -412,7 +412,12 @@
             <span class="mono">Drag slider or use arrow keys</span>
           </div>
 
-          <div class="ba-stage" id="ba-stage" style="--pos:50%">
+          <div class="ba-mob-tabs" role="group" aria-label="Toggle before and after comparison">
+            <button type="button" class="ba-mob-tab active" data-ba-view="after" aria-pressed="true">After · Aether Timi</button>
+            <button type="button" class="ba-mob-tab" data-ba-view="before" aria-pressed="false">Before · Generic</button>
+          </div>
+
+          <div class="ba-stage" id="ba-stage" data-mob-view="after" style="--pos:50%">
             <div class="ba-pane ba-after">
               <span class="ba-tag">After · Aether Timi Studio</span>
               <div style="margin-top:16px">
@@ -462,6 +467,7 @@
           <figure class="quote-card">
             <blockquote>“Nahhhh man, you are good. Thanks so so much.”</blockquote>
             <figcaption>Commissioned Client · Birthday Website · Verified WhatsApp Feedback</figcaption>
+            <a class="text-link" href="/work#birthday" style="margin-top:8px">View Celebration Case Study →</a>
           </figure>
         </div>
       </div>
@@ -526,7 +532,7 @@
           </div>
           <div class="footer-nav">
             <a href="/privacy">Privacy</a>
-            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button>
+            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button><button type="button" class="edition-reset-pill" id="edition-reset-pill" hidden>Reset to Studio Main</button>
           </div>
         </div>
       </div>

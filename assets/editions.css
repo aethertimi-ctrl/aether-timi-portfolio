@@ -85,6 +85,11 @@
 :root[data-edition="blueprint"] .btn-primary:hover {
   color: #0D367B;
 }
+:root[data-edition="blueprint"] h1,
+:root[data-edition="blueprint"] .h1 {
+  font-size: clamp(28px, 4.4vw, 56px);
+  line-height: 1.12;
+}
 
 /* 4. BRUTALIST — Raw Neo-Brutalist Blocks */
 :root[data-edition="brutalist"] {

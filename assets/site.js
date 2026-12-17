@@ -57,6 +57,11 @@
     $$('[data-open-editions]').forEach(function (btn) {
       btn.textContent = clean === 'classic' ? 'Style Editions (8) ↗' : 'Style: ' + (edObj ? edObj.name : clean) + ' (8) ↗';
     });
+    var resetBtn = $('#edition-reset-pill');
+    if (resetBtn) {
+      resetBtn.hidden = clean === 'classic';
+      if (clean !== 'classic') resetBtn.textContent = 'Reset to Studio Main';
+    }
     $$('#editions-modal .edition-card').forEach(function (card) {
       var cid = card.getAttribute('data-edition-select');
       var isAct = cid === clean;
@@ -160,6 +165,25 @@
       els.forEach(function (el) { el.classList.add('in'); });
       return;
     }
+
+    function revealForHash() {
+      var hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      var target = null;
+      try { target = $(hash); } catch (e) {}
+      if (!target) return;
+      var targetTop = target.getBoundingClientRect().top + window.scrollY;
+      els.forEach(function (el) {
+        var elTop = el.getBoundingClientRect().top + window.scrollY;
+        if (el === target || el.contains(target) || elTop <= targetTop + window.innerHeight) {
+          el.classList.add('in');
+        }
+      });
+    }
+
+    revealForHash();
+    window.addEventListener('hashchange', revealForHash);
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -167,8 +191,8 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-    els.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+    els.forEach(function (el) { if (!el.classList.contains('in')) io.observe(el); });
   }
 
   /* ========================================================================
@@ -249,10 +273,23 @@
             '</div>' +
           '</div>' +
           '<div class="pv-frame-wrap" id="pv-wrap">' +
+            '<div class="pv-loader" id="pv-loader" aria-live="polite">' +
+              '<span class="mono" style="color:#C98A5B">Loading Live Preview</span>' +
+              '<div class="pv-loader-bar" aria-hidden="true"></div>' +
+              '<p id="pv-loader-note" style="font-size:13px;color:#A59B8E;max-width:34ch">Connecting to the live project deployment…</p>' +
+            '</div>' +
             '<iframe id="pv-iframe" title="Live project preview" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' +
           '</div>' +
         '</div>';
       document.body.appendChild(pv);
+
+      var pvIframe = $('#pv-iframe', pv);
+      var pvLoader = $('#pv-loader', pv);
+      if (pvIframe && pvLoader) {
+        pvIframe.addEventListener('load', function () {
+          if (pvIframe.src && pvIframe.src !== 'about:blank') pvLoader.hidden = true;
+        });
+      }
 
       pv.addEventListener('click', function (e) {
         if (e.target === pv || e.target.closest('[data-close-modal]')) closeModal(pv);
@@ -320,6 +357,18 @@
         $('#pv-title', modal).textContent = proj.name;
         $('#pv-ext', modal).href = proj.liveUrl;
         $('#pv-build', modal).href = waUrl('Hello Aether Timi, I viewed "' + proj.name + '" on your portfolio and would like to start a similar website project.');
+        var loader = $('#pv-loader', modal);
+        var loaderNote = $('#pv-loader-note', modal);
+        if (loader) {
+          loader.hidden = false;
+          if (loaderNote) loaderNote.textContent = 'Connecting to the live project deployment…';
+          clearTimeout(modal._slowTimer);
+          modal._slowTimer = setTimeout(function () {
+            if (loader && !loader.hidden && loaderNote) {
+              loaderNote.textContent = 'Taking a moment on this network — you can also click "Open live site ↗" above.';
+            }
+          }, 4500);
+        }
         $('#pv-iframe', modal).src = proj.liveUrl;
         if (proj.imageType === 'mobile') {
           $('#pv-phone', modal).click();
@@ -412,7 +461,7 @@
   }
 
   /* ========================================================================
-     6. BEFORE / AFTER COMPARISON SLIDER (Accessible)
+     6. BEFORE / AFTER COMPARISON SLIDER (Accessible + Mobile Segmented Mode)
      ======================================================================== */
   function initBeforeAfter() {
     var stage = $('#ba-stage');
@@ -420,9 +469,42 @@
     if (!stage || !range) return;
     function update() {
       stage.style.setProperty('--pos', range.value + '%');
+      range.setAttribute('aria-valuetext', range.value + '% generic template, ' + (100 - range.value) + '% Aether Timi studio');
     }
     range.addEventListener('input', update);
     update();
+
+    var mobBtns = $$('[data-ba-view]');
+    mobBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var view = btn.getAttribute('data-ba-view');
+        stage.setAttribute('data-mob-view', view);
+        mobBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
+  /* ========================================================================
+     6B. STICKY IN-PAGE SUBNAV SPY (/services)
+     ======================================================================== */
+  function initSubnavSpy() {
+    var nav = $('#services-subnav');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    var links = $$('a[href^="#"]', nav);
+    var targets = links.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
+    if (!targets.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
   }
 
   /* ========================================================================
@@ -433,6 +515,7 @@
     if (!bar) return;
     var pills = $$('.filter-pill', bar);
     var cards = $$('[data-case-cat]');
+    var countEl = $('#work-count');
     pills.forEach(function (pill) {
       pill.addEventListener('click', function () {
         var cat = pill.getAttribute('data-filter');
@@ -441,10 +524,18 @@
           p.classList.toggle('active', on);
           p.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        var shown = 0;
         cards.forEach(function (card) {
           var match = cat === 'all' || card.getAttribute('data-case-cat') === cat;
           card.hidden = !match;
+          if (match) {
+            shown++;
+            card.classList.add('in');
+          }
         });
+        if (countEl) {
+          countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' studio projects';
+        }
       });
     });
   }
@@ -735,6 +826,20 @@
       });
     }
 
+    var copyBtn = $('#qz-copy', root);
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var brief = buildBrief();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(brief.text).then(function () {
+            var orig = copyBtn.textContent;
+            copyBtn.textContent = 'Copied Brief ✓';
+            setTimeout(function () { copyBtn.textContent = orig; }, 2200);
+          });
+        }
+      });
+    }
+
     if (restartBtn) {
       restartBtn.addEventListener('click', function () {
         $$('input[type="radio"]', root).forEach(function (i) { i.checked = false; });
@@ -746,7 +851,7 @@
       });
     }
 
-    // Support URL pre-fill from /services estimator or service CTAs
+    // Support URL pre-fill from /services estimator or service CTAs + visible carry-over banner
     var params = new URLSearchParams(window.location.search);
     var preSvc = params.get('service');
     var preEst = params.get('estimate');
@@ -760,6 +865,23 @@
       }
       if (fMsg && preEst) {
         fMsg.value = 'Estimated Scope from Services page: ' + (preSvc || 'Website Project') + ' — ' + preEst + ' (Standard 7-day delivery, 60% upfront deposit / 40% before handover).';
+      }
+      // Also pre-select Step 1 category in the Guided Project Brief if it matches
+      if (preSvc) {
+        var firstWord = preSvc.toLowerCase().split(' ')[0];
+        $$('input[name="qz_cat"]', root).forEach(function (radio) {
+          if (radio.value.toLowerCase().indexOf(firstWord) !== -1) {
+            radio.checked = true;
+            populateConditional(radio.value);
+          }
+        });
+      }
+      // Show visible Scope Carry-Over banner at top of /contact
+      var banner = $('#carryover-banner');
+      var bannerTxt = $('#carryover-text');
+      if (banner && bannerTxt) {
+        bannerTxt.textContent = (preSvc ? preSvc : 'Website Project') + (preEst ? ' · ' + preEst : '') + ' — pre-filled in your enquiry form below.';
+        banner.hidden = false;
       }
     }
 
@@ -850,12 +972,17 @@
      ======================================================================== */
   function boot() {
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    var resetBtn = $('#edition-reset-pill');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () { applyEdition('classic'); });
+    }
     initTheme();
     initNav();
     initScroll();
     mountModals();
     initHeroShowcase();
     initBeforeAfter();
+    initSubnavSpy();
     initWorkFilter();
     initEstimator();
     initQuestionnaire();

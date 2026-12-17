@@ -11,9 +11,12 @@
   <meta property="og:description" content="Interactive project onboarding questionnaire and direct contact channels for Aether Timi Studio. Priced in USD with 7-day standard delivery.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/contact">
+  <meta property="og:site_name" content="Aether Timi">
   <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <meta property="og:image:alt" content="Start a Project with Aether Timi Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@AetherTimi">
+  <meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -40,6 +43,15 @@
       var m = document.querySelector('meta[name="theme-color"]');
       if (m && !ed) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
     })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Start a Project & Contact — Aether Timi Studio",
+    "url": "https://aether-timi-portfolio.vercel.app/contact",
+    "description": "Guided project onboarding brief and direct WhatsApp and email contact channels for Aether Timi Studio."
+  }
   </script>
 </head>
 <body>
@@ -92,6 +104,15 @@
 
     <section class="section">
       <div class="container">
+        <!-- SCOPE CARRY-OVER BANNER (shown when arriving from /services estimator) -->
+        <div class="carryover-banner" id="carryover-banner" role="status" hidden>
+          <div>
+            <span class="mono" style="color:var(--accent)">Scope Carried Over</span>
+            <p id="carryover-text" style="font-size:14.5px;margin-top:2px"></p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#project-form">Jump to Pre-filled Form ↓</a>
+        </div>
+
         <!-- UPGRADED INTERACTIVE CONDITIONAL QUESTIONNAIRE -->
         <div class="quiz-card" id="project-quiz" aria-labelledby="quiz-heading">
           <div class="quiz-top">
@@ -221,6 +242,7 @@
             <div class="cta-row">
               <a class="btn btn-primary" id="qz-wa" href="#" target="_blank" rel="noopener">Submit Brief via WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
               <button type="button" class="btn btn-secondary" id="qz-use">Fill into Email Form ↓</button>
+              <button type="button" class="btn btn-secondary" id="qz-copy">Copy Brief</button>
               <button type="button" class="btn btn-ghost" id="qz-restart">Start Over</button>
             </div>
           </div>
@@ -360,7 +382,7 @@
           </div>
           <div class="footer-nav">
             <a href="/privacy">Privacy</a>
-            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button>
+            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button><button type="button" class="edition-reset-pill" id="edition-reset-pill" hidden>Reset to Studio Main</button>
           </div>
         </div>
       </div>
