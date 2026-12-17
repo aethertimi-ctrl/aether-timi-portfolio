@@ -11,9 +11,12 @@
   <meta property="og:description" content="Structured case studies, live interactive previews, and creative direction behind Aether Timi's websites and digital experiences.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/work">
+  <meta property="og:site_name" content="Aether Timi">
   <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <meta property="og:image:alt" content="Aether Timi Portfolio and Case Studies">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@AetherTimi">
+  <meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -40,6 +43,15 @@
       var m = document.querySelector('meta[name="theme-color"]');
       if (m && !ed) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
     })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Work & Case Studies — Aether Timi Studio",
+    "url": "https://aether-timi-portfolio.vercel.app/work",
+    "description": "Selected portfolio projects and case studies by Aether Timi across Business & Commerce, Events & Celebrations, and Experimental Experiences."
+  }
   </script>
 </head>
 <body>
@@ -91,12 +103,15 @@
 
     <section class="section">
       <div class="container">
-        <!-- Category Filters -->
-        <div class="filter-bar" id="work-filters" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Work (4)</button>
-          <button type="button" class="filter-pill" data-filter="business" aria-pressed="false">Business &amp; Commerce</button>
-          <button type="button" class="filter-pill" data-filter="events" aria-pressed="false">Events &amp; Celebrations</button>
-          <button type="button" class="filter-pill" data-filter="experimental" aria-pressed="false">Experimental Experiences</button>
+        <!-- Category Filters + Live Count -->
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:clamp(32px,4vw,52px)">
+          <div class="filter-bar" id="work-filters" role="group" aria-label="Filter projects by category" style="margin-bottom:0">
+            <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Work (4)</button>
+            <button type="button" class="filter-pill" data-filter="business" aria-pressed="false">Business &amp; Commerce</button>
+            <button type="button" class="filter-pill" data-filter="events" aria-pressed="false">Events &amp; Celebrations</button>
+            <button type="button" class="filter-pill" data-filter="experimental" aria-pressed="false">Experimental Experiences</button>
+          </div>
+          <span class="mono" id="work-count" aria-live="polite">Showing 4 of 4 studio projects</span>
         </div>
 
         <div class="work-grid">
@@ -363,7 +378,7 @@
           </div>
           <div class="footer-nav">
             <a href="/privacy">Privacy</a>
-            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button>
+            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button><button type="button" class="edition-reset-pill" id="edition-reset-pill" hidden>Reset to Studio Main</button>
           </div>
         </div>
       </div>

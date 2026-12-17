@@ -11,17 +11,48 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/editions.css">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem('aether-theme'); } catch (e) {}
       if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      var valid = ['atelier','bento','blueprint','brutalist','comic','sketchbook','swiss'];
+      try { var s = sessionStorage.getItem('aether-edition'); if (s && valid.indexOf(s) !== -1) document.documentElement.setAttribute('data-edition', s); } catch (e) {}
     })();
   </script>
 </head>
 <body>
-  <main class="section" style="min-height:100vh;display:grid;place-items:center;border-bottom:0">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Aether Timi — Home">
+        <img class="logo-dark" src="/assets/logo-mark-on-dark.svg" width="32" height="32" alt="">
+        <img class="logo-light" src="/assets/logo-mark.svg" width="32" height="32" alt="">
+        <span class="brand-wordmark">Aether Timi</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn-primary nav-mobile-cta" href="/contact">Start a Project ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desk" href="/contact">Start a Project ↗</a>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="section" style="min-height:calc(100vh - 180px);display:grid;place-items:center;border-bottom:0">
     <div class="container" style="max-width:640px">
       <p class="eyebrow">404 · Not Found</p>
       <h1>This page has <em>moved or doesn’t exist.</em></h1>
@@ -35,5 +66,8 @@
       </div>
     </div>
   </main>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>

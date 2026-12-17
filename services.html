@@ -11,9 +11,12 @@
   <meta property="og:description" content="Four focused studio disciplines and transparent USD packages (Essential $150, Professional $250, Signature $400+) with 7-day standard delivery and 60/40 payment terms.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aether-timi-portfolio.vercel.app/services">
+  <meta property="og:site_name" content="Aether Timi">
   <meta property="og:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
+  <meta property="og:image:alt" content="Aether Timi Services and USD Pricing">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@AetherTimi">
+  <meta name="twitter:image" content="https://aether-timi-portfolio.vercel.app/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -40,6 +43,29 @@
       var m = document.querySelector('meta[name="theme-color"]');
       if (m && !ed) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
     })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the standard delivery timeline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Standard delivery is 7 days once your project brief, content, and 60% upfront deposit are confirmed. Larger Signature builds follow an agreed milestone schedule." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the 60 / 40 payment structure work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "All projects are priced in USD. A 60% upfront deposit is required to commence work, and the remaining 40% balance is payable upon completion before final delivery and file handover." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I receive full ownership of my website?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Clients receive ownership of their completed website files and relevant deliverables upon completion and settlement of the remaining 40% balance." }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -94,6 +120,16 @@
       </div>
     </section>
 
+    <!-- STICKY IN-PAGE JUMP BAR -->
+    <nav class="subnav-bar" id="services-subnav" aria-label="Services page sections">
+      <div class="container subnav-inner">
+        <a href="#business-websites" class="active">01 Services</a>
+        <a href="#pricing">02 USD Packages</a>
+        <a href="#estimator">03 Scope Estimator</a>
+        <a href="#faq">04 Buyer FAQ</a>
+      </div>
+    </nav>
+
     <!-- FOUR RESTRUCTURED SERVICE CATEGORIES -->
     <section class="section-tight">
       <div class="container">
@@ -128,16 +164,27 @@
           </div>
           <div class="service-visual">
             <div class="service-visual-stage">
-              <div class="hs-device-phone" style="max-height:290px">
-                <img src="/assets/demos/salon.webp" width="480" height="1039" loading="lazy" alt="ET ET Mobile Salon business website preview">
+              <div class="biz-mockup" aria-label="Editorial business website layout architecture">
+                <div class="biz-mockup-top">
+                  <span>BRAND STUDIO</span>
+                  <span>USD · 7 DAYS</span>
+                </div>
+                <div class="biz-mockup-hero">
+                  <strong>Authority-first web presence, <em>built to convert.</em></strong>
+                </div>
+                <div class="biz-mockup-grid">
+                  <div class="biz-mockup-cell"><b>Positioning</b>Clear offer</div>
+                  <div class="biz-mockup-cell"><b>Performance</b>Fast static</div>
+                  <div class="biz-mockup-cell"><b>Enquiries</b>1-tap intake</div>
+                </div>
               </div>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
               <div>
-                <span class="mono">Visual Reference</span>
-                <strong style="display:block;font-family:var(--serif);font-weight:400;font-size:17px">ET ET Mobile Salon</strong>
+                <span class="mono">Architecture Blueprint</span>
+                <strong style="display:block;font-family:var(--serif);font-weight:400;font-size:17px">Corporate &amp; Personal Brand System</strong>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" data-preview-project="et-et-salon">Preview ↗</button>
+              <a class="btn btn-secondary btn-sm" href="/work">View Live Work →</a>
             </div>
           </div>
         </article>
@@ -503,7 +550,7 @@
           </div>
           <div class="footer-nav">
             <a href="/privacy">Privacy</a>
-            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button>
+            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button><button type="button" class="edition-reset-pill" id="edition-reset-pill" hidden>Reset to Studio Main</button>
           </div>
         </div>
       </div>
