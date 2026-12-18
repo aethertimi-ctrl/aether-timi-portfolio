@@ -1604,6 +1604,13 @@ h3, .h3 {
   transition: border-color 0.2s var(--ease);
 }
 .channel-card:hover { border-color: var(--accent); }
+.channel-utils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: -4px;
+  margin-bottom: 18px;
+}
 .social-row {
   display: flex;
   flex-wrap: wrap;
@@ -1672,6 +1679,13 @@ h3, .h3 {
 }
 .form-msg.err { color: var(--err); }
 .form-msg.ok { color: var(--ok); }
+.form-msg a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  color: var(--text);
+}
+.form-msg a:hover { color: var(--accent); }
 
 /* ==========================================================================
    CLOSING CTA BAND & FOOTER

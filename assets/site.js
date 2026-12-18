@@ -930,26 +930,61 @@
   }
 
   /* ========================================================================
-     10. DIRECT ENQUIRY FORM (WhatsApp + Formspree Email)
+     10. DIRECT ENQUIRY FORM (WhatsApp + Hardened Formspree Email + Fallbacks)
      ======================================================================== */
+  function copyText(text, onDone) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); if (onDone) onDone(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { if (onDone) onDone(); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function initCopyEmail() {
+    $$('[data-copy-email]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var addr = btn.getAttribute('data-copy-email') || D.studio.email;
+        var orig = btn.textContent;
+        copyText(addr, function () {
+          btn.textContent = 'Copied ✓';
+          setTimeout(function () { btn.textContent = orig; }, 2200);
+        });
+      });
+    });
+  }
+
   function initEnquiryForm() {
+    initCopyEmail();
     var form = $('#project-form');
     if (!form) return;
     var statusEl = $('#form-status');
     var emailBtn = $('#send-email');
 
     function collect(requireEmail) {
-      var name = ($('#f-name').value || '').trim();
-      var email = ($('#f-email').value || '').trim();
+      var nameEl = $('#f-name');
+      var emailEl = $('#f-email');
+      var msgEl = $('#f-msg');
+      var name = (nameEl.value || '').trim();
+      var email = (emailEl.value || '').trim();
       var service = $('#f-service').value;
       var pkg = $('#f-pkg').value;
-      var msg = ($('#f-msg').value || '').trim();
+      var msg = (msgEl.value || '').trim();
 
-      if (!name) return { ok: false, err: 'Please enter your name.' };
-      if (requireEmail && (!email || !$('#f-email').checkValidity())) {
-        return { ok: false, err: 'Please enter a valid email address so we can reply.' };
+      if (!name) return { ok: false, err: 'Please enter your name.', focus: nameEl };
+      if (requireEmail && (!email || !emailEl.checkValidity())) {
+        return { ok: false, err: 'Please enter a valid email address so we can reply.', focus: emailEl };
       }
-      if (!msg) return { ok: false, err: 'Please share a brief overview of your project.' };
+      if (!msg) return { ok: false, err: 'Please share a brief overview of your project.', focus: msgEl };
 
       var body =
         'Hello Aether Timi, I would like to start a project:\n' +
@@ -968,10 +1003,38 @@
       statusEl.className = 'form-msg ' + (type || '');
     }
 
+    function setEmailFallbackStatus(reason, res, subject) {
+      if (!statusEl) return;
+      statusEl.textContent = '';
+      statusEl.className = 'form-msg err';
+      var prefix = reason ? ('Could not send directly (' + reason + '). ') : 'Could not send directly right now. ';
+      statusEl.appendChild(document.createTextNode(prefix));
+
+      var gmailLink = document.createElement('a');
+      gmailLink.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(D.studio.email) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(res.body);
+      gmailLink.target = '_blank';
+      gmailLink.rel = 'noopener';
+      gmailLink.textContent = 'Open in Gmail ↗';
+      statusEl.appendChild(gmailLink);
+
+      statusEl.appendChild(document.createTextNode(' · '));
+
+      var mailtoLink = document.createElement('a');
+      mailtoLink.href = 'mailto:' + D.studio.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(res.body);
+      mailtoLink.textContent = 'Open Mail App';
+      statusEl.appendChild(mailtoLink);
+
+      statusEl.appendChild(document.createTextNode(' · or use Send on WhatsApp.'));
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var res = collect(false);
-      if (!res.ok) { setStatus(res.err, 'err'); return; }
+      if (!res.ok) {
+        setStatus(res.err, 'err');
+        if (res.focus) res.focus.focus();
+        return;
+      }
       setStatus('Opening WhatsApp with your prepared project enquiry…', 'ok');
       window.open(waUrl(res.body), '_blank', 'noopener');
     });
@@ -979,13 +1042,24 @@
     if (emailBtn) {
       emailBtn.addEventListener('click', function () {
         var res = collect(true);
-        if (!res.ok) { setStatus(res.err, 'err'); return; }
+        if (!res.ok) {
+          setStatus(res.err, 'err');
+          if (res.focus) res.focus.focus();
+          return;
+        }
         emailBtn.disabled = true;
         emailBtn.textContent = 'Sending…';
         setStatus('Sending your enquiry to Aether Timi…', '');
 
-        var data = new FormData(form);
-        data.set('_subject', 'Project Enquiry: ' + res.service + ' (' + res.pkg + ')');
+        var subject = 'Project Enquiry: ' + res.service + ' (' + res.pkg + ')';
+        var data = new FormData();
+        data.append('name', res.name);
+        data.append('email', res.email);
+        data.append('_replyto', res.email);
+        data.append('service', res.service);
+        data.append('package', res.pkg);
+        data.append('message', res.msg);
+        data.append('_subject', subject);
 
         fetch(D.studio.formspree, {
           method: 'POST',
@@ -993,12 +1067,25 @@
           headers: { 'Accept': 'application/json' }
         })
           .then(function (r) {
-            if (!r.ok) throw new Error('Formspree error');
-            form.reset();
-            setStatus('Thank you — your project enquiry has been received. Timi will respond personally.', 'ok');
+            return r.json().catch(function () { return null; }).then(function (json) {
+              if (!r.ok) {
+                var detail = '';
+                if (json && Array.isArray(json.errors) && json.errors.length && json.errors[0].message) {
+                  detail = json.errors[0].message;
+                } else if (json && json.error) {
+                  detail = json.error;
+                } else {
+                  detail = 'HTTP ' + r.status;
+                }
+                throw new Error(detail);
+              }
+              form.reset();
+              setStatus('Thank you — your project enquiry has been sent. Timi will reply to ' + res.email + ' personally.', 'ok');
+            });
           })
-          .catch(function () {
-            setStatus('Could not send directly right now. Please email ' + D.studio.email + ' or send via WhatsApp above.', 'err');
+          .catch(function (err) {
+            var reason = err && err.message && err.message !== 'Failed to fetch' ? err.message : '';
+            setEmailFallbackStatus(reason, res, subject);
           })
           .finally(function () {
             emailBtn.disabled = false;

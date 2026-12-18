@@ -272,6 +272,11 @@
               <span aria-hidden="true" style="color:var(--accent);font-size:20px">↗</span>
             </a>
 
+            <div class="channel-utils" aria-label="Quick email actions">
+              <a class="social-pill" href="https://mail.google.com/mail/?view=cm&fs=1&to=aethertimi@gmail.com&su=Project%20Enquiry%20%E2%80%94%20Aether%20Timi" target="_blank" rel="noopener">Open in Gmail ↗</a>
+              <button type="button" class="social-pill" data-copy-email="aethertimi@gmail.com">Copy Email</button>
+            </div>
+
             <div class="social-row" aria-label="Studio social profiles">
               <a class="social-pill" href="https://github.com/aethertimi-ctrl" target="_blank" rel="noopener">GitHub ↗</a>
               <a class="social-pill" href="https://x.com/AetherTimi" target="_blank" rel="noopener">X (@AetherTimi) ↗</a>
@@ -282,7 +287,7 @@
           <div class="form-box">
             <span class="mono" style="color:var(--accent)">Direct Enquiry Form</span>
             <h3 style="margin-top:6px;margin-bottom:20px">Send via WhatsApp or Email</h3>
-            <form id="project-form" novalidate>
+            <form id="project-form" action="https://formspree.io/f/moedbbyq" method="POST" novalidate>
               <div class="field-grid">
                 <div class="field">
                   <label for="f-name">Your Name *</label>
@@ -321,8 +326,8 @@
                 <textarea id="f-msg" name="message" required placeholder="Share your goals, key pages or features, target launch date, and any visual references..."></textarea>
               </div>
 
-              <!-- Honeypot spam trap -->
-              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+              <!-- Honeypot spam trap (display:none prevents browser autofill false positives) -->
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="new-password" style="display:none" aria-hidden="true">
 
               <p class="muted" style="font-size:13px;margin-bottom:18px">
                 Commercial terms: <strong>USD pricing</strong> · <strong>7-day standard delivery</strong> · <strong>60% upfront deposit</strong> to commence work and <strong>40% upon completion</strong> before final handover.
