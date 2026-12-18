@@ -48,7 +48,7 @@
     ],
 
     editions: [
-      { id: 'classic', name: 'Studio Main', href: '/', vibe: 'Architectural editorial studio (default)', colors: ['#0F0E0D', '#C98A5B', '#F2EDE4'] },
+      { id: 'classic', name: 'Studio Main', href: '/', vibe: 'Architectural editorial studio (default)', colors: ['#F6F2EB', '#C98A5B', '#0F0E0D'] },
       { id: 'bento', name: 'Bento', href: '/bento', vibe: 'Industrial modular light grid', colors: ['#F5F5F7', '#111113', '#FFFFFF'] },
       { id: 'swiss', name: 'Swiss', href: '/swiss', vibe: 'International Typographic Style grid', colors: ['#F8F8F6', '#E63946', '#111111'] }
     ]
