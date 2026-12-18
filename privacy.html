@@ -31,7 +31,7 @@
       if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
       var active = t === 'light' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', active);
-      var valid = ['atelier','bento','blueprint','brutalist','comic','sketchbook','swiss'];
+      var valid = ['bento','swiss'];
       var q = new URLSearchParams(window.location.search).get('edition');
       var ed = null;
       if (q === 'classic') { try { sessionStorage.removeItem('aether-edition'); } catch (e) {} }
@@ -162,7 +162,7 @@
           </div>
           <div class="footer-nav">
             <a href="/privacy" aria-current="page">Privacy</a>
-            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (8) ↗</button>
+            <button type="button" class="footer-editions-btn" data-open-editions>Style Editions (3) ↗</button>
             <button type="button" class="edition-reset-pill" id="edition-reset-pill" hidden>Reset to Studio Main</button>
           </div>
         </div>

@@ -18,15 +18,10 @@
   /* ========================================================================
      1. THEME TOGGLE & LIVE VISUAL STYLE EDITIONS (8 Skins across all 5 pages)
      ======================================================================== */
-  var VALID_EDITIONS = ['classic', 'bento', 'atelier', 'swiss', 'sketchbook', 'blueprint', 'brutalist', 'comic'];
+  var VALID_EDITIONS = ['classic', 'bento', 'swiss'];
   var EDITION_META_COLORS = {
     classic: null,
-    atelier: '#0E0D0C',
     bento: '#F5F5F7',
-    blueprint: '#0D367B',
-    brutalist: '#F4F4F0',
-    comic: '#F4ECD8',
-    sketchbook: '#FAF6EE',
     swiss: '#F8F8F6'
   };
 
@@ -55,7 +50,7 @@
     }
     var edObj = D.editions.find(function (e) { return e.id === clean; });
     $$('[data-open-editions]').forEach(function (btn) {
-      btn.textContent = clean === 'classic' ? 'Style Editions (8) ↗' : 'Style: ' + (edObj ? edObj.name : clean) + ' (8) ↗';
+      btn.textContent = clean === 'classic' ? 'Style Editions (3) ↗' : 'Style: ' + (edObj ? edObj.name : clean) + ' (3) ↗';
     });
     var resetBtn = $('#edition-reset-pill');
     if (resetBtn) {
@@ -328,7 +323,7 @@
       ed.innerHTML =
         '<div class="modal-box" style="max-width:740px">' +
           '<div class="modal-head">' +
-            '<div><span class="mono" style="display:block">Live Style Skins · Applied Across All 5 Pages</span><strong id="ed-title" style="font-family:var(--serif);font-size:19px;font-weight:400">Studio Style Editions (8)</strong></div>' +
+            '<div><span class="mono" style="display:block">Live Style Skins · Applied Across All 5 Pages</span><strong id="ed-title" style="font-family:var(--serif);font-size:19px;font-weight:400">Studio Style Editions (3)</strong></div>' +
             '<button type="button" class="icon-btn" data-close-modal aria-label="Close editions">✕</button>' +
           '</div>' +
           '<div class="editions-grid">' + cards + '</div>' +
