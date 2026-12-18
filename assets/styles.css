@@ -48,6 +48,7 @@ html {
   color: var(--text);
   -webkit-text-size-adjust: 100%;
 }
+[id] { scroll-margin-top: 136px; }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -1947,7 +1948,7 @@ h3, .h3 {
   .ba-before { clip-path: none; display: none; }
   .ba-stage[data-mob-view="before"] .ba-before { display: flex; }
   .ba-stage[data-mob-view="before"] .ba-after { display: none; }
-  .ba-divider, .ba-range { display: none; }
+  .ba-divider, .ba-range, .ba-desk-hint { display: none; }
   .ba-metrics { grid-template-columns: 1fr; }
   .manifesto-grid,
   .pillars-grid,
