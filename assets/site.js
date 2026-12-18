@@ -1052,31 +1052,29 @@
         setStatus('Sending your enquiry to Aether Timi…', '');
 
         var subject = 'Project Enquiry: ' + res.service + ' (' + res.pkg + ')';
-        var data = new FormData();
-        data.append('name', res.name);
-        data.append('email', res.email);
-        data.append('_replyto', res.email);
-        data.append('service', res.service);
-        data.append('package', res.pkg);
-        data.append('message', res.msg);
-        data.append('_subject', subject);
+        var payload = {
+          name: res.name,
+          email: res.email,
+          service: res.service,
+          package: res.pkg,
+          message: res.msg
+        };
 
-        fetch(D.studio.formspree, {
+        fetch(D.studio.contactApi || '/api/contact', {
           method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
+          body: JSON.stringify(payload),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          }
         })
           .then(function (r) {
             return r.json().catch(function () { return null; }).then(function (json) {
               if (!r.ok) {
                 var detail = '';
-                if (json && Array.isArray(json.errors) && json.errors.length && json.errors[0].message) {
-                  detail = json.errors[0].message;
-                } else if (json && json.error) {
-                  detail = json.error;
-                } else {
-                  detail = 'HTTP ' + r.status;
-                }
+                if (json && json.error) detail = json.error;
+                else if (json && json.message) detail = json.message;
+                else detail = 'HTTP ' + r.status;
                 throw new Error(detail);
               }
               form.reset();

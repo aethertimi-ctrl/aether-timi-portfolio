@@ -9,7 +9,7 @@
       name: 'Aether Timi',
       whatsappNumber: '2348139342375',
       email: 'aethertimi@gmail.com',
-      formspree: 'https://formspree.io/f/moedbbyq'
+      contactApi: '/api/contact'
     },
 
     projects: [
