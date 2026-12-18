@@ -31,7 +31,7 @@ All studio pricing is standardised in **USD** with a **7-day standard delivery**
 - `/about` (`about.html`) — **About & Founder:** Studio introduction, Meet the Founder (*Founder & AI Creative Developer*), Creative Philosophy, and How We Work.
 - `/contact` (`contact.html`) — **Contact & Onboarding:** Upgraded 5-step conditional project questionnaire (auto-advance, progress indicator, dynamic brief summary) with WhatsApp and Formspree email integration.
 
-All 8 visual style editions (`Studio Main`, `Atelier`, `Bento`, `Blueprint`, `Brutalist`, `Comic`, `Sketchbook`, `Swiss`) are powered as live CSS theme skins (`assets/editions.css`) across the entire five-page studio—eliminating content drift while keeping legacy routes (`/atelier`, `/bento`, etc.) active.
+Three curated visual style editions (`Studio Main`, `Bento`, `Swiss`) are powered as live CSS theme skins (`assets/editions.css`) across the entire five-page studio—eliminating content drift while keeping `/bento` and `/swiss` entrypoints active.
 
 ## Project Structure
 
@@ -46,12 +46,13 @@ All 8 visual style editions (`Studio Main`, `Atelier`, `Bento`, `Blueprint`, `Br
 ├── 404.html            # Custom 404 page
 ├── assets/
 │   ├── styles.css      # Shared Architectural Editorial Craft design system
-│   ├── editions.css    # 7 live CSS style skins applied across all 5 pages
-│   ├── data.js         # Single source of truth for verified studio facts
+│   ├── editions.css    # Curated live CSS style skins (Bento & Swiss) across all 5 pages
+│   ├── data.js         # Lean runtime studio config (projects & editions)
 │   ├── site.js         # Shared interactive engine (theme, editions, modals, quiz, forms)
 │   ├── demos/          # Project preview imagery
 │   └── ...             # Custom A+T monogram SVGs, favicons, founder portrait
-├── atelier.html ...    # Lightweight skin-activator entrypoints for legacy URLs
+├── bento.html          # Lightweight Bento skin activator (/bento)
+├── swiss.html          # Lightweight Swiss skin activator (/swiss)
 ├── og-image.png        # Canva-designed Open Graph social banner (1200×630)
 ├── robots.txt
 ├── sitemap.xml

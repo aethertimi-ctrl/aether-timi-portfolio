@@ -18,7 +18,7 @@
       try { t = localStorage.getItem('aether-theme'); } catch (e) {}
       if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-      var valid = ['atelier','bento','blueprint','brutalist','comic','sketchbook','swiss'];
+      var valid = ['bento','swiss'];
       try { var s = sessionStorage.getItem('aether-edition'); if (s && valid.indexOf(s) !== -1) document.documentElement.setAttribute('data-edition', s); } catch (e) {}
     })();
   </script>
