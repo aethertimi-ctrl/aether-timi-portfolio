@@ -44,10 +44,12 @@
       if (EDITION_META_COLORS[clean]) {
         meta.setAttribute('content', EDITION_META_COLORS[clean]);
       } else {
-        var t = document.documentElement.getAttribute('data-theme') || 'dark';
-        meta.setAttribute('content', t === 'light' ? '#F6F2EB' : '#0F0E0D');
+        var t = document.documentElement.getAttribute('data-theme') || 'light';
+        meta.setAttribute('content', t === 'dark' ? '#0F0E0D' : '#F6F2EB');
       }
     }
+    var themeBtn = $('#themeBtn');
+    if (themeBtn) themeBtn.hidden = clean !== 'classic';
     var edObj = D.editions.find(function (e) { return e.id === clean; });
     $$('[data-open-editions]').forEach(function (btn) {
       btn.textContent = clean === 'classic' ? 'Style Editions (3) ↗' : 'Style: ' + (edObj ? edObj.name : clean) + ' (3) ↗';
@@ -68,34 +70,40 @@
     });
   }
 
-  var SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
-  var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var SUN_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+  var MOON_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
   function applyTheme(theme) {
     var root = document.documentElement;
-    root.setAttribute('data-theme', theme);
+    var active = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', active);
     if (getActiveEdition() === 'classic') {
       var meta = $('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F2EB' : '#0F0E0D');
+      if (meta) meta.setAttribute('content', active === 'dark' ? '#0F0E0D' : '#F6F2EB');
     }
     var btn = $('#themeBtn');
     if (btn) {
-      btn.innerHTML = theme === 'light' ? MOON_SVG : SUN_SVG;
-      var label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      if (!btn.querySelector('.ts-thumb')) {
+        btn.innerHTML = '<span class="ts-ico ts-sun" aria-hidden="true">' + SUN_SVG + '</span><span class="ts-ico ts-moon" aria-hidden="true">' + MOON_SVG + '</span><span class="ts-thumb" aria-hidden="true"></span>';
+      }
+      var isDark = active === 'dark';
+      var label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.setAttribute('role', 'switch');
+      btn.setAttribute('aria-checked', String(isDark));
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
     }
   }
 
   function initTheme() {
-    var current = document.documentElement.getAttribute('data-theme') || 'dark';
+    var current = document.documentElement.getAttribute('data-theme') || 'light';
     applyTheme(current);
     applyEdition(getActiveEdition());
     var btn = $('#themeBtn');
     if (btn) {
       btn.addEventListener('click', function () {
         if (getActiveEdition() !== 'classic') applyEdition('classic');
-        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('aether-theme', next); } catch (e) {}
         applyTheme(next);
       });

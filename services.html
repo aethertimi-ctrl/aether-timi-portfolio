@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0F0E0D">
+  <meta name="theme-color" content="#F6F2EB">
   <title>Services &amp; USD Pricing — Aether Timi Studio</title>
   <meta name="description" content="Explore Aether Timi's digital design and development services: Business Websites, E-commerce &amp; WhatsApp Stores, Event &amp; Celebration Websites, and Custom Digital Experiences. Clear USD packages from $150 with 7-day standard delivery.">
   <link rel="canonical" href="https://aether-timi-portfolio.vercel.app/services">
@@ -30,8 +30,7 @@
       document.documentElement.classList.add('js');
       var t = null;
       try { t = localStorage.getItem('aether-theme'); } catch (e) {}
-      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
-      var active = t === 'light' ? 'light' : 'dark';
+      var active = t === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', active);
       var valid = ['bento','swiss'];
       var q = new URLSearchParams(window.location.search).get('edition');
@@ -91,7 +90,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to light theme" title="Switch to light theme"></button>
+        <button type="button" class="theme-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
         <a class="btn btn-primary btn-sm nav-cta-desk" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
         <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>

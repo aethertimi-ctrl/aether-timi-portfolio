@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0F0E0D">
+  <meta name="theme-color" content="#F6F2EB">
   <title>Page Not Found — Aether Timi Studio</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +16,14 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem('aether-theme'); } catch (e) {}
-      if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
-      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      var active = t === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', active);
       var valid = ['bento','swiss'];
-      try { var s = sessionStorage.getItem('aether-edition'); if (s && valid.indexOf(s) !== -1) document.documentElement.setAttribute('data-edition', s); } catch (e) {}
+      var ed = null;
+      try { var s = sessionStorage.getItem('aether-edition'); if (s && valid.indexOf(s) !== -1) ed = s; } catch (e) {}
+      if (ed) document.documentElement.setAttribute('data-edition', ed);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && !ed) m.setAttribute('content', active === 'light' ? '#F6F2EB' : '#0F0E0D');
     })();
   </script>
 </head>
@@ -43,7 +47,7 @@
         <a class="btn btn-primary nav-mobile-cta" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
+        <button type="button" class="theme-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
         <a class="btn btn-primary btn-sm nav-cta-desk" href="/contact">Start a Project <span class="arr" aria-hidden="true">↗</span></a>
         <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
