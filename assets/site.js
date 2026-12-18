@@ -188,6 +188,17 @@
       });
     }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
     els.forEach(function (el) { if (!el.classList.contains('in')) io.observe(el); });
+
+    // Also reveal any sections skipped past during rapid scrolling (e.g. pressing End)
+    window.addEventListener('scroll', function () {
+      var vh = window.innerHeight || 800;
+      els.forEach(function (el) {
+        if (!el.classList.contains('in') && el.getBoundingClientRect().top < vh) {
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    }, { passive: true });
   }
 
   /* ========================================================================
@@ -812,6 +823,8 @@
           });
         }
         if (fMsg) fMsg.value = brief.text;
+        var st = $('#form-status');
+        if (st) { st.textContent = ''; st.className = 'form-msg'; }
         var form = $('#project-form');
         if (form) {
           form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -825,12 +838,25 @@
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
         var brief = buildBrief();
+        var orig = copyBtn.textContent;
+        function done() {
+          copyBtn.textContent = 'Copied Brief ✓';
+          setTimeout(function () { copyBtn.textContent = orig; }, 2200);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = brief.text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(brief.text).then(function () {
-            var orig = copyBtn.textContent;
-            copyBtn.textContent = 'Copied Brief ✓';
-            setTimeout(function () { copyBtn.textContent = orig; }, 2200);
-          });
+          navigator.clipboard.writeText(brief.text).then(done, fallback);
+        } else {
+          fallback();
         }
       });
     }
@@ -852,11 +878,23 @@
     var preEst = params.get('estimate');
     if (preSvc || preEst) {
       var fSvc = $('#f-service');
+      var fPkg = $('#f-pkg');
       var fMsg = $('#f-msg');
       if (fSvc && preSvc) {
         Array.prototype.forEach.call(fSvc.options, function (opt) {
           if (opt.value.toLowerCase().indexOf(preSvc.toLowerCase().split(' ')[0]) !== -1) fSvc.value = opt.value;
         });
+      }
+      if (fPkg && preEst) {
+        var estLower = preEst.toLowerCase();
+        var matchKey = estLower.indexOf('signature') !== -1 ? 'signature'
+          : (estLower.indexOf('essential') !== -1 ? 'essential'
+          : (estLower.indexOf('professional') !== -1 ? 'professional' : ''));
+        if (matchKey) {
+          Array.prototype.forEach.call(fPkg.options, function (opt) {
+            if (opt.value.toLowerCase().indexOf(matchKey) !== -1) fPkg.value = opt.value;
+          });
+        }
       }
       if (fMsg && preEst) {
         fMsg.value = 'Estimated Scope from Services page: ' + (preSvc || 'Website Project') + ' — ' + preEst + ' (Standard 7-day delivery, 60% upfront deposit / 40% before handover).';
